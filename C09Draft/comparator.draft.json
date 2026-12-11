@@ -1,0 +1,13 @@
+{
+  "challenge_module": "C09Draft.Challenge",
+  "solution_module": "C09Draft.SolutionBridge",
+  "theorem_names": [
+    "PrimePlateauCertificate.main_result"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
