@@ -1,0 +1,13 @@
+{
+  "challenge_module": "C96.Challenge",
+  "solution_module": "C96.Solution",
+  "theorem_names": [
+    "BehrendCertificate.main_result"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

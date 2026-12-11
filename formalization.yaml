@@ -1,0 +1,68 @@
+version: "v0.4"
+project:
+  name: "A historical improvement of the Behrend constant by a two-band construction"
+  description: >-
+    A Lean formalization of the eventual existence of three-term-progression-free subsets
+    of {1,...,N} with cardinality at least N exp(-C sqrt(ln N)) for every
+    C > 2 sqrt(ln(250/73)). This improves the 2024 Behrend-type coefficient
+    using a two-band block of area 73/250. Stronger results appeared subsequently;
+    this entry records the historical bound, not a current record.
+  authors: ["555tery"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["555tery"]
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B25", "05D10", "03B35"]
+sources:
+  - title: "Original C-96 formalization (erdos142_cairn_target)"
+    authors: ["555tery"]
+    type: "formalization"
+    id: "https://github.com/555tery/quandle-orbit-series/blob/b5741cbf519bfdd39a075be5c543ffe9eed05ffa/lean/QuandleResearch/Proofs/Erdos142/Geometry.lean"
+    relationship: "adapts"
+    note: "The original proof is vendored; only the module interface and contextual header are adapted."
+  - title: "Improving Behrend's construction: Sets without arithmetic progressions in integers and over finite fields"
+    authors: ["Christian Elsholtz", "Zach Hunter", "Laura Proske", "Lisa Sauermann"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2406.12290"
+    relationship: "background"
+  - title: "Optimization Constants in Mathematics, constant 4c"
+    type: "web post"
+    id: "https://github.com/teorth/optimizationproblems/blob/main/constants/4c.md"
+    relationship: "background"
+  - title: "A tower of reducible sets and new lower bounds for three-term progression-free sets"
+    type: "paper"
+    id: "https://arxiv.org/abs/2611.40206"
+    relationship: "background"
+status:
+  scope: "Full eventual cardinality bound, as stated in the original Lean theorem; no claim of optimality or exact value."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["ChatGPT (GPT-6.2)"]
+      framework: "ChatGPT"
+      tool_setup: "AI-assisted mathematical development and Lean port; original proof reused; GitHub Actions for replay."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based; not tracked separately"
+        hardware: "hosted environment and GitHub Actions"
+      prompting_notes: "Preserve the exact original theorem, proof provenance, and permitted axiom set."
+  spend_usd: "not tracked"
+  notes: "Original work credited to 555tery with AI assistance; current port prepared with AI assistance."
+fidelity:
+  divergences: "No mathematical change intended; Lean module header and visibility adapted. The port has not yet been compiled at preparation time."
+review:
+  status: "self-assessed"
+  reviewers: ["none"]
+  notes: "Statement copied verbatim from the original theorem type. Original external replay reported by 0thernes; the port requires its own CI and Comparator replay. Human review of this submission is pending."
+alignment:
+  namespace: "BehrendCertificate"
+  statements:
+    - source: "QuandleResearch.Erdos142.erdos142_cairn_target"
+      lean: "BehrendCertificate.main_result"
+      module: "C96.Solution"
+      status: "adapted"
+      note: "Exact same type, with the original proof used directly."
+acknowledgements: "Mathlib and Lean developers; Elsholtz, Hunter, Proske and Sauermann for the underlying construction; 0thernes for reporting independent replay of the original; Terry Tao's catalog for documenting the historical bound."
