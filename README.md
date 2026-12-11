@@ -6,7 +6,7 @@ Research-level Lean 4 formalizations for the [Palomar Registry](https://palomar-
 
 | ID | Result | Challenge / Solution | Status |
 | --- | --- | --- | --- |
-| C-96 | Historical improvement of the Behrend constant | [Challenge](C96/Challenge.lean) / [Solution](C96/Solution.lean) | Port prepared; verification pending |
+| C-96 | Historical improvement of the Behrend constant | [Challenge](C96/Challenge.lean) / [Solution](C96/Solution.lean) | Lean / Comparator passed; official Palomar preflight pending |
 
 ## C-96: mathematical statement
 
@@ -14,7 +14,7 @@ Let r₃(N) be the largest size of a subset of {1,...,N} with no nontrivial thre
 
 The original proof is by 555tery with AI assistance. [Original theorem at pinned commit](https://github.com/555tery/quandle-orbit-series/blob/b5741cbf519bfdd39a075be5c543ffe9eed05ffa/lean/QuandleResearch/Proofs/Erdos142/Geometry.lean#L1754), [Cairn C-58](https://cairn-commons.com/claims/C-58), [Tao's catalog 4c](https://github.com/teorth/optimizationproblems/blob/main/constants/4c.md), [reported independent replay of the original](https://github.com/0thernes/erdos-142-atlas/blob/9cb3ee91a9c1da3fe4e3defa05c9cd80ec6c29b8/seats/astra-constant-replay.md).
 
-The original source blob is a56518e9dc1e6b91aae8fbb7b7f33f868bc5bbb1. The port adds the module header, public visibility and provenance; the mathematical proof is preserved. The Challenge intentionally uses sorry; the Solution must not depend on sorryAx or any unpermitted axiom. A new compilation and Comparator replay are required.
+The original source blob is a56518e9dc1e6b91aae8fbb7b7f33f868bc5bbb1. The port adds the module header, public visibility and provenance; the mathematical proof is preserved. The Challenge intentionally uses sorry; the Solution must not depend on sorryAx or any unpermitted axiom. The port passed compilation and Comparator at commit a87c5a35c5a7239085dcf8e013042365aef65e1d; Lean, con-ron (18,950 declarations) and NanoDa all accepted the solution. Only `propext`, `Classical.choice`, and `Quot.sound` occur in the target's axiom closure.
 
 ## Verification
 
@@ -26,4 +26,4 @@ lake build
 bash scripts/verify_c96.sh
 ```
 
-See [CI](https://github.com/555tery/palomar-formalization/actions). After successful verification and human review, submit the exact commit and comparator.json to https://submit.palomar-registry.org/. No Palomar registration is claimed yet.
+See [CI](https://github.com/555tery/palomar-formalization/actions). The [official Palomar preflight](.github/workflows/palomar-preflight.yml) calls the registry's pinned reusable verification pipeline in full mode. After a passing mechanical report, confirmation of source licensing and human review, submit the exact commit and comparator.json to https://submit.palomar-registry.org/. No Palomar registration is claimed yet.

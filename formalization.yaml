@@ -16,7 +16,7 @@ classification:
 sources:
   - title: "Original C-96 formalization (erdos142_cairn_target)"
     authors: ["555tery"]
-    type: "formalization"
+    type: "other"
     id: "https://github.com/555tery/quandle-orbit-series/blob/b5741cbf519bfdd39a075be5c543ffe9eed05ffa/lean/QuandleResearch/Proofs/Erdos142/Geometry.lean"
     relationship: "adapts"
     note: "The original proof is vendored; only the module interface and contextual header are adapted."
@@ -26,13 +26,17 @@ sources:
     id: "https://arxiv.org/abs/2406.12290"
     relationship: "background"
   - title: "Optimization Constants in Mathematics, constant 4c"
-    type: "web post"
+    type: "web discussion"
     id: "https://github.com/teorth/optimizationproblems/blob/main/constants/4c.md"
     relationship: "background"
   - title: "A tower of reducible sets and new lower bounds for three-term progression-free sets"
     type: "paper"
     id: "https://arxiv.org/abs/2611.40206"
     relationship: "background"
+related_formalizations:
+  - id: "https://github.com/555tery/quandle-orbit-series/blob/b5741cbf519bfdd39a075be5c543ffe9eed05ffa/lean/QuandleResearch/Proofs/Erdos142/Geometry.lean"
+    relationship: "adapts"
+    note: "Original substantive Lean development, with its proof preserved in this repository."
 status:
   scope: "Full eventual cardinality bound, as stated in the original Lean theorem; no claim of optimality or exact value."
   sorry_count: 0
@@ -52,17 +56,17 @@ automation:
   spend_usd: "not tracked"
   notes: "Original work credited to 555tery with AI assistance; current port prepared with AI assistance."
 fidelity:
-  divergences: "No mathematical change intended; Lean module header and visibility adapted. The port has not yet been compiled at preparation time."
+  divergences: "No mathematical change intended; Lean module header and visibility adapted. The port was compiled and accepted by Comparator with Lean, con-ron and NanoDa on the initial port commit."
 review:
   status: "self-assessed"
-  reviewers: ["none"]
-  notes: "Statement copied verbatim from the original theorem type. Original external replay reported by 0thernes; the port requires its own CI and Comparator replay. Human review of this submission is pending."
+  reviewers: ["ChatGPT (statement and provenance audit)"]
+  notes: "Statement copied verbatim from the original theorem type. Original external replay reported by 0thernes; the port passed its own CI and Comparator replay at https://github.com/555tery/palomar-formalization/actions/runs/48820145405 (Lean, con-ron and NanoDa accepted; standard axioms only). Human review and submission authorization remain pending."
 alignment:
   namespace: "BehrendCertificate"
   statements:
     - source: "QuandleResearch.Erdos142.erdos142_cairn_target"
       lean: "BehrendCertificate.main_result"
       module: "C96.Solution"
-      status: "adapted"
+      status: "proved"
       note: "Exact same type, with the original proof used directly."
 acknowledgements: "Mathlib and Lean developers; Elsholtz, Hunter, Proske and Sauermann for the underlying construction; 0thernes for reporting independent replay of the original; Terry Tao's catalog for documenting the historical bound."
