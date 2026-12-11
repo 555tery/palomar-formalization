@@ -7,7 +7,7 @@ project:
     C > 2 sqrt(ln(250/73)). This improves the 2024 Behrend-type coefficient
     using a two-band block of area 73/250. Stronger results appeared subsequently;
     this entry records the historical bound, not a current record.
-  authors: ["555tery"]
+  authors: ["Danil Pokulevskii"]
   license: "Apache-2.0"
   responsible_maintainers: ["555tery"]
 classification:
@@ -15,7 +15,7 @@ classification:
   msc2020: ["11B25", "05D10", "03B35"]
 sources:
   - title: "Original C-96 formalization (erdos142_cairn_target)"
-    authors: ["555tery"]
+    authors: ["Danil Pokulevskii"]
     type: "other"
     id: "https://github.com/555tery/quandle-orbit-series/blob/b5741cbf519bfdd39a075be5c543ffe9eed05ffa/lean/QuandleResearch/Proofs/Erdos142/Geometry.lean"
     relationship: "adapts"
@@ -54,13 +54,13 @@ automation:
         hardware: "hosted environment and GitHub Actions"
       prompting_notes: "Preserve the exact original theorem, proof provenance, and permitted axiom set."
   spend_usd: "not tracked"
-  notes: "Original work credited to 555tery with AI assistance; current port prepared with AI assistance."
+  notes: "Original work credited to Danil Pokulevskii (GitHub: 555tery) with AI assistance; current port prepared with AI assistance."
 fidelity:
   divergences: "No mathematical change intended; Lean module header and visibility adapted. The port was compiled and accepted by Comparator with Lean, con-ron and NanoDa on the initial port commit."
 review:
   status: "self-assessed"
   reviewers: ["ChatGPT (statement and provenance audit)"]
-  notes: "Statement copied verbatim from the original theorem type. Original external replay reported by 0thernes; the port passed its own CI and Comparator replay at https://github.com/555tery/palomar-formalization/actions/runs/48820145405 (Lean, con-ron and NanoDa accepted; standard axioms only). Human review and submission authorization remain pending."
+  notes: "Statement copied verbatim from the original theorem type. Original external replay reported by 0thernes; the port passed its own CI and Comparator replay at https://github.com/555tery/palomar-formalization/actions/runs/48820145405 (Lean, con-ron and NanoDa accepted; standard axioms only). Submission authorization: Danil Pokulevskii (GitHub: 555tery), the responsible maintainer of the original substantive formalization and this port, authorized the submission as maintainer. This is the basis of the intake declaration. Human review status: no independent human review of the mathematical statement or proof is documented; the review status remains self-assessed. The original submission passed official mechanical verification (https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48825081218)."
 alignment:
   namespace: "BehrendCertificate"
   statements:
