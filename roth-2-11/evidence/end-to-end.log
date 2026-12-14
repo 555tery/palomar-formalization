@@ -1,0 +1,172 @@
+ℹ [3410/3463] Replayed Erdos160.CyclicFourier
+info: Erdos160/CyclicFourier.lean:295:0: 'Erdos160.cyclicHat_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/CyclicFourier.lean:296:0: 'Erdos160.cyclic_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/CyclicFourier.lean:297:0: 'Erdos160.cyclicHat_selfCorr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/CyclicFourier.lean:298:0: 'Erdos160.cyclicHat_pointwiseMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/CyclicFourier.lean:299:0: 'Erdos160.cyclicDominates_conv_corr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/CyclicFourier.lean:300:0: 'Erdos160.cyclicDominates_eval_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/CyclicFourier.lean:301:0: 'Erdos160.cyclic_moment_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/CyclicFourier.lean:302:0: 'Erdos160.cyclic_parseval_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/CyclicFourier.lean:303:0: 'Erdos160.cyclicCorr_scaled_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3411/3463] Replayed Erdos160.Sifting
+info: Erdos160/Sifting.lean:393:0: 'Erdos160.Sifting.phi_eq_autocorrelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/Sifting.lean:394:0: 'Erdos160.Sifting.sift_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/Sifting.lean:395:0: 'Erdos160.Sifting.sift_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/Sifting.lean:396:0: 'Erdos160.Sifting.moment_of_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/Sifting.lean:397:0: 'Erdos160.Sifting.sift_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3412/3463] Replayed Erdos160.BohrGeometry
+info: Erdos160/BohrGeometry.lean:85:0: 'Erdos160.bohr_translate_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3415/3463] Replayed Erdos160.InitialDensity
+info: Erdos160/InitialDensity.lean:547:0: 'Erdos160.cyclicBeta_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/InitialDensity.lean:548:0: 'Erdos160.doubled_relative_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/InitialDensity.lean:549:0: 'Erdos160.initial_bohr_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/InitialDensity.lean:550:0: 'Erdos160.bohr_density_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/InitialDensity.lean:551:0: 'Erdos160.initial_bohr_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/InitialDensity.lean:552:0: 'Erdos160.cyclicCorr_bohr_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3416/3463] Replayed Erdos160.Spectrum
+info: Erdos160/Spectrum.lean:100:0: 'Erdos160.low_spectrum_twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/Spectrum.lean:101:0: 'Erdos160.retained_spectrum_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/Spectrum.lean:102:0: 'Erdos160.small_weight_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/Spectrum.lean:103:0: 'Erdos160.mixed_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3417/3463] Replayed Erdos160.SpectralIncrement
+info: Erdos160/SpectralIncrement.lean:198:0: 'Erdos160.exists_re_peak_of_smoothed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/SpectralIncrement.lean:199:0: 'Erdos160.high_mass_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/SpectralIncrement.lean:200:0: 'Erdos160.smoothing_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/SpectralIncrement.lean:201:0: 'Erdos160.covered_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3418/3463] Replayed Erdos160.DensityIncrement
+info: Erdos160/DensityIncrement.lean:219:0: 'Erdos160.haar_cyclicMu' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/DensityIncrement.lean:220:0: 'Erdos160.density_conv_bohr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/DensityIncrement.lean:221:0: 'Erdos160.density_increment_smoothed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/DensityIncrement.lean:222:0: 'Erdos160.density_increment_high_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/DensityIncrement.lean:223:0: 'Erdos160.bohr_mu_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/DensityIncrement.lean:224:0: 'Erdos160.doubled_bohr_mu_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/DensityIncrement.lean:225:0: 'Erdos160.cyclicConv_corr_avg_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3423/3463] Replayed Erdos160.BohrRegularity
+info: Erdos160/BohrRegularity.lean:347:0: 'Erdos160.bohr_relative_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/BohrRegularity.lean:348:0: 'Erdos160.exists_regular_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/BohrRegularity.lean:349:0: 'Erdos160.bohr_regularize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/BohrRegularity.lean:350:0: 'Erdos160.bohr_absolute_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3426/3463] Replayed Erdos160.InitialGeometry
+info: Erdos160/InitialGeometry.lean:261:0: 'E160.Audit.initial_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/InitialGeometry.lean:262:0: 'E160.Audit.InitialPrepared.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/InitialGeometry.lean:263:0: 'E160.Audit.InitialPrepared.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/InitialGeometry.lean:264:0: 'E160.Audit.InitialPrepared.corr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/InitialGeometry.lean:265:0: 'E160.Audit.InitialPrepared.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3428/3463] Replayed Erdos160.MomentBootstrap
+info: Erdos160/MomentBootstrap.lean:169:0: 'Erdos160.initial_moment_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/MomentBootstrap.lean:170:0: 'Erdos160.approximate_initial_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/MomentBootstrap.lean:171:0: 'Erdos160.initial_even_moment_on_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3429/3463] Replayed Erdos160.InitialMomentLower
+info: Erdos160/InitialMomentLower.lean:109:0: 'Erdos160.initial_even_corr_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3430/3463] Replayed Erdos160.InitialMomentBridge
+info: Erdos160/InitialMomentBridge.lean:161:0: 'Erdos160.cyclicConv_corr_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/InitialMomentBridge.lean:162:0: 'Erdos160.balanced_pair_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/InitialMomentBridge.lean:163:0: 'Erdos160.balanced_pair_moment_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/InitialMomentBridge.lean:164:0: 'Erdos160.initial_pair_of_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/InitialMomentBridge.lean:165:0: 'Erdos160.initial_bohr_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3431/3463] Replayed Erdos160.InitialPairGlue
+info: Erdos160/InitialPairGlue.lean:107:0: 'E160.Audit.initial_pair_prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3432/3463] Replayed Erdos160.PhaseBudget
+info: Erdos160/PhaseBudget.lean:87:0: 'Erdos160.one_expansion_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/PhaseBudget.lean:88:0: 'Erdos160.expansion_total_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/PhaseBudget.lean:89:0: 'Erdos160.phase_retains_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/PhaseBudget.lean:90:0: 'Erdos160.phase_max_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/PhaseBudget.lean:91:0: 'Erdos160.phase_sum_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3433/3463] Replayed Erdos160.PhaseLoop
+info: Erdos160/PhaseLoop.lean:367:0: 'Erdos160.Phase.Inv.pre_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/PhaseLoop.lean:368:0: 'Erdos160.Phase.run_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/PhaseLoop.lean:369:0: 'Erdos160.Phase.one_of_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/PhaseLoop.lean:370:0: 'Erdos160.Phase.restart_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/PhaseLoop.lean:371:0: 'Erdos160.Phase.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3434/3463] Replayed Erdos160.PhasePolicy
+info: Erdos160/PhasePolicy.lean:424:0: 'Erdos160.PhasePolicy.policy_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/PhasePolicy.lean:425:0: 'Erdos160.PhasePolicy.nonheavy_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/PhasePolicy.lean:426:0: 'Erdos160.PhasePolicy.heavy_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3435/3463] Replayed Erdos160.Seed
+info: Erdos160/Seed.lean:83:0: 'E160.Audit.prepared_ordered_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3436/3463] Replayed Erdos160.DoubledBohr
+info: Erdos160/DoubledBohr.lean:89:0: 'Erdos160.doubled_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3437/3463] Replayed Erdos160.NestedBohr
+info: Erdos160/NestedBohr.lean:210:0: 'Erdos160.nested_bohr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/NestedBohr.lean:211:0: 'Erdos160.NestedBohr.stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/NestedBohr.lean:212:0: 'Erdos160.NestedBohr.buffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/NestedBohr.lean:214:0: 'Erdos160.NestedBohr.radius_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/NestedBohr.lean:215:0: 'Erdos160.NestedBohr.tuple_buffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3438/3463] Replayed Erdos160.PreparedNested
+info: Erdos160/PreparedNested.lean:114:0: 'E160.Audit.InitialPrepared.alpha_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/PreparedNested.lean:115:0: 'E160.Audit.InitialPrepared.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/PreparedNested.lean:116:0: 'E160.Audit.PreparedNested.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/PreparedNested.lean:117:0: 'E160.Audit.PreparedNested.tuples' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3439/3463] Replayed Erdos160.PhaseScales
+info: Erdos160/PhaseScales.lean:89:0: 'Erdos160.phase_ceils' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3440/3463] Replayed Erdos160.PhaseRegimes
+info: Erdos160/PhaseRegimes.lean:164:0: 'Erdos160.PhasePolicy.total_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/PhaseRegimes.lean:165:0: 'Erdos160.PhasePolicy.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3441/3463] Replayed Erdos160.SelectGlue
+info: Erdos160/SelectGlue.lean:41:0: 'E160.Audit.init_to_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3442/3463] Replayed Erdos160.Sampling
+info: Erdos160/Sampling.lean:386:0: 'Erdos160.Sampling.stratified_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/Sampling.lean:387:0: 'Erdos160.Sampling.good_tuples' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/Sampling.lean:388:0: 'Erdos160.Sampling.terminal_good_tuples' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/Sampling.lean:389:0: 'Erdos160.Sampling.indicator_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/Sampling.lean:390:0: 'Erdos160.Sampling.empirical_error_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3445/3463] Replayed Erdos160.CompensatedShifts
+info: Erdos160/CompensatedShifts.lean:231:0: 'Erdos160.Compensated.finite_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3446/3463] Replayed Erdos160.SmoothingBridge
+info: Erdos160/SmoothingBridge.lean:188:0: 'Erdos160.Compensated.smoothing_from_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/SmoothingBridge.lean:189:0: 'Erdos160.Compensated.tenfold_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3447/3463] Replayed Erdos160.PhaseSmoothing
+info: Erdos160/PhaseSmoothing.lean:144:0: 'Erdos160.PhasePolicy.Ready.tenfold' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3448/3463] Replayed Erdos160.FourierBands
+info: Erdos160/FourierBands.lean:415:0: 'Erdos160.Bands.mixed_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/FourierBands.lean:416:0: 'Erdos160.Bands.direct_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/FourierBands.lean:417:0: 'Erdos160.Bands.sparse_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/FourierBands.lean:418:0: 'Erdos160.Bands.of_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/FourierBands.lean:419:0: 'Erdos160.Bands.Witness.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/FourierBands.lean:420:0: 'Erdos160.Bands.Witness.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/FourierBands.lean:421:0: 'Erdos160.Bands.Witness.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/FourierBands.lean:422:0: 'Erdos160.Bands.Peak.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3449/3463] Replayed Erdos160.LocalBudgets
+info: Erdos160/LocalBudgets.lean:150:0: 'Erdos160.cheap_rank_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/LocalBudgets.lean:151:0: 'Erdos160.first_rank_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/LocalBudgets.lean:152:0: 'Erdos160.second_rank_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/LocalBudgets.lean:153:0: 'Erdos160.heavy_rank_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/LocalBudgets.lean:154:0: 'Erdos160.compose_radius_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3450/3463] Replayed Erdos160.PhaseWitness
+info: Erdos160/PhaseWitness.lean:100:0: 'Erdos160.PhasePolicy.Ready.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/PhaseWitness.lean:101:0: 'Erdos160.PhasePolicy.Ready.nested_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3451/3463] Replayed Erdos160.SamplerScales
+info: Erdos160/SamplerScales.lean:55:0: 'Erdos160.sampler_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3452/3463] Replayed Erdos160.ChangGeometry
+info: Erdos160/ChangGeometry.lean:195:0: 'Erdos160.regular_half_spectrum_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/ChangGeometry.lean:196:0: 'Erdos160.chang_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/ChangGeometry.lean:197:0: 'Erdos160.chang_refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3453/3463] Replayed Erdos160.LocalChang
+info: Erdos160/LocalChang.lean:461:0: 'Erdos160.LocalChang.riesz_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/LocalChang.lean:462:0: 'Erdos160.LocalChang.riesz_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/LocalChang.lean:463:0: 'Erdos160.LocalChang.riesz_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/LocalChang.lean:464:0: 'Erdos160.LocalChang.spectral_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/LocalChang.lean:465:0: 'Erdos160.LocalChang.local_chang' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3454/3463] Replayed Erdos160.LocalChangBounds
+info: Erdos160/LocalChangBounds.lean:48:0: 'Erdos160.local_chang_bohr' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3455/3463] Replayed Erdos160.CyclicChang
+info: Erdos160/CyclicChang.lean:107:0: 'Erdos160.cyclic_local_chang' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3456/3463] Built Challenge (2.4s)
+warning: Challenge.lean:17:8: declaration uses `sorry`
+warning: Challenge.lean:24:8: declaration uses `sorry`
+✔ [3458/3463] Built Erdos160.IntervalStatements (2.5s)
+ℹ [3459/3463] Built Erdos160.RegimeOutcome (4.7s)
+info: Erdos160/RegimeOutcome.lean:176:0: 'E160.Audit.RegimeInput.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/RegimeOutcome.lean:177:0: 'E160.Audit.RegimeInput.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/RegimeOutcome.lean:178:0: 'E160.Audit.RegimeInput.heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3460/3463] Built Erdos160.Finish (3.8s)
+info: Erdos160/Finish.lean:69:0: 'E160.Audit.regime_input_of_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/Finish.lean:70:0: 'E160.Audit.outcome_of_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3461/3463] Built Erdos160.FullProof (3.4s)
+info: Erdos160/FullProof.lean:32:0: 'E160.Audit.analytic_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/FullProof.lean:33:0: 'E160.Audit.roth_two_elevenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos160/FullProof.lean:34:0: 'E160.Audit.erdos160_two_elevenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3462/3463] Built Solution (2.6s)
+info: Solution.lean:33:0: 'PalomarRoth.quantitative_roth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:34:0: 'PalomarRoth.erdos160_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3463 jobs).

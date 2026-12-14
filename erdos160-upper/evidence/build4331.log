@@ -1,0 +1,53 @@
+✔ [3328/3359] Built E160Upper.CentreProbability (4.7s)
+⚠ [3329/3359] Built Challenge (4.3s)
+warning: Challenge.lean:21:8: declaration uses `sorry`
+✔ [3331/3359] Built E160Upper.Comparison (4.8s)
+✔ [3332/3359] Built E160Upper.Optimization (6.5s)
+✔ [3333/3359] Built E160Upper.SphereNet (6.6s)
+✔ [3334/3359] Built E160Upper.Scale (6.6s)
+ℹ [3335/3359] Built E160Upper.Digits (8.6s)
+info: E160Upper/Digits.lean:423:0: 'E160Upper.digitColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3336/3359] Built E160Upper.HashCover (5.2s)
+info: E160Upper/HashCover.lean:146:0: 'E160Upper.exists_hitting_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: E160Upper/HashCover.lean:147:0: 'E160Upper.exists_hashes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3337/3359] Built E160Upper.SignMoments (10s)
+info: E160Upper/SignMoments.lean:187:0: 'E160Upper.Mixing.weighted_block_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3338/3359] Built E160Upper.CentreSelection (6.6s)
+✔ [3339/3359] Built E160Upper.DigitPalette (6.9s)
+ℹ [3340/3359] Built E160Upper.Quantization (9.7s)
+info: E160Upper/Quantization.lean:83:0: 'E160Upper.quantized_block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: E160Upper/Quantization.lean:84:0: 'E160Upper.shell_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3341/3359] Built E160Upper.CentreMeasure (8.1s)
+ℹ [3342/3359] Built E160Upper.LocalLabels (7.0s)
+info: E160Upper/LocalLabels.lean:121:0: 'E160Upper.nonempty_local_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3343/3359] Built E160Upper.BudgetParameters (5.2s)
+ℹ [3344/3359] Built E160Upper.SignStack (8.0s)
+info: E160Upper/SignStack.lean:118:0: 'E160Upper.Mixing.good_stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3345/3359] Built E160Upper.Centres (5.2s)
+ℹ [3346/3359] Built E160Upper.GeometryGlue (6.2s)
+info: E160Upper/GeometryGlue.lean:113:0: 'E160Upper.chord_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: E160Upper/GeometryGlue.lean:114:0: 'E160Upper.near_shell_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3347/3359] Built E160Upper.CentreBounds (17s)
+warning: E160Upper/CentreBounds.lean:170:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: E160Upper/CentreBounds.lean:235:0: 'E160Upper.centre_global_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3348/3359] Built E160Upper.Palette (22s)
+info: E160Upper/Palette.lean:103:0: 'E160Upper.palette_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3349/3359] Built E160Upper.SignExtend (5.7s)
+info: E160Upper/SignExtend.lean:132:0: 'E160Upper.Mixing.uniform_stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3350/3359] Built E160Upper.CentreGlue (7.2s)
+info: E160Upper/CentreGlue.lean:97:0: 'E160Upper.labels_at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3351/3359] Built E160Upper.BlockPalette (6.9s)
+ℹ [3352/3359] Built E160Upper.Nested (6.0s)
+info: E160Upper/Nested.lean:120:0: 'E160Upper.nested_palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3353/3359] Built E160Upper.Interpolation (3.3s)
+ℹ [3354/3359] Built E160Upper.Mixing (8.1s)
+info: E160Upper/Mixing.lean:177:0: 'E160Upper.Mixing.mixing_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3355/3359] Built E160Upper.FullProof (3.0s)
+info: E160Upper/FullProof.lean:56:0: 'E160Upper.blocks_at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: E160Upper/FullProof.lean:57:0: 'E160Upper.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3356/3359] Built E160Upper (2.1s)
+ℹ [3358/3359] Built Solution (2.3s)
+info: Solution.lean:31:0: 'E160Upper.erdos160_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3359 jobs).

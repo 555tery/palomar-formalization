@@ -1,0 +1,7 @@
+'E160.Audit.analytic_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E160.Audit.roth_two_elevenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E160.Audit.erdos160_two_elevenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E160.roth_interval_of_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E160.colours_interval_of_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalomarRoth.quantitative_roth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalomarRoth.erdos160_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

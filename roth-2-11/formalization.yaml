@@ -1,0 +1,124 @@
+# Prepared for author approval; authorship, automation provenance and licence must be confirmed before publication.
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: A quantitative Roth bound with exponent 2/11 and an application to Erdős 160
+  description: For a single absolute c > 0 and every sufficiently large N, every 3-AP-free subset of {1,...,N}
+    has size at most N exp(-c (log N)^(2/11)). Consequently, for a single absolute c' > 0 and every sufficiently
+    large N, every colouring of {1,...,N} with at least three distinct colours on every nonconstant four-term
+    arithmetic progression requires at least exp(c' (log N)^(2/11)) colours. Natural logarithms; one-sided
+    bounds, not exact asymptotics. The second result is a corollary of the first.
+  authors:
+  - Danil Pokulevskii
+  license: Apache-2.0
+  responsible_maintainers:
+  - Danil Pokulevskii
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  msc2020:
+  - 11B25
+  - 05D10
+  - 03B35
+sources:
+- title: Multilevel sifting for Erdős Problem 160
+  type: web discussion
+  id: https://github.com/555tery/quandle-orbit-series/issues/135#issuecomment-7682550696
+  relationship: adapts
+  note: The issue log announces the exponent. The accompanying proof packet supplies the detailed argument;
+    the Lean development makes auxiliary constants explicit.
+  location: Roth-multilevel-2-11.md and E160-max-Roth-audit.md (included verbatim; SHA-256 recorded in
+    evidence/source-proof-sha256.txt); research log 33
+- title: Improved Bounds for 3-Progressions
+  authors:
+  - Rushil Raghavan
+  id: arXiv:2603.27045v3
+  location: https://arxiv.org/abs/2603.27045v3
+  relationship: background
+  note: Iterated sifting and almost-periodicity, and the previous comparison bound in Theorem 1.4.
+- title: Erdős Problem 160
+  contributors:
+  - name: Thomas Bloom
+    role: catalog editor
+  location: https://www.erdosproblems.com/160
+  relationship: background
+  note: Source for the colouring problem. The result is a one-sided lower bound, not a resolution of the
+    full problem.
+- title: Erdős Problem 142
+  type: web discussion
+  id: https://www.erdosproblems.com/142
+  relationship: background
+  note: The quantitative Roth theorem is an upper bound for k=3; the full asymptotic formula for r_k(N)
+    is not claimed.
+related_formalizations:
+- id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-10-000007&version=1
+  relationship: independent
+  note: 'A different result: an upper bound for h(N).'
+status:
+  scope: The two comparison statements are the universal finite-set form of the quantitative Roth bound
+    and its colouring application. The constant is existential. No upper estimate or asymptotic formula
+    for h(N) is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: PalomarRoth.quantitative_roth
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator-roth.json
+    literature_dependencies: []
+  - declaration: PalomarRoth.erdos160_lower
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator-160-lower.json
+    literature_dependencies: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT‑6.3 Astra (max reasoning effort)
+    framework: ChatGPT Dot
+    tool_setup: Parallel proof decomposition, Lean, Mathlib and kernel checking.
+    cost:
+      spend_usd: not tracked
+      hardware: cloud computer
+    prompting_notes: Cross-check the source proof; make each estimate explicit; connect the estimates
+      without an assumed analytic increment.
+  spend_usd: not tracked
+  notes: AI wrote and cross-reviewed the formalization; independent human mathematical review has not
+    been claimed. Model labels and original run details are reported in the supplied project provenance;
+    authors/maintainers must confirm them before submission. This preparation used ChatGPT to review statement
+    fidelity and prepare metadata and configuration; no proof code was altered.
+fidelity:
+  divergences: The formal proof uses conservative explicit intermediate constants, including an elementary
+    binomial lower bound sufficient for the initial moment, finite Bohr regularity with a different absolute
+    normalization, and explicit finite sample budgets. The 2/11 exponent is unchanged.
+review:
+  status: self-assessed
+  reviewers:
+  - none
+  notes: The supplied archive reports successful local Lean 4.35.0 Comparator checking with Lean, NanoDa
+    and con-ron, with only the three standard axioms for the selected endpoints. The present submission
+    preparation checks source bytes, declaration types and metadata; it has not rerun Lean or Comparator.
+    The new one-theorem configurations require fresh replay. No independent human peer review, priority
+    determination or registry acceptance is claimed.
+alignment:
+  namespace: PalomarRoth
+  statements:
+  - source: Multilevel sifting proof packet, §5
+    lean: PalomarRoth.quantitative_roth
+    module: Solution
+    status: proved
+    note: All subsets of [1,N] without a nontrivial three-term arithmetic progression.
+  - source: Erdős Problem 160 (lower direction)
+    lean: PalomarRoth.erdos160_lower
+    module: Solution
+    status: proved
+    note: All finite palettes and all valid colourings; no solution of the full asymptotics is claimed.
+acknowledgements: Mathlib; Kelley–Meka, Bloom–Sisask, and Raghavan for the additive-combinatorial methods.

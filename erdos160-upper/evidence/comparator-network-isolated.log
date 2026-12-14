@@ -1,0 +1,76 @@
+Mon Dec 14 00:47:03 UTC 2026
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "E160Upper.erdos160_upper"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
+9c5e4f68a2eab6b05a4bc059f014d5c2722020dd75c7ead629f1884a2bfb925e  comparator.json
+2b5a6ac18d79c8b273029d83552790e51500905743889890a55005f53687019d  Challenge.lean
+e8478406649aa1d8d7e228ab2a146ad13989df79d5d0dcb8b7d35ece5fde1268  Solution.lean
+af6b338826107aa26a3218e5f3e405bd606b64b3fc2aaab4679de4d183fd8dd2  lake-manifest.json
+Resolving dependencies
+Building Challenge
+⚠ [2071/2072] Replayed Challenge
+warning: Challenge.lean:21:8: declaration uses `sorry`
+Build completed successfully (2072 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, E160Upper.erdos160_upper, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+ℹ [3473/3496] Replayed E160Upper.CentreBounds
+info: E160Upper/CentreBounds.lean:235:0: 'E160Upper.centre_global_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3474/3496] Replayed E160Upper.HashCover
+info: E160Upper/HashCover.lean:146:0: 'E160Upper.exists_hitting_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: E160Upper/HashCover.lean:147:0: 'E160Upper.exists_hashes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3475/3496] Replayed E160Upper.LocalLabels
+info: E160Upper/LocalLabels.lean:121:0: 'E160Upper.nonempty_local_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3479/3496] Replayed E160Upper.CentreGlue
+info: E160Upper/CentreGlue.lean:97:0: 'E160Upper.labels_at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3480/3496] Replayed E160Upper.Palette
+info: E160Upper/Palette.lean:103:0: 'E160Upper.palette_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3482/3496] Replayed E160Upper.Digits
+info: E160Upper/Digits.lean:423:0: 'E160Upper.digitColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3484/3496] Replayed E160Upper.Quantization
+info: E160Upper/Quantization.lean:83:0: 'E160Upper.quantized_block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: E160Upper/Quantization.lean:84:0: 'E160Upper.shell_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3485/3496] Replayed E160Upper.GeometryGlue
+info: E160Upper/GeometryGlue.lean:113:0: 'E160Upper.chord_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: E160Upper/GeometryGlue.lean:114:0: 'E160Upper.near_shell_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3486/3496] Replayed E160Upper.Nested
+info: E160Upper/Nested.lean:120:0: 'E160Upper.nested_palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3488/3496] Replayed E160Upper.SignMoments
+info: E160Upper/SignMoments.lean:187:0: 'E160Upper.Mixing.weighted_block_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3489/3496] Replayed E160Upper.SignStack
+info: E160Upper/SignStack.lean:118:0: 'E160Upper.Mixing.good_stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3491/3496] Replayed E160Upper.SignExtend
+info: E160Upper/SignExtend.lean:132:0: 'E160Upper.Mixing.uniform_stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3493/3496] Replayed E160Upper.Mixing
+info: E160Upper/Mixing.lean:177:0: 'E160Upper.Mixing.mixing_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3494/3496] Replayed E160Upper.FullProof
+info: E160Upper/FullProof.lean:56:0: 'E160Upper.blocks_at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: E160Upper/FullProof.lean:57:0: 'E160Upper.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3495/3496] Replayed Solution
+info: Solution.lean:31:0: 'E160Upper.erdos160_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3496 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, E160Upper.erdos160_upper, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running con-ron kernel on solution
+con-ron: accepted 39843 declarations (--verified)
+con-ron kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+
+real	2m7.249s
+user	0m0.001s
+sys	0m0.004s
+EXIT 0
