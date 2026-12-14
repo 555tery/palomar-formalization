@@ -23,7 +23,7 @@ classification:
   - 03B35
 sources:
 - title: Multilevel sifting for Erdős Problem 160
-  type: research note
+  type: web discussion
   id: https://github.com/555tery/quandle-orbit-series/issues/135#issuecomment-7682550696
   relationship: adapts
   note: The issue log announces the exponent. The accompanying proof packet supplies the detailed argument;

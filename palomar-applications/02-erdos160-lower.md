@@ -4,7 +4,7 @@
 
 - Repository: `555tery/palomar-formalization`
 - Commit: insert actual full 40-character SHA of the approved public revision.
-- Comparator configuration: `comparator-160-lower.json`
+- Comparator configuration (relative to the repository root): `roth-2-11/comparator-160-lower.json`.
 - Project directory: `roth-2-11`.
 - Formalization metadata: default `formalization.yaml` in the selected project.
 - Existing Palomar ID: blank (new result, unless an actual existing entry for this exact result is established).
