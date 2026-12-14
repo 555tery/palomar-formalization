@@ -1,0 +1,92 @@
+Mon Dec 14 00:46:12 UTC 2026
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+lean-toolchain: OK
+lakefile.toml: OK
+lake-manifest.json: OK
+comparator.json: OK
+Challenge.lean: OK
+E160Upper.lean: OK
+Solution.lean: OK
+E160Upper/BlockPalette.lean: OK
+E160Upper/BudgetParameters.lean: OK
+E160Upper/CentreBounds.lean: OK
+E160Upper/CentreGlue.lean: OK
+E160Upper/CentreMeasure.lean: OK
+E160Upper/CentreProbability.lean: OK
+E160Upper/CentreSelection.lean: OK
+E160Upper/Centres.lean: OK
+E160Upper/Comparison.lean: OK
+E160Upper/DigitPalette.lean: OK
+E160Upper/Digits.lean: OK
+E160Upper/FullProof.lean: OK
+E160Upper/GeometryGlue.lean: OK
+E160Upper/HashCover.lean: OK
+E160Upper/Interpolation.lean: OK
+E160Upper/LocalLabels.lean: OK
+E160Upper/Mixing.lean: OK
+E160Upper/Nested.lean: OK
+E160Upper/Optimization.lean: OK
+E160Upper/Palette.lean: OK
+E160Upper/Quantization.lean: OK
+E160Upper/Scale.lean: OK
+E160Upper/SignExtend.lean: OK
+E160Upper/SignMoments.lean: OK
+E160Upper/SignStack.lean: OK
+E160Upper/SphereNet.lean: OK
+scripts/verify-palomar-comparator.sh: OK
+✔ [3467/3497] Built E160Upper.CentreProbability (2.4s)
+✔ [3468/3499] Built E160Upper.Optimization (2.9s)
+ℹ [3470/3499] Built E160Upper.Digits (3.3s)
+info: E160Upper/Digits.lean:423:0: 'E160Upper.digitColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3471/3499] Built E160Upper.SphereNet (2.9s)
+✔ [3474/3501] Built E160Upper.Scale (2.8s)
+✔ [3475/3501] Built E160Upper.Comparison (2.0s)
+✔ [3476/3501] Built E160Upper.CentreSelection (2.4s)
+✔ [3477/3501] Built E160Upper.CentreMeasure (2.6s)
+⚠ [3478/3501] Built Challenge (1.5s)
+warning: Challenge.lean:21:8: declaration uses `sorry`
+✔ [3480/3501] Built E160Upper.DigitPalette (2.3s)
+ℹ [3481/3501] Built E160Upper.SignMoments (3.6s)
+info: E160Upper/SignMoments.lean:187:0: 'E160Upper.Mixing.weighted_block_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3482/3501] Built E160Upper.Quantization (3.8s)
+info: E160Upper/Quantization.lean:83:0: 'E160Upper.quantized_block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: E160Upper/Quantization.lean:84:0: 'E160Upper.shell_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3483/3501] Built E160Upper.HashCover (2.6s)
+info: E160Upper/HashCover.lean:146:0: 'E160Upper.exists_hitting_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: E160Upper/HashCover.lean:147:0: 'E160Upper.exists_hashes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3484/3501] Built E160Upper.Palette (10s)
+info: E160Upper/Palette.lean:103:0: 'E160Upper.palette_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3485/3501] Built E160Upper.CentreBounds (7.7s)
+info: E160Upper/CentreBounds.lean:235:0: 'E160Upper.centre_global_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3486/3501] Built E160Upper.Centres (2.4s)
+✔ [3487/3501] Built E160Upper.BudgetParameters (2.2s)
+ℹ [3488/3501] Built E160Upper.SignStack (3.5s)
+info: E160Upper/SignStack.lean:118:0: 'E160Upper.Mixing.good_stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3489/3501] Built E160Upper.GeometryGlue (3.0s)
+info: E160Upper/GeometryGlue.lean:113:0: 'E160Upper.chord_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: E160Upper/GeometryGlue.lean:114:0: 'E160Upper.near_shell_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3490/3501] Built E160Upper.LocalLabels (2.7s)
+info: E160Upper/LocalLabels.lean:121:0: 'E160Upper.nonempty_local_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3491/3501] Built E160Upper.BlockPalette (3.8s)
+ℹ [3492/3501] Built E160Upper.SignExtend (3.3s)
+info: E160Upper/SignExtend.lean:132:0: 'E160Upper.Mixing.uniform_stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3493/3501] Built E160Upper.CentreGlue (2.7s)
+info: E160Upper/CentreGlue.lean:97:0: 'E160Upper.labels_at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3494/3501] Built E160Upper.Nested (2.7s)
+info: E160Upper/Nested.lean:120:0: 'E160Upper.nested_palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3495/3501] Built E160Upper.Interpolation (2.0s)
+ℹ [3496/3501] Built E160Upper.Mixing (3.2s)
+info: E160Upper/Mixing.lean:177:0: 'E160Upper.Mixing.mixing_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3497/3501] Built E160Upper.FullProof (2.2s)
+info: E160Upper/FullProof.lean:56:0: 'E160Upper.blocks_at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: E160Upper/FullProof.lean:57:0: 'E160Upper.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3498/3501] Built E160Upper (2.0s)
+ℹ [3500/3501] Built Solution (2.3s)
+info: Solution.lean:31:0: 'E160Upper.erdos160_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3501 jobs).
+
+real	0m50.839s
+user	1m45.977s
+sys	0m15.468s
+Mon Dec 14 00:47:03 UTC 2026

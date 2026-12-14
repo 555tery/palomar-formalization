@@ -1,0 +1,124 @@
+# Prepared for author approval; authorship, automation provenance and licence must be confirmed before publication.
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: An upper bound for Erdős problem 160
+  description: For a single absolute C > 0 and every sufficiently large N, {1,...,N} admits a colouring
+    with at most exp(C (log N)^(3/4) (log log N)^(1/4)) colours such that each nonconstant four-term arithmetic
+    progression uses at least three distinct colours. Natural logarithms; only the four-term upper bound,
+    not exact asymptotics or the general fixed-span theorem.
+  authors:
+  - Danil Pokulevskii
+  responsible_maintainers:
+  - Danil Pokulevskii
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  msc2020:
+  - 05D10
+  - 11B25
+sources:
+- title: 'Тонкие оболочки: экспоненциальное число семейств, полиномиальное число опасных тестов'
+  type: other
+  id: sha256:e37425ebb12b765082aee7fa36ca8045437b4ce90bbc4a4a05ba436e6a46c53c
+  location: notes/Thin-shell-log-quarter.md, sections 1–6
+  relationship: adapts
+  note: Working proof note for general fixed H. This formalization proves the four-term consequence with
+    modified mixing, digit labels and scales.
+- title: At most one repeated pair in a bounded arithmetic progression
+  type: other
+  id: https://itsdavis.com/solved-conjectures/results/ruzsa-uniform-progressions/coloring/
+  location: Section 2, Keeping equal pairs affine in digits
+  relationship: adapts
+  note: The Cinna Davis project supplies the digit-carry idea and an earlier subpolynomial bound. Its
+    full fixed-span theorem is not claimed here.
+- title: Research log for Erdős problem 160
+  type: web discussion
+  id: https://github.com/555tery/quandle-orbit-series/issues/135
+  relationship: background
+- title: Erdős Problem 160
+  type: web discussion
+  id: https://www.erdosproblems.com/160
+  relationship: background
+- title: An Improved Upper Bound for Colorings Without Symmetrically Colored k-Term Arithmetic Progressions
+  authors:
+  - Ruizhe Shi
+  - Yiqi Dong
+  type: paper
+  id: arXiv:2607.20752v2
+  location: https://arxiv.org/abs/2607.20752v2
+  relationship: background
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/160.lean
+  relationship: other
+  note: The modern colouring threshold. This result bounds it via an explicit witness, with no imported
+    conjecture.
+- id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-10-000007&version=1
+  relationship: independent
+  note: Mira Leung's earlier polynomial upper bound uses a seven-colour solution modulo 19.
+- id: https://github.com/1337isnot1337/solved-conjectures/blob/a3ea224967052293e011aef4a379d6dfd847c0f2/lean/Conjectures/RuzsaUniform.lean
+  relationship: other
+  note: Earlier exp(O_H(log N / log log N)) palette bound for all fixed H ≥ 3. The mathematical exposition
+    is used above, not the Lean library.
+status:
+  scope: Unconditional upper bound on the four-term colouring threshold. No matching lower bound, exact
+    asymptotics, or general fixed-span theorem. The intentional Challenge placeholder is excluded from
+    proof counts.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: E160Upper.erdos160_upper
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+    literature_dependencies: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.3 Astra
+    framework: ChatGPT
+    tool_setup: Parallel AI-assisted proof development, review and repair using Lean 4 and Mathlib.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: cloud CPU
+    prompting_notes: Formalize the four-term estimate from the working note, check its quantifiers, and
+      review prior bounds separately.
+  spend_usd: not tracked
+  notes: The human requester directed the research. AI agents generated and revised the Lean proofs and
+    documentation and checked the statement against the problem. Model labels and original run details
+    are reported in the supplied project provenance; authors/maintainers must confirm them before submission.
+    This preparation used ChatGPT to review statement fidelity and prepare metadata and configuration;
+    no proof code was altered.
+fidelity:
+  divergences: Only H = 3 and progressions contained in [1,N] are compared. An existential palette replaces
+    the minimum. The proof uses specialized digit stamps and 1024 systems of sign projections instead
+    of the two random orthogonal systems of the working note. A sphere net controls the sign construction,
+    and interpolation from k = 2^j covers all sufficiently large N.
+review:
+  status: agent-reviewed
+  reviewers:
+  - AI review agents (GPT-6.3 Astra)
+  notes: The supplied archive reports successful local Lean 4.35.0 Comparator checking with Lean, NanoDa
+    and con-ron, with only the three standard axioms. The present preparation checks source bytes and
+    declaration types, not a new Lean or Comparator run. The historical checked435.sha256 differs for
+    scripts/verify-palomar-comparator.sh only; rerun the official verification for the final commit. No
+    independent human peer review, priority determination or registry acceptance is claimed.
+alignment:
+  namespace: E160Upper
+  statements:
+  - source: 'Thin-shell-log-quarter.md: four-term consequence for H = 3'
+    lean: E160Upper.erdos160_upper
+    module: Solution
+    status: proved
+    note: Direct wrapper of E160Upper.upper in E160Upper.FullProof, with no mathematical premise.
+acknowledgements: Lean and Mathlib contributors; the Cinna Davis project for its account of the digit
+  argument; the Erdős Problems community for the problem formulation and discussion of earlier bounds.

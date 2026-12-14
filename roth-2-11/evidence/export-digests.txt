@@ -1,0 +1,7 @@
+Observed live Lean v4.35.0 Comparator NDJSON exports, 2026-12-14 00:22:33 UTC.
+Temporary export files are removed by Lake and are not an input to verification.
+These checksums describe this run, not a determinism requirement.
+
+            Bytes        Lines      SHA-256
+Challenge   70504713     1323623    3caac6e4445b31b7e1374bf62dc04cd123876bfbbd05e1c75cf5bd8c757a7b00
+Solution    253743496    4713158    24a5a41befe40cc63aaf4e67de014ecf63d5abd558c6b764ec1c3d216ac28c09

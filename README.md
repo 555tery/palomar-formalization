@@ -27,3 +27,15 @@ bash scripts/verify_c96.sh
 ```
 
 See [CI](https://github.com/555tery/palomar-formalization/actions). The [official Palomar preflight](.github/workflows/palomar-preflight.yml) calls the registry's pinned reusable verification pipeline in full mode. The original submission passed [official mechanical verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48825081218). Submission authorization is provided by Danil Pokulevskii (GitHub: 555tery), the responsible maintainer of the substantive formalization and this port. No independent human review of the mathematical statement or proof is documented. Submit the exact corrected commit and comparator.json to https://submit.palomar-registry.org/ after confirming the applicable submission declarations. No Palomar registration is claimed yet.
+
+## Additional bounds for Erdős problems 142 and 160
+
+These two nested Lake projects retain their pinned Lean 4.35.0 and Mathlib versions independently of the C-96 root project. The new statements are one-sided estimates, not complete solutions of the original problems. Historical local verification logs are supplied; the final public commit requires fresh verification of each selected Comparator configuration. No Palomar acceptance is claimed for the three new results.
+
+| Result | Challenge / Solution | Comparator |
+| --- | --- | --- |
+| Erdős 142: quantitative Roth bound, exponent 2/11 | [Challenge](roth-2-11/Challenge.lean) / [Solution](roth-2-11/Solution.lean) | [Config](roth-2-11/comparator-roth.json) |
+| Erdős 160: lower bound, exponent 2/11 (corollary) | [Challenge](roth-2-11/Challenge.lean) / [Solution](roth-2-11/Solution.lean) | [Config](roth-2-11/comparator-160-lower.json) |
+| Erdős 160: upper bound, exponent 3/4 with log-log correction | [Challenge](erdos160-upper/Challenge.lean) / [Solution](erdos160-upper/Solution.lean) | [Config](erdos160-upper/comparator.json) |
+
+[Draft submission instructions](palomar-applications/README.md).

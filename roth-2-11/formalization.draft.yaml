@@ -1,0 +1,83 @@
+version: "v0.4"
+project:
+  name: "A quantitative Roth bound with exponent 2/11 and an application to Erdős 160"
+  description: >-
+    A formal density-increment argument on finite odd cyclic groups giving
+    r₃(N) ≤ N exp(−c (log N)^(2/11)) for an absolute c>0 and sufficiently large N,
+    together with the resulting lower bound for k-colourings in Erdős Problem 160.
+  authors:
+    - "Danil Pokulevskii"
+  # Draft, to be confirmed by responsible author before public release.
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Danil Pokulevskii"
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B25", "05D10", "03B35"]
+sources:
+  - title: "Multilevel sifting for Erdős Problem 160"
+    type: "research note"
+    id: "https://github.com/555tery/quandle-orbit-series/issues/135#issuecomment-7682550696"
+    relationship: "adapts"
+    note: "The issue log announces the exponent. The accompanying proof packet supplies the detailed argument; the Lean development makes auxiliary constants explicit."
+  - title: "Improved Bounds for 3-Progressions"
+    authors: ["Rushil Raghavan"]
+    id: "arXiv:2603.27045v3"
+    location: "https://arxiv.org/abs/2603.27045v3"
+    relationship: "background"
+    note: "Iterated sifting and almost-periodicity, and the previous comparison bound in Theorem 1.4."
+  - title: "Erdős Problem 160"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "catalog editor"
+    location: "https://www.erdosproblems.com/160"
+    relationship: "background"
+    note: "Source for the colouring problem. The result is a one-sided lower bound, not a resolution of the full problem."
+related_formalizations:
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-10-000007&version=1"
+    relationship: "independent"
+    note: "A different result: an upper bound for h(N)."
+status:
+  scope: >-
+    The two comparison statements are the universal finite-set form of the
+    quantitative Roth bound and its colouring application. The constant is
+    existential. No upper estimate or asymptotic formula for h(N) is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT‑6.3 Astra (max reasoning effort)"]
+      framework: "ChatGPT Dot"
+      tool_setup: "Parallel proof decomposition, Lean, Mathlib and kernel checking."
+      cost:
+        spend_usd: "not tracked"
+        hardware: "cloud computer"
+      prompting_notes: "Cross-check the source proof; make each estimate explicit; connect the estimates without an assumed analytic increment."
+  spend_usd: "not tracked"
+  notes: "AI wrote and cross-reviewed the formalization; independent human mathematical review has not been claimed."
+fidelity:
+  divergences: >-
+    The formal proof uses conservative explicit intermediate constants,
+    including an elementary binomial lower bound sufficient for the initial
+    moment, finite Bohr regularity with a different absolute normalization,
+    and explicit finite sample budgets. The 2/11 exponent is unchanged.
+review:
+  status: "self-assessed"
+  reviewers: ["none"]
+  notes: "Local Lean 4.35.0 Comparator matched both statements and accepted the proof under Lean, NanoDa, and con-ron. Independent human review not claimed. Metadata pending approval for submission."
+alignment:
+  namespace: "PalomarRoth"
+  statements:
+    - source: "Multilevel sifting proof packet, §5"
+      lean: "PalomarRoth.quantitative_roth"
+      module: "Solution"
+      status: "proved"
+      note: "All subsets of [1,N] without a nontrivial three-term arithmetic progression."
+    - source: "Erdős Problem 160 (lower direction)"
+      lean: "PalomarRoth.erdos160_lower"
+      module: "Solution"
+      status: "proved"
+      note: "All finite palettes and all valid colourings; no solution of the full asymptotics is claimed."
+acknowledgements: "Mathlib; Kelley–Meka, Bloom–Sisask, and Raghavan for the additive-combinatorial methods."

@@ -1,0 +1,120 @@
+--- old/E160Upper/CentreBounds.lean
++++ v435/E160Upper/CentreBounds.lean
+@@ -167,7 +167,7 @@
+   have hδn : δ * (n:ℝ) = 10000 := by
+     rw [hn,show δ = (1/10000)*(1/(k:ℝ)^2) from rfl]
+     field_simp
+-    <;> norm_num
++    norm_num
+   have hsq : (ri/r)^2 = 1-δ/2 := by
+     have he : ri^2 = (1-δ/2)*(n:ℝ) := sq_sqrt (by positivity)
+     have he' : r^2 = n := sq_sqrt hnp.le
+--- old/E160Upper/CentreMeasure.lean
++++ v435/E160Upper/CentreMeasure.lean
+@@ -26,7 +26,7 @@
+   let F : E → (ι → Bool) := fun z i => if z ∈ S i then true else false
+   let α := ↥(range F)
+   let G : E → α := rangeFactorization F
+-  have hf : Measurable F := measurable_pi_lambda _ fun i =>
++  have hf : Measurable F := Measurable.of_eval fun i =>
+     Measurable.ite (hS i) measurable_const measurable_const
+   have hg : Measurable G := hf.subtype_mk
+   let point : α → E := Function.surjInv (rangeFactorization_surjective (f:=F))
+--- old/E160Upper/CentreProbability.lean
++++ v435/E160Upper/CentreProbability.lean
+@@ -61,7 +61,7 @@
+   rw [← mul_sum]
+   refine mul_le_mul_of_nonneg_left ?_ (p.pos a)
+   by_cases h : ∃ i, A i a
+-  · rw [if_pos h]
++  · rw [ite_eq_left h]
+     obtain ⟨i,hi⟩ := h
+     simpa [hi] using (single_le_sum (f := fun i => if A i a then (1:ℝ) else 0)
+       (fun i _ => by split <;> simp) (mem_univ i))
+@@ -111,7 +111,7 @@
+   rw [he, p.pr_all (fun i a => ¬ A i a)]
+   calc
+     _ ≤ ∏ _i : Fin n, exp (-b) := by
+-      refine prod_le_prod (fun i _ => p.pr_nonneg _) fun i _ => ?_
++      refine prod_le_prod₀ (fun i _ => p.pr_nonneg _) fun i _ => ?_
+       rw [p.pr_neg]
+       linarith [h i,add_one_le_exp (-b)]
+     _ = _ := by simp [← exp_nat_mul]
+@@ -147,7 +147,7 @@
+       · rw [zero_mul]; positivity
+     _ = ∏ i, ∑ a, p.w a * g i a := (Fintype.prod_sum (fun i a => p.w a * g i a)).symm
+     _ ≤ ∏ _i : Fin n, exp ((exp z - 1) * b) := by
+-      refine prod_le_prod ?_ ?_
++      refine prod_le_prod₀ ?_ ?_
+       · exact fun i _ => sum_nonneg fun a _ => mul_nonneg (p.pos a) (exp_pos _).le
+       · intro i _
+         rw [hg]
+--- old/E160Upper/CentreSelection.lean
++++ v435/E160Upper/CentreSelection.lean
+@@ -118,7 +118,7 @@
+       _ = ∏ _j : Fin m, exp (-(1:ℝ)/2) := by
+         rw [prod_const, card_univ, Fintype.card_fin, ← exp_nat_mul]
+         congr 1; ring
+-      _ ≤ _ := prod_le_prod (fun j _ => (exp_pos _).le)
++      _ ≤ _ := prod_le_prod₀ (fun j _ => (exp_pos _).le)
+         (fun j _ => block_prob p _ _ (hmid j) (hsmall j))
+   apply (((p.tensor Q).tensor m).pr_none
+     (fun _ : Fin L => whole Q mid small) (fun _ => hp)).trans
+--- old/E160Upper/Digits.lean
++++ v435/E160Upper/Digits.lean
+@@ -5,7 +5,7 @@
+ public import Mathlib.Data.Fintype.Prod
+ public import Mathlib.Data.Fintype.BigOperators
+ public import Mathlib.Data.Fintype.EquivFin
+-public import Mathlib.Data.Real.Basic
++public import Mathlib.Basic.Real.Basic
+ public import Mathlib.Tactic.Linarith
+ public import Mathlib.Tactic.NormNum
+ public import Mathlib.Tactic.Ring
+--- old/E160Upper/HashCover.lean
++++ v435/E160Upper/HashCover.lean
+@@ -89,13 +89,13 @@
+     have hp' : p.1 x = p.1 y := (mem_filter.mp (mem_product.mp hp).1).2
+     have hq' : q.1 x = q.1 y := (mem_filter.mp (mem_product.mp hq).1).2
+     have hze (z : C) (hz : z ≠ x) : p.1 z = q.1 z := by
+-      simpa only [replace, if_neg hz] using congrFun he z
++      simpa only [replace, ite_eq_right hz] using congrFun he z
+     apply Prod.ext
+     · funext z
+       by_cases hz : z = x
+       · rw [hz, hp', hq', hze y hxy.symm]
+       · exact hze z hz
+-    · simpa only [replace, if_pos rfl] using congrFun he x
++    · simpa only [replace, ite_eq_left rfl] using congrFun he x
+   simpa only [bad, card_product, card_univ, Fintype.card_fin, Fintype.card_fun] using hh
+ 
+ /-- F hash functions suffice for all vertices of S at fixed scale, family
+--- old/E160Upper/SignMoments.lean
++++ v435/E160Upper/SignMoments.lean
+@@ -81,12 +81,12 @@
+ 
+ theorem flip_at (i : Fin D) (ω : Sign D) : coeff (flip i ω i) = -coeff (ω i) := by
+   change coeff ((if i = i then Equiv.swap false true else Equiv.refl Bool) (ω i)) = _
+-  rw [if_pos rfl]
++  rw [ite_eq_left rfl]
+   cases ω i <;> simp [coeff]
+ 
+ theorem flip_ne {i j : Fin D} (h : j ≠ i) (ω : Sign D) : flip i ω j = ω j := by
+   change (if j = i then Equiv.swap false true else Equiv.refl Bool) (ω j) = _
+-  rw [if_neg h]; rfl
++  rw [ite_eq_right h]; rfl
+ 
+ theorem row_moment_aux (v : Fin D → ℝ) (hv : ∑ i, v i^2 = 1)
+     (t : ℝ) (ht : t = 8 ∨ t = -8) (s : Finset (Fin D)) :
+@@ -152,9 +152,9 @@
+   let b := fun i : ι => if i ∈ s then exp c else 1
+   have hb (i : ι) : (∑ ω, f i ω) ≤ (Fintype.card Ω : ℝ) * b i := by
+     by_cases hi : i ∈ s
+-    · simpa only [f,b,if_pos hi] using h
++    · simpa only [f,b,ite_eq_left hi] using h
+     · simp [f,b,hi]
+-  apply (prod_le_prod (fun i _ => sum_nonneg fun ω _ => by unfold f; split <;> positivity)
++  apply (prod_le_prod₀ (fun i _ => sum_nonneg fun ω _ => by unfold f; split <;> positivity)
+     (fun i _ => hb i)).trans
+   rw [prod_mul_distrib]
+   simp [b, Real.exp_nat_mul]

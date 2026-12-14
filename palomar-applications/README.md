@@ -1,11 +1,13 @@
-# Three draft Palomar submissions
+# Import into 555tery/palomar-formalization
 
-**Not ready for submission:** the proof modules and metadata still need to be imported and replayed. Use the same repository, but select the appropriate nested project and comparator configuration, then pin the final complete commit SHA.
+The existing root project C96 and its Lean 4.36.0 toolchain remain untouched. The two nested Lake projects retain their pinned Lean 4.35.0 toolchain. The existing Apache-2.0 root licence applies; review the prepared author/provenance metadata before publishing. The historical SHA256SUMS and proof/evidence files remain unchanged. The staging notes inside the projects predate the monorepo decision; use this guide for repository layout.
 
-| Result | Project directory | Comparator | Declaration |
-|---|---|---|---|
-| Erdős 142: quantitative Roth bound | `roth-2-11` | `comparator-roth.json` | `PalomarRoth.quantitative_roth` |
-| Erdős 160: lower bound | `roth-2-11` | `comparator-160-lower.json` | `PalomarRoth.erdos160_lower` |
-| Erdős 160: upper bound | `erdos160-upper` | `comparator.json` | `E160Upper.erdos160_upper` |
+From a terminal authenticated to GitHub (e.g. a Codespace), unpack this ZIP and run `bash import.sh /path/to/clean/clone`. If no clone path is given, the script clones the target repository to `./palomar-formalization`. It checks the origin, clean status, branch and path collisions, creates a branch and commits the import. It does NOT push unless `--push` is passed as the second argument. With `--push` it pushes the new branch, without force; open and merge a PR after review. Verify both nested projects at the final commit, then submit three separate configurations (see applications/).
 
-The lower colouring bound is a corollary of the Roth bound. All three are one-sided estimates, not complete solutions of the original problems. No fresh build, independent peer review, or Palomar acceptance is claimed for this branch. Complete the import, check author/license metadata, and rerun all three configurations before submitting.
+| Result | Project directory | Comparator configuration |
+|---|---|---|
+| Quantitative Roth (142) | roth-2-11 | comparator-roth.json |
+| Erdős 160 lower | roth-2-11 | comparator-160-lower.json |
+| Erdős 160 upper | erdos160-upper | comparator.json |
+
+Use the same public repository for all three and the exact full SHA of the final public commit. Do not claim verification based solely on historical logs. The new one-theorem configurations require fresh verification. Palomar submission still requires the responsible submitter to confirm authorization.
