@@ -1,6 +1,6 @@
 # Erdős–Freud #160: upper bound and Palomar preflight
 
-**Local comparison packet, not a registration or a priority claim.** The status of the proof and replay must be established from the build logs for the exact submitted revision, not inferred from the presence of the wrappers.
+**Scope and prior-work comparison, not a registration or a priority claim.** For current attribution, licensing and pre-submission assessment see [README.md](README.md) and [formalization.yaml](formalization.yaml).
 
 ## What the compared declaration means
 
@@ -20,7 +20,9 @@ The statement asks for a finite palette and a witness colouring rather than usin
 
 The proposed exponent is smaller on #160: the ratio $L^{3/4}(\log L)^{1/4}/(L/\log L)=((\log L)^5/L)^{1/4}$ tends to zero. This compares the formulas asymptotically, not the colour counts at any particular $N$. The new four-term statement is narrower in scope than Davis's. The search did not identify an earlier equal or stronger bound of this form; it cannot establish priority.
 
-## Mechanical and editorial checks
+## Historical mechanical and editorial checklist
+
+This is the original staging checklist, retained for provenance. It is not a list of outstanding author or licence approvals.
 
 1. Preserve the matching statement in `Challenge.lean` and `Solution.lean`. Only Challenge may leave that theorem as a hole. Solution refers to the **unconditional** endpoint `E160Upper.upper` in `E160Upper.FullProof`; a theorem with the cofinal colouring construction as a premise is insufficient. The comparator tests one theorem with no definition holes.
 2. Follow the [binding policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md) and [template](https://github.com/PalomarRegistry/PalomarTemplate). At inspection the [minimum](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/toolchains.json) was v4.35.0-rc2; v4.33.1 is below it. Use a matching Mathlib revision and [supported renderer](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/verso-toolchains.json), for example v4.35.0 or v4.36.0. Pin the toolchain, Lakefile, and manifest and rebuild, rather than only changing the version file.

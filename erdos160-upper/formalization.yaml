@@ -1,4 +1,4 @@
-# Prepared for author approval; authorship, automation provenance and licence must be confirmed before publication.
+# Active metadata for the Erdős 160 upper-bound submission.
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
@@ -82,22 +82,19 @@ status:
 automation:
   methods:
   - method: agent
-    models:
-    - GPT-6.3 Astra
     framework: ChatGPT
     tool_setup: Parallel AI-assisted proof development, review and repair using Lean 4 and Mathlib.
     cost:
       wall_time: not tracked
       spend_usd: not tracked
-      hardware: cloud CPU
     prompting_notes: Formalize the four-term estimate from the working note, check its quantifiers, and
       review prior bounds separately.
   spend_usd: not tracked
-  notes: The human requester directed the research. AI agents generated and revised the Lean proofs and
-    documentation and checked the statement against the problem. Model labels and original run details
-    are reported in the supplied project provenance; authors/maintainers must confirm them before submission.
-    This preparation used ChatGPT to review statement fidelity and prepare metadata and configuration;
-    no proof code was altered.
+  notes: Danil Pokulevskii directed the research. ChatGPT agents assisted with proof development,
+    Lean formalization, documentation and review. Original development model and run identifiers,
+    hardware, elapsed time and cost were not independently verified and are not asserted here.
+    The submission preparation checked statement fidelity, prior bounds and documentation;
+    the editorial revision did not change any proof code.
 fidelity:
   divergences: Only H = 3 and progressions contained in [1,N] are compared. An existential palette replaces
     the minimum. The proof uses specialized digit stamps and 1024 systems of sign projections instead
@@ -106,12 +103,14 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-  - AI review agents (GPT-6.3 Astra)
-  notes: The supplied archive reports successful local Lean 4.35.0 Comparator checking with Lean, NanoDa
-    and con-ron, with only the three standard axioms. The present preparation checks source bytes and
-    declaration types, not a new Lean or Comparator run. The historical checked435.sha256 differs for
-    scripts/verify-palomar-comparator.sh only; rerun the official verification for the final commit. No
-    independent human peer review, priority determination or registry acceptance is claimed.
+  - ChatGPT AI review agents
+  notes: Before submission, separate ChatGPT agent passes compared the Lean quantifiers, palette,
+    interval and progression condition with the source problem, read the proof route for
+    unconditionality, and compared earlier upper bounds for the same four-term problem.
+    No independent human peer review is documented. Separately, local Comparator replay on the
+    proof snapshot accepted the statement with Lean, NanoDa and con-ron; that was mechanical
+    verification, not editorial or mathematical peer review. The current revision changes
+    documentation only and does not claim a new replay or Palomar acceptance.
 alignment:
   namespace: E160Upper
   statements:

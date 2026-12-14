@@ -38,4 +38,4 @@ These two nested Lake projects retain their pinned Lean 4.35.0 and Mathlib versi
 | Erdős 160: lower bound, exponent 2/11 (corollary) | [Challenge](roth-2-11/Challenge.lean) / [Solution](roth-2-11/Solution.lean) | [Config](roth-2-11/comparator-160-lower.json) |
 | Erdős 160: upper bound, exponent 3/4 with log-log correction | [Challenge](erdos160-upper/Challenge.lean) / [Solution](erdos160-upper/Solution.lean) | [Config](erdos160-upper/comparator.json) |
 
-[Draft submission instructions](palomar-applications/README.md).
+[Active Erdős 160 upper-bound submission documentation](erdos160-upper/README.md). [Historical import instructions](palomar-applications/README.md) are retained for provenance only.

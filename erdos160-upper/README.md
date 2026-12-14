@@ -42,20 +42,36 @@ Haar-based proof sketch, not the source of the Lean proof. `README-PALOMAR.md`
 identifies earlier work and describes the submission checks. No external
 priority, review, submission, or registration is implied by these files.
 
+## Attribution, licence and review
+
+Danil Pokulevskii (GitHub: 555tery) is the author and responsible maintainer
+for this submission. This project is distributed under Apache-2.0; see the
+[repository licence](../LICENSE).
+
+ChatGPT agents assisted with mathematical development, Lean formalization
+and editing. Original model and run identifiers, hardware, elapsed time and
+cost are not independently verified. Before submission, separate ChatGPT
+agent passes compared the Lean statement with the original problem, checked
+that the proof has no conditional mathematical premise, and compared prior
+upper bounds for the same four-term problem. No independent human peer
+review is documented. See [the comparison and scope](README-PALOMAR.md).
+
+`formalization.yaml` is the active metadata. `formalization.draft.yaml`,
+`LICENSE.proposed` and the [import instructions](../palomar-applications/README.md)
+are historical staging material, not pending approval instructions or
+alternative metadata for this submission.
+
 ## Local reproduction
 
 Install the Lean toolchain in lean-toolchain, then run lake exe cache get,
 lake build, and scripts/verify-palomar-comparator.sh on Linux. Use the
 exact Mathlib revision and transitive pins in lake-manifest.json.
-Before a public submission, choose a licence and confirm the authorship
-metadata; LICENSE.proposed and formalization.draft.yaml are draft
-administrative files, not a grant or submission on anyone's behalf.
+
 
 ## Verified snapshot
 
 The full project built on Lean 4.35.0. The official local Comparator matched
 the statement and accepted it with the Lean default kernel, NanoDa, and
-con-ron. The verified source and dependencies are hashed below. The local
+con-ron. The logs and manifests record the proof snapshot; this editorial revision does not claim a fresh replay. The local
 sandbox used an extra offline namespace to accommodate the host; neither
-Comparator nor the proof sources were patched. No hosted Palomar run or
-registration has occurred.
+Comparator nor the proof sources were patched. This local replay is mechanical verification, not peer review or evidence of a hosted Palomar run.
