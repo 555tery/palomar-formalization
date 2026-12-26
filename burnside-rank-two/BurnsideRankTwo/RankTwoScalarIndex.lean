@@ -97,6 +97,10 @@ theorem scalarPullPush_periodic (p k : ℕ) [Fact p.Prime]
     exact traceResidual_periodic p k
   · exact rank_two_trace_identity p k
 
+/-- The primitive scalar lattice index of research log 55, §5. The common
+periodic kernel of the orthogonal projection is divided out integrally; the
+transpose determinant identity computes exactly the same projected index as
+the covolume calculation. Here the upper exponent is `k+1` and `m=p^k`. -/
 set_option maxHeartbeats 1000000 in
 theorem scalarTop_index (p k : ℕ) [Fact p.Prime] :
     ∃ t : ℕ,
@@ -133,7 +137,10 @@ theorem scalarTop_index (p k : ℕ) [Fact p.Prime] :
     calc
       Fintype.card (B × Fin d) = Fintype.card B*d := by rw [Fintype.card_prod,Fintype.card_fin]
       _ = Fintype.card C*e := by rw [hB,hC,hde]; ring
-      _ = Fintype.card (C × Fin e) := by rw [Fintype.card_prod,Fintype.card_fin])
+      _ = Fintype.card (C × Fin e) := by
+        have h := Fintype.card_prod C (Fin e)
+        rw [Fintype.card_fin] at h
+        exact h.symm)
   have hr (b : B) : Nat.card {a // reducePlane p k a=b} = d+1 := by
     rw [scalarPlane_fiber_card p k hp,hdp]
   have hs (c : C) : Nat.card {a // reduceDirectionArray p k a=c} = e+1 := by
