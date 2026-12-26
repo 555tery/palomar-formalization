@@ -64,7 +64,6 @@ theorem gram_index_square {ι : Type*} [Fintype ι] [DecidableEq ι]
     (Mᵀ * G * M).det = (f.range.toAddSubgroup.index : ℚ)^2 * G.det := by
   rw [gram_det_change, index_range_det f hf, hM, ← Int.cast_det,
     LinearMap.det_toMatrix]
-  push_cast
-  rw [sq_abs]
+  rw [Nat.cast_natAbs, Int.cast_abs, sq_abs]
 
 end BurnsideRankTwo
