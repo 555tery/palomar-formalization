@@ -36,6 +36,7 @@ theorem coverTransfer_array_basis_x (n m : ℕ) [NeZero n] [NeZero m]
           if φ a = b then intPointDelta (binaryNegGrid n a) x else 0 := by
       by_cases h : φ a = b <;> simp [h]
     try simp_rw [hterm]
+    simp only [ite_apply, Pi.zero_apply]
     change (∑ a : Binary.A n,
       if φ a = b then intPointDelta (binaryNegGrid n a) x else 0) =
         intPointDelta (binaryNegGrid m b) (π x)
@@ -100,6 +101,7 @@ theorem coverTransfer_array_basis_y (n m : ℕ) [NeZero n] [NeZero m]
           if φ a = b then intPointDelta (binaryNegGrid n a) x else 0 := by
       by_cases h : φ a = b <;> simp [h]
     try simp_rw [hterm]
+    simp only [ite_apply, Pi.zero_apply]
     change (∑ a : Binary.A n,
       if φ a = b then intPointDelta (binaryNegGrid n a) x else 0) =
         intPointDelta (binaryNegGrid m b) (π x)
