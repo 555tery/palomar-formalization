@@ -54,18 +54,18 @@ theorem join_split (x : FreeAbelianGroup (A ⊕ B)) :
 theorem split_join_left (x : FreeAbelianGroup A) :
     splitSumHom A B (FreeAbelianGroup.map Sum.inl x) = (x,0) := by
   induction x using FreeAbelianGroup.induction_on with
-  | zero => simp
+  | zero => rw [map_zero,map_zero]; rfl
   | of a => simp [splitSumHom,FreeAbelianGroup.map_of_apply,FreeAbelianGroup.lift_apply_of]
-  | neg x hx => simp [map_neg,hx]
-  | add x y hx hy => simp [map_add,hx,hy]
+  | neg x hx => rw [map_neg,map_neg,hx]; rfl
+  | add x y hx hy => simp only [map_add,hx,hy]; rfl
 
 theorem split_join_right (y : FreeAbelianGroup B) :
     splitSumHom A B (FreeAbelianGroup.map Sum.inr y) = (0,y) := by
   induction y using FreeAbelianGroup.induction_on with
-  | zero => simp
+  | zero => rw [map_zero,map_zero]; rfl
   | of a => simp [splitSumHom,FreeAbelianGroup.map_of_apply,FreeAbelianGroup.lift_apply_of]
-  | neg x hx => simp [map_neg,hx]
-  | add x y hx hy => simp [map_add,hx,hy]
+  | neg x hx => rw [map_neg,map_neg,hx]; rfl
+  | add x y hx hy => simp only [map_add,hx,hy]; rfl
 
 theorem split_join (x : FreeAbelianGroup A × FreeAbelianGroup B) :
     splitSumHom A B (joinSumHom A B x) = x := by
@@ -124,9 +124,10 @@ noncomputable def edgeChainCoordinates (p l : ℕ) (hp : 0<p)
     Equiv.prodCongr (Equiv.refl _) (ResidueTree.edgePartition p).symm
   let e3 : Q × ((ResidueTree.TreeIndex p ⊕ Fin 2) ⊕ ResidueTree.ExtraEdge p) ≃ (T ⊕ C) ⊕ F :=
     (Equiv.prodSumDistrib _ _ _).trans (Equiv.sumCongr (Equiv.prodSumDistrib _ _ _) (Equiv.refl _))
-  exact (relabel ((e1.trans e2).trans e3)).trans
-    ((splitSum (T ⊕ C) F).trans ((splitSum T C).prodCongr (AddEquiv.refl _)).trans
-      (AddEquiv.prodAssoc _ _ _))
+  let e4 : (FreeAbelianGroup T × FreeAbelianGroup C) × FreeAbelianGroup F ≃+
+      FreeAbelianGroup T × FreeAbelianGroup C × FreeAbelianGroup F := AddEquiv.prodAssoc
+  exact (((relabel ((e1.trans e2).trans e3)).trans (splitSum (T ⊕ C) F)).trans
+      ((splitSum T C).prodCongr (AddEquiv.refl (FreeAbelianGroup F)))).trans e4
 
 end ChainCoordinates
 end BurnsideRankTwo

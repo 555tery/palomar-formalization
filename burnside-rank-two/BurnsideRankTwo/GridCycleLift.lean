@@ -30,7 +30,8 @@ theorem scaled_value (p l a : ℕ) :
       _ = p*(a%l+l*(a/l)) := by ring
       _ = _ := by rw [Nat.mod_add_div]
   have h := congrArg (fun x : ℕ => (x : ZMod (p*l))) he
-  simpa only [Nat.cast_add,Nat.cast_mul,ZMod.natCast_self,zero_mul,add_zero] using h
+  rw [Nat.cast_add, Nat.cast_mul (p*l) (a/l), ZMod.natCast_self, zero_mul, add_zero] at h
+  exact h
 
 theorem fineRoot_step_x (p l : ℕ) (b : Grid l) (j : ℕ) :
     fineRoot p l b*(gridProjection (p*l) (FreeGroup.of (0 : Fin 2)))^j =
@@ -55,6 +56,10 @@ theorem fineRoot_step_y (p l : ℕ) (b : Grid l) (j : ℕ) :
 theorem fineRoot_step_endpoint (p l : ℕ) [NeZero l] (b : Grid l) (i : Fin 2) :
     fineRoot p l b*(gridProjection (p*l) (FreeGroup.of i))^p =
       fineRoot p l (b*gridProjection l (FreeGroup.of i)) := by
+  have hscale (x : ZMod l) : ((p*(x+1).val : ℕ) : ZMod (p*l)) = (p*x.val+p : ℕ) := by
+    calc
+      _ = ((p*((x.val : ZMod l)+1).val : ℕ) : ZMod (p*l)) := by rw [ZMod.natCast_zmod_val]
+      _ = _ := by rw [← Nat.cast_one,← Nat.cast_add,ZMod.val_natCast,scaled_value,Nat.mul_add,Nat.mul_one]
   have hi : i=0 ∨ i=1 := by
     by_cases h : i=0
     · exact Or.inl h
@@ -68,15 +73,13 @@ theorem fineRoot_step_endpoint (p l : ℕ) [NeZero l] (b : Grid l) (i : Fin 2) :
         ((p*b.toAdd.2.val : ℕ) : ZMod (p*l))) =
       Multiplicative.ofAdd (((p*(b.toAdd.1+1).val : ℕ) : ZMod (p*l)),
         ((p*(b.toAdd.2+0).val : ℕ) : ZMod (p*l)))
-    rw [add_zero,← ZMod.natCast_zmod_val b.toAdd.1,← Nat.cast_one,← Nat.cast_add,
-      ZMod.val_natCast,scaled_value,Nat.mul_add,Nat.mul_one]
+    rw [add_zero,hscale]
   · rw [fineRoot_step_y,gridProjection_y]
     change Multiplicative.ofAdd (((p*b.toAdd.1.val : ℕ) : ZMod (p*l)),
         ((p*b.toAdd.2.val+p : ℕ) : ZMod (p*l))) =
       Multiplicative.ofAdd (((p*(b.toAdd.1+0).val : ℕ) : ZMod (p*l)),
         ((p*(b.toAdd.2+1).val : ℕ) : ZMod (p*l)))
-    rw [add_zero,← ZMod.natCast_zmod_val b.toAdd.2,← Nat.cast_one,← Nat.cast_add,
-      ZMod.val_natCast,scaled_value,Nat.mul_add,Nat.mul_one]
+    rw [add_zero,hscale]
 
 theorem fineRoot_inner_step (p l : ℕ) (hp : 0<p) [NeZero l]
     (b : Grid l) (i : Fin 2) (j : ℕ) (hj : j<p) :
@@ -102,6 +105,7 @@ theorem fineRoot_inner_step (p l : ℕ) (hp : 0<p) [NeZero l]
         ZMod.natCast_zmod_val,ZMod.natCast_zmod_val]
       rfl
     · simp only [edgeLabel, if_pos rfl,ite_true]
+      change (if residueVal p l ((p*b.toAdd.1.val+j : ℕ) : ZMod (p*l))+1=p then _ else _) = _
       rw [residue_natCast,Nat.add_mod]
       simp [Nat.mod_eq_of_lt hj]
   · rw [fineRoot_step_y]
@@ -115,6 +119,7 @@ theorem fineRoot_inner_step (p l : ℕ) (hp : 0<p) [NeZero l]
         ZMod.natCast_zmod_val,ZMod.natCast_zmod_val]
       rfl
     · simp only [edgeLabel, if_neg (by decide : (1 : Fin 2) ≠ 0)]
+      change (if residueVal p l ((p*b.toAdd.2.val+j : ℕ) : ZMod (p*l))+1=p then _ else _) = _
       rw [residue_natCast,Nat.add_mod]
       simp [Nat.mod_eq_of_lt hj]
 
