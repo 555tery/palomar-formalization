@@ -62,4 +62,38 @@ theorem kernel_card_right (n : ℕ) [NeZero n]
   rw [← Nat.card_congr (kernelEquivRight a u).toEquiv]
   rw [Nat.card_eq_fintype_card, ZMod.card]
 
+def kernelSwap (a b : R) : linearKernel a b ≃+ linearKernel b a where
+  toFun v := ⟨(v.1.2, v.1.1), by
+    change b * v.1.2 + a * v.1.1 = 0
+    rw [add_comm]
+    exact v.property⟩
+  invFun v := ⟨(v.1.2, v.1.1), by
+    change a * v.1.2 + b * v.1.1 = 0
+    rw [add_comm]
+    exact v.property⟩
+  left_inv _ := by apply Subtype.ext; rfl
+  right_inv _ := by apply Subtype.ext; rfl
+  map_add' _ _ := by apply Subtype.ext; rfl
+
+theorem primitive_kernel_equiv (a b : R) (h : IsUnit a ∨ IsUnit b) :
+    Nonempty (R ≃+ linearKernel a b) := by
+  rcases h with ⟨u, hu⟩ | ⟨u, hu⟩
+  · subst a
+    exact ⟨(kernelEquivRight b u).trans (kernelSwap b (u : R))⟩
+  · subst b
+    exact ⟨kernelEquivRight a u⟩
+
+theorem primitive_kernel_card (n : ℕ) [NeZero n] (a b : ZMod n)
+    (h : IsUnit a ∨ IsUnit b) :
+    Nat.card (linearKernel a b) = n := by
+  obtain ⟨e⟩ := primitive_kernel_equiv a b h
+  rw [← Nat.card_congr e.toEquiv, Nat.card_eq_fintype_card, ZMod.card]
+
+theorem primitive_kernel_cyclic (n : ℕ) [NeZero n] (a b : ZMod n)
+    (h : IsUnit a ∨ IsUnit b) :
+    ∃ g : linearKernel a b, ∀ v : linearKernel a b, ∃ m : ℕ, v = m • g := by
+  obtain ⟨e⟩ := primitive_kernel_equiv a b h
+  refine ⟨e 1, fun v => ⟨(e.symm v).val, ?_⟩⟩
+  rw [← map_nsmul, nsmul_eq_mul, mul_one, ZMod.natCast_zmod_val, AddEquiv.apply_symm_apply]
+
 end BurnsideRankTwo
