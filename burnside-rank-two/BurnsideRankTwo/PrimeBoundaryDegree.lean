@@ -20,7 +20,8 @@ theorem shiftDiff_x_monomial (i j : ℕ) :
     primeShiftDiff p (1,0) (rawMonomial p i j) =
       ∑ r ∈ Finset.range i, (i.choose r : ZMod p) • rawMonomial p r j := by
   funext v
-  change (v.1+1)^i * v.2^j - v.1^i*v.2^j = _
+  change rawMonomial p i j (v+(1,0)) - rawMonomial p i j v = _
+  simp only [rawMonomial,Prod.fst_add,Prod.snd_add,add_zero]
   have hex : (v.1+1)^i-v.1^i =
       ∑ r ∈ Finset.range i, v.1^r * (i.choose r : ZMod p) := by
     rw [add_pow,Finset.sum_range_succ]
@@ -35,7 +36,8 @@ theorem shiftDiff_y_monomial (i j : ℕ) :
     primeShiftDiff p (0,1) (rawMonomial p i j) =
       ∑ r ∈ Finset.range j, (j.choose r : ZMod p) • rawMonomial p i r := by
   funext v
-  change v.1^i*(v.2+1)^j-v.1^i*v.2^j = _
+  change rawMonomial p i j (v+(0,1)) - rawMonomial p i j v = _
+  simp only [rawMonomial,Prod.fst_add,Prod.snd_add,add_zero]
   have hex : (v.2+1)^j-v.2^j =
       ∑ r ∈ Finset.range j, v.2^r * (j.choose r : ZMod p) := by
     rw [add_pow,Finset.sum_range_succ]
@@ -74,7 +76,7 @@ theorem shiftDiff_x_degree_exact (d : ℕ) (hd : d+1 < p) :
   let S := (degreeSpan p (d+1)).map (primeShiftDiff p (1,0))
   have hmono (i : ℕ) : ∀ j, i+j ≤ d → rawMonomial p i j ∈ S := by
     induction i using Nat.strong_induction_on with
-    | h i ih =>
+    | ind i ih =>
       intro j hij
       have hbig : primeShiftDiff p (1,0) (rawMonomial p (i+1) j) ∈ S :=
         ⟨_,rawMonomial_mem p (by omega),rfl⟩
