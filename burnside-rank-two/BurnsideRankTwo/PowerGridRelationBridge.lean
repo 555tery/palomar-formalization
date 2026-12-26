@@ -34,7 +34,8 @@ theorem inducedNormCycleLattice_as_edges (h : Q →* D) (p : Words d →* D) (n 
   apply le_antisymm
   · rw [AddSubgroup.map_le_iff_le_comap,CoefficientNorm.normLattice,AddSubgroup.closure_le]
     rintro _ ⟨t,g,x,rfl⟩
-    change (CoefficientNorm.cyclicNorm (fun a => shiftCycle p (h a)) n t g x).val ∈ _
+    change (CoefficientNorm.cyclicNorm (fun a => shiftCycle p (h a)) n t g x).val ∈
+      AddSubgroup.closure (inducedNormCycles h p n)
     rw [subtype_cyclicNorm_along]
     exact AddSubgroup.subset_closure ⟨t,g,x.val,x.property,rfl⟩
   · rw [AddSubgroup.closure_le]
@@ -158,7 +159,8 @@ theorem binary_induced_relation_decomposition (p k : ℕ) [Fact p.Prime]
         inducedNormCycles (binaryInducedEmbed p k) (Binary.P (p^(k+1))) (p^k))
   let E := binaryGridProductEquiv p k
   have hcomp : E.toMonoidHom.comp (binaryInducedEmbed p k)=scaleEmbed p (p^k) := by
-    ext t
+    apply MonoidHom.ext
+    intro t
     exact binaryGridProduct_embed p k t
   have hm : B.map (edgeRelabel E 2).toAddMonoidHom =
       (fineInducedRelations p (p^k)).map (edgeBoundary (gridProjection (p*p^k))).ker.subtype := by
