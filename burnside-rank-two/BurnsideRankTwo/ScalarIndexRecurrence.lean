@@ -21,7 +21,6 @@ theorem scalar_index_factor (p k : ℕ) [Fact p.Prime] :
   unfold scalarIndex
   rw [split_index _ (periodicFunctions (reducePlane p (k+1)))]
   rw [rank_two_norm_join_periodic p k]
-  rw [show (k+1)+1=k+2 by omega] at htop
   rw [htop, AddSubgroup.inf_relIndex_right, rank_two_scalar_periodic_relIndex]
 
 theorem scalar_index_zero (p : ℕ) : scalarIndex p 0 = 1 := by
@@ -59,7 +58,7 @@ theorem scalar_index_one (p : ℕ) [Fact p.Prime] :
   scalarIndex p 1 = p^(p*(p-1)/2) := by
   unfold scalarIndex
   have h := prime_full_norm_eq_directionSum p
-  simp only [zero_add,pow_one] at h
+  simp only [zero_add,pow_one] at h ⊢
   rw [h, ← primeLineLattice_eq_directionSum p, primeLineLattice_index]
 
 #print axioms scalar_index_factor
