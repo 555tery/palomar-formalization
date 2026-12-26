@@ -135,7 +135,8 @@ noncomputable def cyclicFiberPush {B : Type} [Fintype B] (q : B → ZMod n) :
   map_zero' := by funext y; simp
   map_add' f g := by
     funext y
-    change (∑ b : B, if q b=y then f b+g b else 0) = _
+    change (∑ b : B, if q b=y then f b+g b else 0) =
+      (∑ b : B, if q b=y then f b else 0)+(∑ b : B, if q b=y then g b else 0)
     rw [← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
     intro b _
