@@ -62,6 +62,21 @@ def prodAction (rho : Q → M →+ M) (sig : Q → N →+ N) (t : Q) :
   map_zero' := by simp
   map_add' x y := by simp
 
+/-- A surjective equivariant map hits the entire lower norm lattice.
+This is the equality needed when the fine cycle module contracts onto
+coarse cycles. -/
+theorem normLattice_map_eq_of_surjective
+    (rho : Q → M →+ M) (sig : Q → N →+ N)
+    (f : M →+ N) (hf : ∀ t x, f (rho t x) = sig t (f x))
+    (hs : Function.Surjective f) (n : ℕ) :
+    (normLattice rho n).map f = normLattice sig n := by
+  apply le_antisymm (normLattice_map_le rho sig f hf n)
+  rw [normLattice, AddSubgroup.closure_le]
+  rintro _ ⟨t,g,y,rfl⟩
+  obtain ⟨x,rfl⟩ := hs y
+  refine ⟨cyclicNorm rho n t g x,AddSubgroup.subset_closure ⟨t,g,x,rfl⟩,?_⟩
+  exact norm_natural rho sig f hf n t g x
+
 /-- Norm-generated coefficient ideal on a direct sum is exactly the
 product of the two respective ideal lattices. -/
 theorem normLattice_prod (rho : Q → M →+ M) (sig : Q → N →+ N) (n : ℕ) :
