@@ -1,0 +1,25 @@
+name: Nonprimitive power chains
+on:
+  push:
+    branches: [burnside-power-lift-terra]
+    paths:
+      - 'burnside-rank-two/BurnsideRankTwo/NonprimitivePower.lean'
+      - '.github/workflows/burnside-power-nonprimitive.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: burnside-rank-two
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: burnside-rank-two
+          auto-config: false
+          build: false
+      - run: lake exe cache get
+      - run: lake build BurnsideRankTwo.NonprimitivePower
