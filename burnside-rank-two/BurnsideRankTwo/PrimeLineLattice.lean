@@ -114,7 +114,12 @@ theorem primeConstant_mem : (1 : (ZMod p × ZMod p) → ℤ) ∈ primeLineLattic
   classical
   have he : (∑ b : ZMod p, primeVerticalRow p b) = 1 := by
     funext v
-    simp [primeVerticalRow,fiberIndicator,primeVerticalForm]
+    simp only [Finset.sum_apply, Pi.one_apply, primeVerticalRow, fiberIndicator, primeVerticalForm,
+      AddMonoidHom.coe_mk, ZeroHom.coe_mk]
+    rw [Finset.sum_eq_single v.1]
+    · simp
+    · intro b _ hb; simp [Ne.symm hb]
+    · simp
   rw [← he]
   exact AddSubgroup.sum_mem _ (fun b _ => primeVerticalRow_mem p b)
 
