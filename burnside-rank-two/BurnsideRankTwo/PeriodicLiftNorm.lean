@@ -361,8 +361,8 @@ theorem gridCurl_boundary_zero (n : ℕ) [NeZero n]
   funext v
   change (f (v+(1,0)+(0,1)) - f (v+(1,0)) -
     (f (v+(0,1)) - f v)) +
-    (-(f (v+(0,1)+(1,0)) - f (v+(0,1))) +
-      (f (v+(1,0)) - f v)) = 0
+    (-(f (v+(0,1)+(1,0)) - f (v+(0,1))) -
+      (-(f (v+(1,0)) - f v))) = 0
   have he : v+(1,0)+(0,1)=v+(0,1)+(1,0) := by abel
   rw [he]
   abel
