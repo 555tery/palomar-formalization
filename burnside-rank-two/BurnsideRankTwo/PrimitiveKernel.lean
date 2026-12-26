@@ -1,0 +1,65 @@
+module
+
+import Mathlib
+
+namespace BurnsideRankTwo
+
+variable {R : Type*} [CommRing R]
+
+def linearKernel (a b : R) : AddSubgroup (R × R) where
+  carrier := {v | a * v.1 + b * v.2 = 0}
+  zero_mem' := by simp
+  add_mem' := by
+    intro x y hx hy
+    change a * x.1 + b * x.2 = 0 at hx
+    change a * y.1 + b * y.2 = 0 at hy
+    change a * (x.1 + y.1) + b * (x.2 + y.2) = 0
+    linear_combination hx + hy
+  neg_mem' := by
+    intro x hx
+    change a * x.1 + b * x.2 = 0 at hx
+    change a * (-x.1) + b * (-x.2) = 0
+    linear_combination -hx
+
+theorem kernel_graph_right (a x y : R) (u : Rˣ) :
+    a * x + (u : R) * y = 0 ↔ y = -(↑(u⁻¹) : R) * a * x := by
+  constructor
+  · intro h
+    have h' : (u : R) * y = -(a * x) := by
+      linear_combination h
+    calc
+      y = (↑(u⁻¹) : R) * ((u : R) * y) := by
+        simp [← mul_assoc]
+      _ = (↑(u⁻¹) : R) * (-(a * x)) := by rw [h']
+      _ = -(↑(u⁻¹) : R) * a * x := by ring
+  · intro h
+    rw [h]
+    calc
+      a * x + (u : R) * (-(↑(u⁻¹) : R) * a * x) =
+          a * x - ((u : R) * (↑(u⁻¹) : R)) * (a * x) := by ring
+      _ = 0 := by simp
+
+def kernelEquivRight (a : R) (u : Rˣ) : R ≃+ linearKernel a (u : R) where
+  toFun x := ⟨(x, -(↑(u⁻¹) : R) * a * x), (kernel_graph_right a x _ u).2 rfl⟩
+  invFun v := v.1.1
+  left_inv _ := rfl
+  right_inv v := by
+    apply Subtype.ext
+    apply Prod.ext
+    · rfl
+    · exact ((kernel_graph_right a v.1.1 v.1.2 u).1 v.property).symm
+  map_add' x y := by
+    apply Subtype.ext
+    apply Prod.ext
+    · rfl
+    · change -(↑(u⁻¹) : R) * a * (x + y) =
+        -(↑(u⁻¹) : R) * a * x + -(↑(u⁻¹) : R) * a * y
+      ring
+
+theorem kernel_card_right (n : ℕ) [NeZero n]
+    (a : ZMod n) (u : (ZMod n)ˣ) :
+    Nat.card (linearKernel a (u : ZMod n)) = n := by
+  rw [← Nat.card_congr (kernelEquivRight a u).toEquiv]
+  rw [Nat.card_eq_fintype_card, ZMod.card]
+
+end BurnsideRankTwo
