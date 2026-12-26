@@ -114,6 +114,7 @@ theorem cyclic_coefficient_delta (n : ℕ) (t g : Multiplicative A)
   change (n/d) • subgroupIndicator (AddSubgroup.zmultiples g.toAdd) (v+t.toAdd-a) =
     ((n/d : ℕ) : ℤ) • subgroupIndicator (AddSubgroup.zmultiples g.toAdd) (v+(t.toAdd-a))
   rw [← add_sub_assoc,nsmul_eq_mul,zsmul_eq_mul]
+  simp
 
 theorem coefficient_array_expand [Fintype A] (f : A → ℤ) :
     f = ∑ a : A, f a • coefficientDelta a := by
