@@ -55,7 +55,7 @@ theorem signed_two_step_defect_induction (p : ℕ) [Fact p.Prime]
     have h := signed_simultaneous_step p k (hcoarse k hk) (hlift k) (hperiodic k)
     apply h.1.ge
     exact ⟨he,hx,hy⟩
-  have hall := two_step_defect_vanishing (signedDefectVanishes p) h0 h1 hstep
+  have hall := two_step_defect_vanishing (fun k => signedDefectVanishes p k) h0 h1 hstep
   refine ⟨hall,?_⟩
   intro k
   exact (signed_simultaneous_step p k (hcoarse k (hall k)) (hlift k) (hperiodic k)).2
