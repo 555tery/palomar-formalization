@@ -12,7 +12,7 @@ theorem deepest_multiple (p k : ℕ) (hp : p.Prime) (r : ZMod (p ^ (k+1)))
     ∃ t : ZMod (p ^ (k+1)), t * r = ((p ^ k : ℕ) : ZMod (p ^ (k+1))) := by
   letI : NeZero (p ^ (k+1)) := ⟨pow_ne_zero _ hp.ne_zero⟩
   have hv : r.val ≠ 0 := mt (ZMod.val_eq_zero r).mp hr
-  obtain ⟨j, hj, he⟩ := hp.dvd_prime_pow.mp (Nat.gcd_dvd_right r.val (p ^ (k+1)))
+  obtain ⟨j, hj, he⟩ := (Nat.dvd_prime_pow hp).mp (Nat.gcd_dvd_right r.val (p ^ (k+1)))
   have hlt : Nat.gcd r.val (p ^ (k+1)) < p ^ (k+1) :=
     lt_of_le_of_lt (Nat.le_of_dvd (Nat.pos_of_ne_zero hv) (Nat.gcd_dvd_left _ _)) (ZMod.val_lt r)
   have hj' : j ≤ k := by
@@ -86,25 +86,25 @@ theorem deepestPlane_le_two_directions (p k : ℕ) (hp : p.Prime)
     (hne : x ≠ y) : deepestPlane p k ≤ directionLine x ⊔ directionLine y := by
   rcases x with a | a <;> rcases y with b | b
   · apply deepestPlane_le_of_slope p k hp _ a 1 b
-    · exact (show _ ≤ _ ⊔ _ from le_sup_left) ((mem_slope a _).2 (by simp))
-    · exact (show _ ≤ _ ⊔ _ from le_sup_right) ((mem_slope b _).2 (by simp))
+    · exact (show slopeLine a ≤ slopeLine a ⊔ slopeLine b from le_sup_left) ((mem_slope a _).2 (by simp))
+    · exact (show slopeLine b ≤ slopeLine a ⊔ slopeLine b from le_sup_right) ((mem_slope b _).2 (by simp))
     · intro h
       apply hne
       congr
       simpa using (sub_eq_zero.mp h).symm
   · apply deepestPlane_le_of_slope p k hp _ a b.val 1
-    · exact (show _ ≤ _ ⊔ _ from le_sup_left) ((mem_slope a _).2 (by simp))
-    · exact (show _ ≤ _ ⊔ _ from le_sup_right) ((mem_vertical b.val _).2 (by simp))
+    · exact (show slopeLine a ≤ slopeLine a ⊔ verticalLine b.val from le_sup_left) ((mem_slope a _).2 (by simp))
+    · exact (show verticalLine b.val ≤ slopeLine a ⊔ verticalLine b.val from le_sup_right) ((mem_vertical b.val _).2 (by simp))
     · intro h
       exact b.property (isUnit_iff_exists_inv.2 ⟨a, (sub_eq_zero.mp h).symm⟩)
   · apply deepestPlane_le_of_slope p k hp _ b a.val 1
-    · exact (show _ ≤ _ ⊔ _ from le_sup_right) ((mem_slope b _).2 (by simp))
-    · exact (show _ ≤ _ ⊔ _ from le_sup_left) ((mem_vertical a.val _).2 (by simp))
+    · exact (show slopeLine b ≤ verticalLine a.val ⊔ slopeLine b from le_sup_right) ((mem_slope b _).2 (by simp))
+    · exact (show verticalLine a.val ≤ verticalLine a.val ⊔ slopeLine b from le_sup_left) ((mem_vertical a.val _).2 (by simp))
     · intro h
       exact a.property (isUnit_iff_exists_inv.2 ⟨b, (sub_eq_zero.mp h).symm⟩)
   · apply deepestPlane_le_of_vertical p k hp _ a.val b.val 1
-    · exact (show _ ≤ _ ⊔ _ from le_sup_left) ((mem_vertical a.val _).2 (by simp))
-    · exact (show _ ≤ _ ⊔ _ from le_sup_right) ((mem_vertical b.val _).2 (by simp))
+    · exact (show verticalLine a.val ≤ verticalLine a.val ⊔ verticalLine b.val from le_sup_left) ((mem_vertical a.val _).2 (by simp))
+    · exact (show verticalLine b.val ≤ verticalLine a.val ⊔ verticalLine b.val from le_sup_right) ((mem_vertical b.val _).2 (by simp))
     · intro h
       apply hne
       exact congrArg Sum.inr (Subtype.ext (by simpa using (sub_eq_zero.mp h).symm))
