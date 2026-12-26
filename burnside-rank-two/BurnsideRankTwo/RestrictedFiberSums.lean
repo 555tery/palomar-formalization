@@ -31,11 +31,11 @@ theorem restrictFiberMap_card
     Nat.card {a // restrictFiberMap r s q q₀ hcomm b a = c} =
       Nat.card {a : A // r a=b ∧ q a=c.val} := by
   let e : {a // restrictFiberMap r s q q₀ hcomm b a = c} ≃
-      {a : A // r a=b ∧ q a=c.val} where
-    toFun a := ⟨a.val.val, a.val.property, congrArg Subtype.val a.property⟩
-    invFun a := ⟨⟨a.val,a.property.1⟩,Subtype.ext a.property.2⟩
-    left_inv _ := Subtype.ext (Subtype.ext rfl)
-    right_inv _ := Subtype.ext rfl
+      {a : A // r a=b ∧ q a=c.val} :=
+    { toFun := fun a => ⟨a.val.val, a.val.property, congrArg Subtype.val a.property⟩
+      invFun := fun a => ⟨⟨a.val,a.property.1⟩,Subtype.ext a.property.2⟩
+      left_inv := fun _ => Subtype.ext (Subtype.ext rfl)
+      right_inv := fun _ => Subtype.ext rfl }
   exact Nat.card_congr e
 
 theorem pushAlong_comp_fiberwise
@@ -72,6 +72,6 @@ theorem pullAll_zero_fiberwise {ι : Type*} [Fintype ι]
   apply Finset.sum_eq_zero
   intro i _
   change pushAlong r (fun a => g (i,q i a)) b = _
-  rw [pushAlong_comp_fiberwise r s (q i) (q₀ i) (hcomm i) m (hcard i),hg,mul_zero]
+  rw [pushAlong_comp_fiberwise r s (q i) (q₀ i) (hcomm i) m (hcard i) (fun c => g (i,c)) b,hg,mul_zero]
 
 end BurnsideRankTwo
