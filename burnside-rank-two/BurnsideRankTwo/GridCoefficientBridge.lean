@@ -118,6 +118,45 @@ theorem fineInducedIntersection_iff_signed_arrays (p l : ℕ) [NeZero l] [NeZero
     exact congrArg Multiplicative.toAdd hh
   exact grid_signedEdge_norm_along_mem_iff (p*l) l (scaleEmbed p l) hexp z.val
 
+theorem binary_signedEdge_norm_mem_iff (n : ℕ) [NeZero n] (e : Edges (Binary.A n) 2) :
+    e ∈ CoefficientNorm.normLattice (shiftEdges (D:=Binary.A n) (d:=2)) n ↔
+      (binaryEdgeArray n e).1 ∈ weightedNormLattice n
+        (Set.range (fun g : ZMod n × ZMod n => AddSubgroup.zmultiples g)) ∧
+      (binaryEdgeArray n e).2 ∈ weightedNormLattice n
+        (Set.range (fun g : ZMod n × ZMod n => AddSubgroup.zmultiples g)) := by
+  let I := CoefficientNorm.normLattice (shiftEdges (D:=Binary.A n) (d:=2)) n
+  let r := edgeRelabel (binaryGridMulEquiv n) 2
+  have he : e ∈ I ↔ r e ∈ CoefficientNorm.normLattice (shiftEdges (D:=Grid n) (d:=2)) n := by
+    rw [← edgeRelabel_coefficient_norm (binaryGridMulEquiv n) 2 n]
+    constructor
+    · intro he
+      exact ⟨e,he,rfl⟩
+    · rintro ⟨z,hz,hze⟩
+      exact (r.injective hze) ▸ hz
+  rw [he,grid_signedEdge_norm_mem_iff]
+  unfold r
+  rw [gridSignedEdgeArray_relabel]
+
+theorem analyticRelationLattice_le_coefficient_norm (n : ℕ) [NeZero n] :
+    analyticRelationLattice n ≤
+      CoefficientNorm.normLattice (shiftEdges (D:=Binary.A n) (d:=2)) n := by
+  rw [analyticRelationLattice,AddSubgroup.closure_le]
+  rintro _ (⟨⟨t,g⟩,rfl⟩ | ⟨t,g,c,hc,rfl⟩)
+  · rw [power_trace_as_norm]
+    exact AddSubgroup.subset_closure ⟨t,Binary.P n (Binary.secW g),
+      (trace (Binary.P n) (Binary.secW g)).cost 1,rfl⟩
+  · exact AddSubgroup.subset_closure ⟨t,g,c,rfl⟩
+
+theorem analyticRelationLattice_mem_binary_full_norm (n : ℕ) [NeZero n]
+    (e : Edges (Binary.A n) 2) (he : e ∈ analyticRelationLattice n) :
+    e ∈ analyticCycleLattice n ∧
+      (binaryEdgeArray n e).1 ∈ weightedNormLattice n
+        (Set.range (fun g : ZMod n × ZMod n => AddSubgroup.zmultiples g)) ∧
+      (binaryEdgeArray n e).2 ∈ weightedNormLattice n
+        (Set.range (fun g : ZMod n × ZMod n => AddSubgroup.zmultiples g)) :=
+  ⟨analyticRelationLattice_le n he,
+    (binary_signedEdge_norm_mem_iff n e).mp (analyticRelationLattice_le_coefficient_norm n he)⟩
+
 theorem coarseIntersection_le_gridLowerRelations_of_binary_defect (n : ℕ) [NeZero n]
     (hdefect : ∀ e : Edges (Binary.A n) 2, e ∈ analyticCycleLattice n →
       (binaryEdgeArray n e).1 ∈ weightedNormLattice n
@@ -140,6 +179,7 @@ theorem coarseIntersection_le_gridLowerRelations_of_binary_defect (n : ℕ) [NeZ
   obtain ⟨w,hw,hwe⟩ := hh
   exact (Subtype.ext hwe) ▸ hw
 
+#print axioms analyticRelationLattice_mem_binary_full_norm
 #print axioms edgeRelabel_coefficient_norm
 #print axioms fineInducedIntersection_iff_signed_arrays
 #print axioms coarseIntersection_le_gridLowerRelations_of_binary_defect
