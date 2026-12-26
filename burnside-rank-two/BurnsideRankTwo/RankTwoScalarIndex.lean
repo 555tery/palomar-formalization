@@ -24,8 +24,7 @@ theorem scalarPull_range (p k : ℕ) [Fact p.Prime] :
       rw [← directionCoord_ker]
       exact pullInvariant (directionCoord i) (fun c => g (i,c))
     · funext a
-      simp only [Finset.sum_apply]
-      rfl
+      simp only [Finset.sum_apply] <;> rfl
   · rintro ⟨g,hg,rfl⟩
     have hex (i : Direction p k) : ∃ v : ZMod (p^(k+1)) → ℤ,
         periodicPullback (directionCoord i) v = g i := by
@@ -97,6 +96,7 @@ theorem scalarPullPush_periodic (p k : ℕ) [Fact p.Prime]
     exact traceResidual_periodic p k
   · exact rank_two_trace_identity p k
 
+set_option maxHeartbeats 1000000 in
 theorem scalarTop_index (p k : ℕ) [Fact p.Prime] :
     ∃ t : ℕ,
       ((directionSum (directionLine (R := ZMod (p^(k+1))))) ⊔

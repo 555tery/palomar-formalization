@@ -105,7 +105,6 @@ theorem scalarPull_zero_fiberwise (p k : ℕ) [Fact p.Prime]
     (fun i a => directionCoord i a) (fun i a => reducedCoord p k i a)
     (directionCoord_commutes p k) p (directionRestricted_fiber_card p k Fact.out) g
   intro i c
-  rw [← reduceDirectionArray_push_component p k g i c, hg]
-  rfl
+  rw [← reduceDirectionArray_push_component p k g i c, hg] <;> rfl
 
 end BurnsideRankTwo
