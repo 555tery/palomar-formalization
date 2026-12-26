@@ -17,6 +17,19 @@ noncomputable def chartIndex (i : Chart n) (g : Binary.A n) : ZMod n :=
   | Sum.inl c => -c*(Binary.xy g).1+(Binary.xy g).2
   | Sum.inr c => (Binary.xy g).1-c.val*(Binary.xy g).2
 
+def chartLinear (i : Chart n) (v : ZMod n × ZMod n) : ZMod n :=
+  match i with
+  | Sum.inl c => -c*v.1+v.2
+  | Sum.inr c => v.1-c.val*v.2
+
+theorem chartIndex_via_coordinates (i : Chart n) (g : Binary.A n) :
+    chartIndex i g = chartLinear i (Binary.xy g) := by
+  rcases i with c|c <;> rfl
+
+theorem chartIndex_via_negative_coords (i : Chart n) (g : Binary.A n) :
+    chartIndex i g = -chartLinear i (-Binary.xy g) := by
+  rcases i with c|c <;> simp [chartIndex,chartLinear] <;> ring
+
 theorem chartIndex_mul (i : Chart n) (g h : Binary.A n) :
     chartIndex i (g*h) = chartIndex i g + chartIndex i h := by
   rcases i with c|c <;> simp [chartIndex, Binary.xy_mul, mul_add] <;> ring
@@ -60,7 +73,13 @@ noncomputable def cyclicDelta (a : ZMod n) : ZMod n → ℤ :=
 theorem cyclicEvaluation_delta (ζ : K) (a : ZMod n) :
     cyclicEvaluation n ζ (cyclicDelta a) = (integerRoot ζ)^a.val := by
   classical
-  simp [cyclicEvaluation,cyclicDelta]
+  change (∑ x : ZMod n, ((if x=a then 1 else 0 : ℤ) : RootIntegerRing ζ) *
+    (integerRoot ζ)^x.val) = (integerRoot ζ)^a.val
+  rw [Finset.sum_eq_single a]
+  · simp
+  · intro x _ hx
+    simp [hx]
+  · simp
 
 noncomputable def vertexPushforward (q : D → ZMod n) :
     FreeAbelianGroup D →+ (ZMod n → ℤ) :=
@@ -91,7 +110,7 @@ theorem edge_eval_via_pushforward (ζ : K) (χ : D →* RootIntegerRing ζ)
     charEdgeEval χ e = (cyclicEvaluation n ζ (edgePushforward q e).1,
       cyclicEvaluation n ζ (edgePushforward q e).2) := by
   induction e using FreeAbelianGroup.induction_on with
-  | zero => simp; rfl
+  | zero => simp <;> rfl
   | of a =>
     obtain ⟨g,i⟩ := a
     fin_cases i <;>
@@ -105,6 +124,53 @@ theorem chartProjection_via_pushforward {ζ : K} (hζ : IsPrimitiveRoot ζ n)
       (cyclicEvaluation n ζ (edgePushforward (chartIndex i) e).1,
        cyclicEvaluation n ζ (edgePushforward (chartIndex i) e).2) :=
   edge_eval_via_pushforward ζ _ _ (chartChar_eq_pow_chartIndex hζ i) e
+
+noncomputable def finiteDelta {B : Type} (b : B) : B → ℤ := by
+  classical
+  exact fun x => if x=b then 1 else 0
+
+noncomputable def cyclicFiberPush {B : Type} [Fintype B] (q : B → ZMod n) :
+    (B → ℤ) →+ (ZMod n → ℤ) where
+  toFun f y := ∑ b : B, if q b=y then f b else 0
+  map_zero' := by funext y; simp
+  map_add' f g := by
+    funext y
+    change (∑ b : B, if q b=y then f b+g b else 0) =
+      (∑ b : B, if q b=y then f b else 0)+(∑ b : B, if q b=y then g b else 0)
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro b _
+    split <;> simp [*]
+
+theorem cyclicFiberPush_delta {B : Type} [Fintype B] (q : B → ZMod n) (b : B) :
+    cyclicFiberPush q (finiteDelta b) = cyclicDelta (q b) := by
+  classical
+  funext y
+  change (∑ x : B, if q x=y then (if x=b then 1 else 0 : ℤ) else 0) =
+    if y=q b then 1 else 0
+  rw [Finset.sum_eq_single b]
+  · simp [eq_comm]
+  · intro x _ hne
+    simp [hne]
+  · simp
+
+theorem edgePushforward_via_fibers {B : Type} [Fintype B] (coord : D → B)
+    (q : B → ZMod n) (arr : Edges D 2 →+ ((B→ℤ)×(B→ℤ)))
+    (harr : ∀ a : D × Fin 2, arr (FreeAbelianGroup.of a) =
+      if a.2=0 then (finiteDelta (coord a.1),0)
+      else (0,finiteDelta (coord a.1))) (e : Edges D 2) :
+    edgePushforward (q ∘ coord) e =
+      (cyclicFiberPush q (arr e).1,cyclicFiberPush q (arr e).2) := by
+  induction e using FreeAbelianGroup.induction_on with
+  | zero => simp <;> rfl
+  | of a =>
+    obtain ⟨g,i⟩ := a
+    fin_cases i <;>
+      simp [edgePushforward,FreeAbelianGroup.lift_apply_of,harr,cyclicFiberPush_delta]
+  | neg a ha => simp [ha]
+  | add a b ha hb => simp [ha,hb]
+
+#print axioms edgePushforward_via_fibers
 
 #print axioms chartProjection_via_pushforward
 
