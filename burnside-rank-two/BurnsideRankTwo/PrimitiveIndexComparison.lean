@@ -68,7 +68,7 @@ theorem primitive_relation_quotient_comparison (U I : AddSubgroup B)
       _=(U.index*p^(P-2))*p^2 := by ring
   have h3 : gr*G=sc*U.index := by
     dsimp [gr,G,sc]
-    rw [AddSubgroup.relIndex_mul_relIndex hS inf_le_right,hscale,
+    rw [AddSubgroup.relIndex_mul_relIndex S W d.ker hS inf_le_right,hscale,
       AddSubgroup.relIndex_mul_index hI]
   change sc=gr*p^(P-2)
   apply Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero hU)
@@ -90,7 +90,7 @@ theorem primitive_graph_exponent (U I : AddSubgroup B)
     p P hp.ne_zero hP ha hb
   rw [hscalar] at h
   have hdvd : p^(P-2) ∣ p^T := ⟨_,by rw [h,mul_comm]⟩
-  have hle : P-2≤T := (pow_dvd_pow_iff_le_right hp.one_lt).mp hdvd
+  have hle : P-2≤T := (pow_le_pow_iff_right' hp.one_lt).mp (Nat.le_of_dvd (pow_pos hp.pos T) hdvd)
   refine ⟨hle,?_⟩
   apply Nat.eq_of_mul_eq_mul_right (pow_pos hp.pos _)
   rw [← h, ← pow_add]
