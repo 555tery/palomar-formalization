@@ -48,9 +48,8 @@ theorem edgeRelabel_boundary (e : D ≃* E) (p : Words d →* D) (z : Edges D d)
   | zero => simp
   | of z =>
     obtain ⟨a,i⟩ := z
-    rw [edgeRelabel_of,edgeBoundary,FreeAbelianGroup.lift_apply_of,
-      FreeAbelianGroup.lift_apply_of,map_sub,vertexRelabel_of,vertexRelabel_of]
-    simp
+    simp only [edgeRelabel_of,edgeBoundary,FreeAbelianGroup.lift_apply_of,map_sub,
+      vertexRelabel_of,Prod.fst,Prod.snd,MonoidHom.comp_apply,MulEquiv.coe_toMonoidHom,map_mul]
   | neg z hz => rw [map_neg,map_neg,map_neg,map_neg,hz]
   | add z x hz hx => rw [map_add,map_add,map_add,map_add,hz,hx]
 
@@ -76,9 +75,7 @@ theorem edgeRelabel_shift (e : D ≃* E) (t : D) (z : Edges D d) :
   | zero => simp
   | of z =>
     obtain ⟨a,i⟩ := z
-    rw [shiftEdges,FreeAbelianGroup.lift_apply_of,edgeRelabel_of,edgeRelabel_of,
-      FreeAbelianGroup.lift_apply_of]
-    simp
+    simp only [shiftEdges,FreeAbelianGroup.lift_apply_of,edgeRelabel_of,Prod.fst,Prod.snd,map_mul]
   | neg z hz => rw [map_neg,map_neg,map_neg,map_neg,hz]
   | add z x hz hx => rw [map_add,map_add,map_add,map_add,hz,hx]
 
@@ -111,7 +108,7 @@ theorem edgeRelabel_norm_image (e : D ≃* E) (p : Words d →* D) (n : ℕ) :
     have hh : edgeRelabel e d c ∈ (edgeBoundary (e.toMonoidHom.comp p)).ker := by
       rw [← edgeRelabel_cycles e p]
       exact ⟨c,hc,rfl⟩
-    exact ⟨e t,e g,edgeRelabel e d c,hh,(edgeRelabel_norm e t g n c).symm⟩
+    exact ⟨e t,e g,edgeRelabel e d c,hh,edgeRelabel_norm e t g n c⟩
   · rintro ⟨t,g,c,hc,rfl⟩
     obtain ⟨a,rfl⟩ := e.surjective t
     obtain ⟨b,rfl⟩ := e.surjective g
@@ -126,7 +123,7 @@ theorem edgeRelabel_power_norm_span (e : D ≃* E) (p : Words d →* D) (n : ℕ
       AddSubgroup.closure (Set.range (fun z : E × Words d =>
         (trace (e.toMonoidHom.comp p) (z.2^n)).cost z.1) ∪
           allNormCycles (e.toMonoidHom.comp p) n) := by
-  rw [AddSubgroup.map_closure,Set.image_union]
+  rw [AddMonoidHom.map_closure,Set.image_union]
   change AddSubgroup.closure ((edgeRelabel e d) '' _ ∪ (edgeRelabel e d) '' _) = _
   rw [edgeRelabel_power_image,edgeRelabel_norm_image]
 
@@ -172,15 +169,19 @@ theorem gridLowerRelations_as_edges (n : ℕ) :
 theorem gridLowerRelations_index_eq_analytic (n : ℕ) [NeZero n] :
     (gridLowerRelations n).index =
       (analyticRelationLattice n).relIndex (analyticCycleLattice n) := by
-  let K := (edgeBoundary (gridProjection n)).ker
-  have he : (⊤ : AddSubgroup K).map K.subtype=K := by rw [AddSubgroup.map_top,K.range_subtype]
-  have hi := AddSubgroup.relIndex_map_map_of_injective (f:=K.subtype)
-    (gridLowerRelations n) (⊤ : AddSubgroup K) K.subtype_injective
-  rw [show K = (edgeBoundary (gridProjection n)).ker from rfl,gridLowerRelations_as_edges,he,
-    AddSubgroup.relIndex_top_right] at hi
+  have htop : (⊤ : AddSubgroup (edgeBoundary (gridProjection n)).ker).map
+      (edgeBoundary (gridProjection n)).ker.subtype=(edgeBoundary (gridProjection n)).ker := by
+    rw [AddSubgroup.map_top,AddSubgroup.range_subtype]
+  have hi := AddSubgroup.relIndex_map_map_of_injective
+    (f:=(edgeBoundary (gridProjection n)).ker.subtype)
+    (gridLowerRelations n) (⊤ : AddSubgroup (edgeBoundary (gridProjection n)).ker)
+    (edgeBoundary (gridProjection n)).ker.subtype_injective
+  rw [gridLowerRelations_as_edges,htop,AddSubgroup.relIndex_top_right] at hi
   rw [← hi,← binary_analyticRelationLattice_map_grid,
     ← binary_analyticCycleLattice_map_grid]
-  exact AddSubgroup.relIndex_map_map_of_injective _ _ (edgeRelabel (binaryGridMulEquiv n) 2).injective
+  exact AddSubgroup.relIndex_map_map_of_injective
+    (f:=(edgeRelabel (binaryGridMulEquiv n) 2).toAddMonoidHom) _ _
+    (edgeRelabel (binaryGridMulEquiv n) 2).injective
 
 #print axioms edgeRelabel_trace
 #print axioms edgeRelabel_cycles
