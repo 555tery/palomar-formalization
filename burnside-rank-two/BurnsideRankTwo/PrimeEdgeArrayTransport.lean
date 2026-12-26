@@ -3,7 +3,7 @@ module
 public import BurnsideRankTwo.AnalyticPresentation
 public import BurnsideRankTwo.PrimeIntBoundaryCore
 public import BurnsideRankTwo.PrimeGraphArithmetic
-public import Mathlib.Algebra.FreeAbelianGroup.Finsupp
+public import BurnsideRankTwo.EdgeArrayEquiv
 
 @[expose] public section
 
@@ -11,116 +11,22 @@ namespace BurnsideRankTwo
 
 open OMA.S_mo_485088
 
-noncomputable def freeAbelianArrayEquiv (X : Type) [Finite X] :
-    FreeAbelianGroup X ≃+ (X → ℤ) where
-  toFun x := FreeAbelianGroup.toFinsupp x
-  invFun f := Finsupp.toFreeAbelianGroup (Finsupp.equivFunOnFinite.symm f)
-  left_inv x := by
-    change Finsupp.toFreeAbelianGroup (Finsupp.equivFunOnFinite.symm
-        (Finsupp.equivFunOnFinite (FreeAbelianGroup.toFinsupp x))) = x
-    rw [Equiv.symm_apply_apply,Finsupp.toFreeAbelianGroup_toFinsupp]
-  right_inv f := by
-    change Finsupp.equivFunOnFinite (FreeAbelianGroup.toFinsupp
-        (Finsupp.toFreeAbelianGroup (Finsupp.equivFunOnFinite.symm f))) = f
-    rw [FreeAbelianGroup.toFinsupp_toFreeAbelianGroup,Equiv.apply_symm_apply]
-  map_add' x y := by funext z; simp
-
-def arrayReindexEquiv {X Y : Type} (e : X ≃ Y) : (X → ℤ) ≃+ (Y → ℤ) where
-  toFun f y := f (e.symm y)
-  invFun g x := g (e x)
-  left_inv f := by funext x; simp
-  right_inv f := by funext y; simp
-  map_add' f g := rfl
-
-def splitPairArrayEquiv (X : Type) : ((X × Fin 2) → ℤ) ≃+ ((X → ℤ) × (X → ℤ)) where
-  toFun f := (fun x => f (x,0), fun x => f (x,1))
-  invFun g z := if z.2=0 then g.1 z.1 else g.2 z.1
-  left_inv f := by
-    funext z
-    obtain ⟨x,i⟩ := z
-    fin_cases i <;> simp
-  right_inv g := by
-    apply Prod.ext <;> funext x <;> simp
-  map_add' f g := rfl
-
-noncomputable def binaryNegGrid (n : ℕ) [NeZero n] : Binary.A n ≃ (ZMod n × ZMod n) where
-  toFun a := -Binary.xy a
-  invFun v := (Binary.grid n).symm (-v)
-  left_inv a := by
-    change (Binary.grid n).symm (- -(Binary.grid n a)) = a
-    simp
-  right_inv v := by
-    change -(Binary.grid n ((Binary.grid n).symm (-v)))=v
-    simp
-
-noncomputable def binaryVertexArray (n : ℕ) [NeZero n] :
-    FreeAbelianGroup (Binary.A n) ≃+ ((ZMod n × ZMod n) → ℤ) := by
-  letI : Finite (Binary.A n) := Finite.of_equiv _ (Binary.grid n).symm
-  exact (freeAbelianArrayEquiv (Binary.A n)).trans (arrayReindexEquiv (binaryNegGrid n))
-
-noncomputable def binaryEdgeArray (n : ℕ) [NeZero n] :
-    Edges (Binary.A n) 2 ≃+ (((ZMod n × ZMod n) → ℤ) × ((ZMod n × ZMod n) → ℤ)) := by
-  letI : Finite (Binary.A n) := Finite.of_equiv _ (Binary.grid n).symm
-  exact ((freeAbelianArrayEquiv (Binary.A n × Fin 2)).trans
-    (arrayReindexEquiv (Equiv.prodCongr (binaryNegGrid n) (Equiv.refl _)))).trans
-      (splitPairArrayEquiv _)
-
 variable (p : ℕ) [Fact p.Prime]
 
 theorem binaryVertexArray_of (a : Binary.A p) :
     binaryVertexArray p (FreeAbelianGroup.of a) =
       primePointDelta p (binaryNegGrid p a) := by
-  classical
-  funext v
-  change (FreeAbelianGroup.toFinsupp (FreeAbelianGroup.of a)) ((binaryNegGrid p).symm v) = _
-  rw [FreeAbelianGroup.toFinsupp_of,Finsupp.single_apply,primePointDelta]
-  have he : a = (binaryNegGrid p).symm v ↔ v = binaryNegGrid p a := by
-    constructor
-    · intro h
-      rw [h,Equiv.apply_symm_apply]
-    · intro h
-      rw [h,Equiv.symm_apply_apply]
-  simp [he]
+  simpa [primePointDelta,intPointDelta] using binaryVertexArray_basis p a
 
 theorem binaryEdgeArray_of_x (a : Binary.A p) :
     binaryEdgeArray p (FreeAbelianGroup.of (a,(0 : Fin 2))) =
       (primePointDelta p (binaryNegGrid p a),0) := by
-  classical
-  apply Prod.ext
-  · funext v
-    change (FreeAbelianGroup.toFinsupp (FreeAbelianGroup.of (a,(0 : Fin 2))))
-        ((binaryNegGrid p).symm v,0) = _
-    rw [FreeAbelianGroup.toFinsupp_of,Finsupp.single_apply,primePointDelta]
-    have he : a = (binaryNegGrid p).symm v ↔ v = binaryNegGrid p a := by
-      constructor
-      · intro h; rw [h,Equiv.apply_symm_apply]
-      · intro h; rw [h,Equiv.symm_apply_apply]
-    simp [he]
-  · funext v
-    change (FreeAbelianGroup.toFinsupp (FreeAbelianGroup.of (a,(0 : Fin 2))))
-        ((binaryNegGrid p).symm v,1) = 0
-    rw [FreeAbelianGroup.toFinsupp_of,Finsupp.single_apply]
-    simp
+  simpa [primePointDelta,intPointDelta] using binaryEdgeArray_basis_x p a
 
 theorem binaryEdgeArray_of_y (a : Binary.A p) :
     binaryEdgeArray p (FreeAbelianGroup.of (a,(1 : Fin 2))) =
       (0,primePointDelta p (binaryNegGrid p a)) := by
-  classical
-  apply Prod.ext
-  · funext v
-    change (FreeAbelianGroup.toFinsupp (FreeAbelianGroup.of (a,(1 : Fin 2))))
-        ((binaryNegGrid p).symm v,0) = 0
-    rw [FreeAbelianGroup.toFinsupp_of,Finsupp.single_apply]
-    simp
-  · funext v
-    change (FreeAbelianGroup.toFinsupp (FreeAbelianGroup.of (a,(1 : Fin 2))))
-        ((binaryNegGrid p).symm v,1) = _
-    rw [FreeAbelianGroup.toFinsupp_of,Finsupp.single_apply,primePointDelta]
-    have he : a = (binaryNegGrid p).symm v ↔ v = binaryNegGrid p a := by
-      constructor
-      · intro h; rw [h,Equiv.apply_symm_apply]
-      · intro h; rw [h,Equiv.symm_apply_apply]
-    simp [he]
+  simpa [primePointDelta,intPointDelta] using binaryEdgeArray_basis_y p a
 
 theorem negGrid_mul_x (a : Binary.A p) :
     binaryNegGrid p (a*Binary.X p) = binaryNegGrid p a-(1,0) := by
