@@ -1,7 +1,9 @@
 module
 
-import BurnsideRankTwo.GraphBoundary
-import Mathlib.Tactic.Abel
+public import BurnsideRankTwo.GraphBoundary
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 namespace BurnsideRankTwo
 

@@ -1,6 +1,8 @@
 module
 
-import Mathlib.GroupTheory.Index
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 namespace BurnsideRankTwo
 

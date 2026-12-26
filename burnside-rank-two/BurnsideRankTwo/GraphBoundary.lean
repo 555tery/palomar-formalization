@@ -1,8 +1,10 @@
 module
 
-import BurnsideRankTwo.Pessolano.General
-import Mathlib.Tactic.Abel
-import BurnsideRankTwo.LatticeIndex
+public import BurnsideRankTwo.Pessolano.General
+public import Mathlib.Tactic.Abel
+public import BurnsideRankTwo.LatticeIndex
+
+@[expose] public section
 
 namespace BurnsideRankTwo
 
@@ -136,7 +138,8 @@ theorem sectionLift_boundary (p : Words d →* D) (s : D → Words d)
       (trace p (s a)).cost 1 := by
   rw [section_boundary p s hs, map_sub]
   simp only [sectionLift, FreeAbelianGroup.lift_apply_of, h1, map_one]
-  rfl
+  change _ - 0 = _
+  exact sub_zero _
 
 theorem sectionLattice_inter_cycles (p : Words d →* D) (s : D → Words d)
     (hs : ∀ a, p (s a) = a) (h1 : s 1 = 1) :
@@ -146,7 +149,6 @@ theorem sectionLattice_inter_cycles (p : Words d →* D) (s : D → Words d)
   have hsec : sectionLattice p s ≤ f.ker := by
     rw [sectionLattice, AddSubgroup.closure_le]
     rintro _ ⟨a, rfl⟩
-    rw [AddMonoidHom.mem_ker]
     change sectionLift p s (edgeBoundary p ((trace p (s a)).cost 1)) -
       (trace p (s a)).cost 1 = 0
     rw [sectionLift_boundary p s hs h1, sub_self]

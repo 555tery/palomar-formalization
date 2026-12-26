@@ -1,6 +1,8 @@
 module
 
-import Mathlib
+public import Mathlib
+
+@[expose] public section
 
 namespace BurnsideRankTwo
 
