@@ -28,7 +28,7 @@ theorem primeIntTotal_pointDelta (a : ZMod p × ZMod p) :
 
 def primeIntShiftDiff (a : ZMod p × ZMod p) :
     ((ZMod p × ZMod p) → ℤ) →+ ((ZMod p × ZMod p) → ℤ) where
-  toFun f v := f(v+a)-f v
+  toFun f v := f (v+a)-f v
   map_zero' := by funext v; simp
   map_add' f g := by funext v; simp [Pi.add_apply]; ring
 
@@ -41,7 +41,7 @@ def primeIntBoundary :
 
 theorem primeIntTotal_shiftDiff (a : ZMod p × ZMod p) (f : (ZMod p × ZMod p) → ℤ) :
     primeIntTotal p (primeIntShiftDiff p a f) = 0 := by
-  change (∑ v, f(v+a)-f v)=0
+  change (∑ v, f (v+a)-f v)=0
   rw [Finset.sum_sub_distrib,sub_eq_zero]
   exact Fintype.sum_equiv (Equiv.addRight a) _ _ (fun _ => rfl)
 
@@ -54,7 +54,7 @@ theorem pointDelta_shiftDiff (a t : ZMod p × ZMod p) :
     primeIntShiftDiff p t (primePointDelta p a) =
       primePointDelta p (a-t)-primePointDelta p a := by
   funext v
-  have he : v+t=a ↔ v=a-t := add_eq_iff_eq_sub
+  have he : v+t=a ↔ v=a-t := eq_sub_iff_add_eq.symm
   simp [primeIntShiftDiff,primePointDelta,he]
 
 theorem primeDelta_x_mem_range (i : ℕ) (y : ZMod p) :
@@ -87,7 +87,7 @@ theorem primeDelta_y_mem_range (i : ℕ) :
       change primeIntShiftDiff p (1,0) 0 + primeIntShiftDiff p (0,1) _= _
       simp
     rw [pointDelta_shiftDiff] at hgen
-    have he : ((0,((i+1 : ℕ) : ZMod p))-(0,1)) = (0,(i : ZMod p)) := by
+    have he : (((0 : ZMod p),((i+1 : ℕ) : ZMod p))-(0,1)) = (0,(i : ZMod p)) := by
       ext <;> simp
     rw [he] at hgen
     have hh := (primeIntBoundary p).range.add_mem hgen ih
@@ -113,7 +113,7 @@ theorem primeIntBoundary_range : (primeIntBoundary p).range = (primeIntTotal p).
     classical
     have he : f = ∑ a : ZMod p × ZMod p, f a • (primePointDelta p a-primePointDelta p 0) := by
       funext v
-      simp only [Finset.sum_apply,Pi.smul_apply,zsmul_eq_mul,Pi.sub_apply,mul_sub]
+      simp only [Finset.sum_apply,zsmul_eq_mul,Pi.mul_apply,Pi.intCast_apply,Int.cast_id,Pi.sub_apply,mul_sub]
       rw [Finset.sum_sub_distrib,← Finset.sum_mul]
       have hz : ∑ a : ZMod p × ZMod p, f a = 0 := hf
       rw [hz,zero_mul,sub_zero,Finset.sum_eq_single v]

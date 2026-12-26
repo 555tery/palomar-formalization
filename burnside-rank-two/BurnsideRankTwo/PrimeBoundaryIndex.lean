@@ -65,7 +65,7 @@ theorem primeBoundary_absorb_ker :
 theorem primeReduction_shiftDiff (a : ZMod p × ZMod p) (f : (ZMod p × ZMod p) → ℤ) :
     primeReduction p (primeIntShiftDiff p a f) = primeShiftDiff p a (primeReduction p f) := by
   funext v
-  change ((f(v+a)-f v : ℤ) : ZMod p) = (f(v+a) : ZMod p)-(f v : ZMod p)
+  change ((f (v+a)-f v : ℤ) : ZMod p) = (f (v+a) : ZMod p)-(f v : ZMod p)
   rw [Int.cast_sub]
 
 theorem primeReduction_boundaryLattice :
