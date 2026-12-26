@@ -109,4 +109,19 @@ theorem deepestPlane_le_two_directions (p k : ℕ) (hp : p.Prime)
       apply hne
       exact congrArg Sum.inr (Subtype.ext (by simpa using (sub_eq_zero.mp h).symm))
 
+abbrev Direction (p k : ℕ) :=
+  ZMod (p ^ (k+1)) ⊕ {c : ZMod (p ^ (k+1)) // ¬ IsUnit c}
+
+open scoped BigOperators
+
+theorem primitive_periodic_separation (p k : ℕ) (hp : p.Prime)
+    [NeZero (p ^ (k+1))] [Fintype (Direction p k)]
+    (f : Direction p k → (ZMod (p ^ (k+1)) × ZMod (p ^ (k+1))) → ℤ)
+    (hf : ∀ i, InvariantUnder (directionLine i) (f i))
+    (hsum : InvariantUnder (deepestPlane p k) (∑ i : Direction p k, f i))
+    (i : Direction p k) :
+    InvariantUnder (deepestPlane p k) (f i) := by
+  exact separate_periodic_components (deepestPlane p k) directionLine f hf
+    (fun i j hij => deepestPlane_le_two_directions p k hp i j hij) hsum i
+
 end BurnsideRankTwo
