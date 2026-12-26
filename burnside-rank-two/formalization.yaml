@@ -7,9 +7,13 @@ project:
     The Lean theorem includes the exact cleared-denominator identity. The proof formalizes integral
     scalar norm transfer, primitive graph saturation, and simultaneous two-step descent.
     No arbitrary-rank formula is claimed.
-  authors: ["Danil Pokulevskii"]
+  authors:
+    - name: "Danil Pokulevskii"
+      github: "555tery"
   license: "Apache-2.0"
-  responsible_maintainers: ["555tery"]
+  responsible_maintainers:
+    - name: "Danil Pokulevskii"
+      github: "555tery"
 repository:
   role: "substantive-development"
 classification:
@@ -89,7 +93,7 @@ fidelity:
 review:
   status: "self-assessed"
   reviewers: ["ChatGPT (independent internal statement and proof-structure audit)"]
-  notes: "No independent human review of the mathematical proof has been documented. The exact unconditional Solution has compiled in Lean with only the permitted axioms in the targeted build at https://github.com/555tery/palomar-formalization/actions/runs/51942330391; that job's later verification step stopped for missing metadata. Final Comparator/con-ron/NanoDa verification is pending. Official Palomar registration is not claimed."
+  notes: "No independent human review of the mathematical proof has been documented. The exact unconditional Solution passed Lean Comparator, Lean default kernel, con-ron, and NanoDa at https://github.com/555tery/palomar-formalization/actions/runs/51942506024, using the three permitted axioms only. The local run was a mechanical check, not the official Palomar registry submission; its temporary metadata fixture was not submission metadata. Official mechanical preflight and registration are separate."
 alignment:
   namespace: "BurnsideRankTwo"
   statements:

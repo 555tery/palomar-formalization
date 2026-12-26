@@ -1,0 +1,23 @@
+name: Palomar full mechanical preflight — Burnside rank two
+on:
+  push:
+    branches: [burnside-rank-two]
+    paths:
+      - 'burnside-rank-two/formalization.yaml'
+      - 'burnside-rank-two/BurnsideRankTwo/Solution.lean'
+      - '.github/workflows/palomar-burnside-preflight.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: burnside0001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"burnside-rank-two","comparator_config_path":"burnside-rank-two/comparator.json","formalization_metadata_path":"burnside-rank-two/formalization.yaml","authorization_relationship":"I have approval from a responsible author or maintainer"}'
