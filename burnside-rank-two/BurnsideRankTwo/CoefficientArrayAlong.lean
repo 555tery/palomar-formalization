@@ -43,7 +43,8 @@ theorem coefficient_normLattice_along_eq_weighted (h : Q →* Multiplicative A)
       rw [map_one]
       change (0 : A) - -a=a
       simp
-    rw [ht,← hc]
+    rw [ht] at hc
+    rw [← hc]
     exact AddSubgroup.subset_closure ⟨1,g,coefficientDelta (-a),rfl⟩
 
 #print axioms coefficient_normLattice_along_eq_weighted
