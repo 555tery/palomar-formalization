@@ -156,9 +156,11 @@ theorem reducedSlope_in_degreeSpan (cb : ZMod p × ZMod p) :
       AddMonoidHom.coe_mk,ZeroHom.coe_mk,Pi.sub_apply,Pi.one_apply,Pi.pow_apply]
     have hiff : v.2-cb.1*v.1 = cb.2 ↔ -cb.1*v.1+1*v.2-cb.2=0 := by
       constructor <;> intro h <;> linear_combination h
-    rw [hiff]
-    rw [← primeDeltaField p _]
-    split <;> simp_all
+    by_cases h : v.2-cb.1*v.1 = cb.2
+    · have hz := hiff.mp h
+      simpa [h,hz] using primeDeltaField p (-cb.1*v.1+1*v.2-cb.2)
+    · have hz : -cb.1*v.1+1*v.2-cb.2 ≠ 0 := fun h0 => h (hiff.mpr h0)
+      simpa [h,hz] using primeDeltaField p (-cb.1*v.1+1*v.2-cb.2)
   rw [he]
   exact (degreeSpan p _).sub_mem (degreeSpan_one_mem p _)
     (degreeSpan_pow_mem p (affineFunction_mem p _ _ _) _)
@@ -171,9 +173,11 @@ theorem reducedVertical_in_degreeSpan (b : ZMod p) :
     simp only [primeReduction,primeVerticalRow,fiberIndicator,primeVerticalForm,
       AddMonoidHom.coe_mk,ZeroHom.coe_mk,Pi.sub_apply,Pi.one_apply,Pi.pow_apply]
     simp only [one_mul,zero_mul,add_zero]
-    rw [← sub_eq_zero]
-    push_cast
-    exact primeDeltaField p _
+    by_cases h : v.1 = b
+    · have hz : v.1-b=0 := sub_eq_zero.mpr h
+      simpa [h,hz] using primeDeltaField p (v.1-b)
+    · have hz : v.1-b ≠ 0 := fun h0 => h (sub_eq_zero.mp h0)
+      simpa [h,hz] using primeDeltaField p (v.1-b)
   rw [he]
   exact (degreeSpan p _).sub_mem (degreeSpan_one_mem p _)
     (degreeSpan_pow_mem p (affineFunction_mem p _ _ _) _)

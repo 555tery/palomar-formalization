@@ -131,7 +131,7 @@ theorem primeDelta_y_mem_range (i : ℕ) :
   induction i with
   | zero => simp
   | succ i ih =>
-    have hgen : -(primeIntShiftDiff p (0,1) (primePointDelta p (0,((i+1 : ℕ) : ZMod p))))) ∈
+    have hgen : -(primeIntShiftDiff p (0,1) (primePointDelta p (0,((i+1 : ℕ) : ZMod p)))) ∈
         (primeIntBoundary p).range := by
       apply (primeIntBoundary p).range.neg_mem
       refine ⟨(0,primePointDelta p (0,((i+1 : ℕ) : ZMod p))),?_⟩
