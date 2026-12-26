@@ -108,7 +108,7 @@ theorem scaledSubgroup_relIndex_equiv (n : ℕ) (H : AddSubgroup A) (e : H ≃+ 
       refine ⟨timesHom (A:=H) n (e.symm y),⟨e.symm y,rfl⟩,?_⟩
       change e (n • e.symm y)=n • y
       rw [map_nsmul,AddEquiv.apply_symm_apply]
-  have hidx := AddSubgroup.index_map_equiv e (timesHom (A:=H) n).range
+  have hidx := AddSubgroup.index_map_equiv (timesHom (A:=H) n).range e
   rw [hmap] at hidx
   exact hidx.symm
 
