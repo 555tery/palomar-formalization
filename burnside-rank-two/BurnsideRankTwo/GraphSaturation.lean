@@ -83,7 +83,7 @@ theorem isolated_power_projection (hζ : IsPrimitiveRoot ζ n) (i : Chart n)
   · change _ = if j=i then pairScale ((n : R)*ζ^k) (chartPath hζ i) else 0
     by_cases he : j=i
     · subst j
-      rw [if_pos rfl, if_pos ((chartChar_on_word hζ i i).2 rfl), chartTranslate_eval]
+      rw [if_pos rfl, if_pos ((chartChar_on_word hζ i i).2 rfl), chartTranslate_eval hζ i k]
       change pairScale (ζ^k*(n : R)) (chartPath hζ i) = pairScale ((n : R)*ζ^k) (chartPath hζ i)
       rw [mul_comm (ζ^k) (n : R)]
     · have hne : chartChar hζ.pow_eq_one j (Binary.P n (chartWord i)) ≠ 1 :=
