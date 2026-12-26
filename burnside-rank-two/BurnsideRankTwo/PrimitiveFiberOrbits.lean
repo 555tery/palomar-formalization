@@ -157,22 +157,31 @@ theorem fiber_orbit_sum [Fintype A] [DecidableEq A] [DecidableEq B]
   let I := fiberOrbitIndex q h b
   letI : Finite (A ⧸ AddSubgroup.zmultiples h) :=
     Finite.of_surjective _ (QuotientAddGroup.mk'_surjective _)
+  letI : Finite I := Finite.of_injective (fun i : I => i.val) Subtype.val_injective
   letI : Fintype I := Fintype.ofFinite I
   let rep := fiberOrbitRep q h b
   have hinj : Function.Injective rep := by
     intro i j he
+    change fiberOrbitRep q h b i = fiberOrbitRep q h b j at he
     apply Subtype.ext
     rw [← fiberOrbitRep_mk q h b i,← fiberOrbitRep_mk q h b j,he]
   refine ⟨Finset.univ.image rep,?_⟩
   intro F
-  rw [← Finset.sum_filter,Finset.sum_subtype _ (by simp) F,
-    Finset.sum_image hinj.injOn]
+  have hs : (∑ a : A, if q a=b then F a else 0) =
+      ∑ a : {a : A // q a=b}, F a.val := by
+    rw [← Finset.sum_filter]
+    exact Finset.sum_subtype (Finset.univ.filter fun a => q a=b) (by simp) F
+  rw [hs, Finset.sum_image hinj.injOn]
   calc
     _ = ∑ x : I × Fin (addOrderOf h), F (rep x.1 + x.2.val • h) := by
       symm
       exact Fintype.sum_equiv (fiberOrbitEquiv q h b hh) _ _
-        (fun x => by rcases x with ⟨i,j⟩; rw [fiberOrbitEquiv_apply]; rfl)
-    _ = _ := by rw [Fintype.sum_prod_type]; simp_rw [Fin.sum_univ_eq_sum_range]
+        (fun x => by rcases x with ⟨i,j⟩; rw [fiberOrbitEquiv_apply])
+    _ = _ := by
+      rw [Fintype.sum_prod_type]
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [← Fin.sum_univ_eq_sum_range]
 
 theorem primitive_fiber_orbit_sum (p k : ℕ) [Fact p.Prime]
     (g : NormPlane p (k+2))
