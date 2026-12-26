@@ -21,9 +21,12 @@ theorem inflate_zero (p k : ℕ) (hp : p.Prime) : inflate p k 0 = 0 := by
 theorem nonunit_zero_at_prime (p : ℕ) (hp : p.Prime)
     (x : ZMod (p^(0+1))) (hx : ¬ IsUnit x) : x = 0 := by
   obtain ⟨y,hy⟩ := inflate_surj_nonunit p 0 hp x hx
+  letI : NeZero (p^0) := ⟨by simp⟩
   have he : y = 0 := by
-    change ZMod 1 at y
-    exact Subsingleton.elim _ _
+    apply (ZMod.val_eq_zero y).1
+    have hh := ZMod.val_lt y
+    simp only [pow_zero] at hh
+    omega
   rw [he, inflate_zero p 0 hp] at hy
   exact hy.symm
 
@@ -77,8 +80,14 @@ theorem traceResidual_inflate (p k : ℕ) [Fact p.Prime]
   simp only [traceResidual, lineMultiplicity_inflate p k Fact.out]
   change _ - (if (inflate p (k+1) x, inflate p (k+1) y) = (0,0) then _ else _) =
     (p : ℤ) * (_ - if (x,y) = (0,0) then _ else _)
-  rw [he]
-  split <;> push_cast <;> rw [pow_succ] <;> ring
+  by_cases hz : (x,y) = (0,0)
+  · have hz' := he.mpr hz
+    simp only [if_pos hz, if_pos hz']
+    push_cast
+    rw [pow_succ]
+    ring
+  · have hz' := mt he.mp hz
+    simp [hz,hz']
 
 theorem traceResidual_same_fiber (p : ℕ) [Fact p.Prime] (k : ℕ)
     (v w : ZMod (p^(k+1)) × ZMod (p^(k+1)))
@@ -107,9 +116,11 @@ theorem traceResidual_same_fiber (p : ℕ) [Fact p.Prime] (k : ℕ)
       congr 1
       apply ih (a,b) (c,d)
       apply Prod.ext
-      · apply inflate_injective p k Fact.out
+      · change reduceRing p k a = reduceRing p k c
+        apply inflate_injective p k Fact.out
         rw [← inflate_reduce p k Fact.out, ← inflate_reduce p k Fact.out, ha,hc,h1]
-      · apply inflate_injective p k Fact.out
+      · change reduceRing p k b = reduceRing p k d
+        apply inflate_injective p k Fact.out
         rw [← inflate_reduce p k Fact.out, ← inflate_reduce p k Fact.out, hb,hd,h2]
 
 end BurnsideRankTwo

@@ -25,10 +25,16 @@ theorem reduction_fiber_card (p k : ℕ) (hp : p.Prime) (b : ZMod (p^k)) :
   letI : NeZero (p^(k+1)) := ⟨pow_ne_zero _ hp.ne_zero⟩
   let q := (reduceRing p k).toAddMonoidHom
   have he := AddSubgroup.card_ker_mul_card_of_surjective (f := q) (reduceRing_surjective p k)
-  rw [Nat.card_eq_fintype_card (α := ZMod (p^k)), ZMod.card,
-    Nat.card_eq_fintype_card (α := ZMod (p^(k+1))), ZMod.card, pow_succ, mul_comm (p^k) p] at he
+  have hm : Nat.card (ZMod (p^k)) = p^k := by rw [Nat.card_eq_fintype_card, ZMod.card]
+  have hn : Nat.card (ZMod (p^(k+1))) = p^(k+1) := by rw [Nat.card_eq_fintype_card, ZMod.card]
+  have he' : Nat.card q.ker * p^k = p * p^k := by
+    calc
+      _ = Nat.card q.ker * Nat.card (ZMod (p^k)) := by rw [hm]
+      _ = Nat.card (ZMod (p^(k+1))) := he
+      _ = p^(k+1) := hn
+      _ = _ := by ring
   exact (fiber_card_of_surjection q (reduceRing_surjective p k) b).trans
-    (Nat.eq_of_mul_eq_mul_right (pow_pos hp.pos _) he)
+    (Nat.eq_of_mul_eq_mul_right (pow_pos hp.pos _) he')
 
 theorem reduction_unit_iff (p k : ℕ) (hp : p.Prime) (x : ZMod (p^(k+2))) :
     IsUnit (reduceRing p (k+1) x) ↔ IsUnit x := by
