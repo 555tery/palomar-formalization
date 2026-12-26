@@ -102,9 +102,11 @@ theorem directionLine_mem_cyclicFamily (p k : ℕ) (hp : p.Prime)
 theorem primitive_le_full_norms (p k : ℕ) (hp : p.Prime)
     [NeZero (p^(k+1))] [Fintype (Direction p k)] :
     directionSum (directionLine (R := ZMod (p^(k+1)))) ≤
-      weightedNormLattice (p^(k+1)) (cyclicNormFamily (NormPlane p (k+1))) :=
-  primitiveLattice_le_weightedNormLattice directionLine (p^(k+1)) _
-    (directionLine_mem_cyclicFamily p k hp) (normDirection_card p k hp)
-    (pow_ne_zero _ hp.ne_zero)
+      weightedNormLattice (p^(k+1)) (cyclicNormFamily (NormPlane p (k+1))) := by
+  rw [directionSum_eq_span,AddSubgroup.closure_le]
+  rintro f ⟨i,hfi⟩
+  exact invariant_mem_weightedNormLattice (p^(k+1)) _ (directionLine i)
+    (directionLine_mem_cyclicFamily p k hp i) (normDirection_card p k hp i)
+    (pow_ne_zero _ hp.ne_zero) f hfi
 
 end BurnsideRankTwo
