@@ -15,8 +15,8 @@ theorem fiber_card_of_surjection {A B : Type*} [AddCommGroup A] [AddCommGroup B]
   let e : q.ker ≃ {a : A // q a = b} :=
     { toFun := fun u => ⟨x+u.val, by rw [map_add, hx, show q u.val = 0 from u.property, add_zero]⟩
       invFun := fun u => ⟨u.val-x, by change q (u.val-x) = 0; rw [map_sub,u.property,hx,sub_self]⟩
-      left_inv := fun u => Subtype.ext (by abel)
-      right_inv := fun u => Subtype.ext (by abel) }
+      left_inv := fun u => Subtype.ext (by change x + u.val - x = u.val; abel)
+      right_inv := fun u => Subtype.ext (by change x + (u.val-x) = u.val; abel) }
   exact Nat.card_congr e.symm
 
 theorem reduction_fiber_card (p k : ℕ) (hp : p.Prime) (b : ZMod (p^k)) :
@@ -24,7 +24,7 @@ theorem reduction_fiber_card (p k : ℕ) (hp : p.Prime) (b : ZMod (p^k)) :
   letI : NeZero (p^k) := ⟨pow_ne_zero _ hp.ne_zero⟩
   letI : NeZero (p^(k+1)) := ⟨pow_ne_zero _ hp.ne_zero⟩
   let q := (reduceRing p k).toAddMonoidHom
-  have he := AddMonoidHom.card_ker_mul_card_of_surjective (f := q) (reduceRing_surjective p k)
+  have he := AddSubgroup.card_ker_mul_card_of_surjective (f := q) (reduceRing_surjective p k)
   rw [Nat.card_eq_fintype_card (α := ZMod (p^k)), ZMod.card,
     Nat.card_eq_fintype_card (α := ZMod (p^(k+1))), ZMod.card, pow_succ, mul_comm (p^k) p] at he
   exact (fiber_card_of_surjection q (reduceRing_surjective p k) b).trans
