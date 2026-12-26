@@ -41,16 +41,17 @@ theorem deepestPlane_le_direction_sup (p k : ℕ) (hp : p.Prime)
         ((mem_slope c _).2 (by simp))
     · exact (show K ≤ slopeLine c ⊔ K from le_sup_right) hv
     · intro he
-      exact hn ((mem_slope c v).2 (sub_eq_zero.mp he))
+      exact hn ((mem_slope c v).2 (by simpa [mul_comm] using sub_eq_zero.mp he))
   · apply deepestPlane_le_of_vertical p k hp _ c.val v.1 v.2
     · exact (show verticalLine c.val ≤ verticalLine c.val ⊔ K from le_sup_left)
         ((mem_vertical c.val _).2 (by simp))
     · exact (show K ≤ verticalLine c.val ⊔ K from le_sup_right) hv
     · intro he
-      exact hn ((mem_vertical c.val v).2 (sub_eq_zero.mp he))
+      exact hn ((mem_vertical c.val v).2 (by simpa [mul_comm] using sub_eq_zero.mp he))
 
 open scoped BigOperators
 
+set_option maxHeartbeats 1000000 in
 theorem rank_two_weighted_correction_of_trace (p k : ℕ) (hp : p.Prime)
     [NeZero (p^(k+1))] [Fintype (Direction p k)]
     (K : AddSubgroup (ZMod (p^(k+1)) × ZMod (p^(k+1))))
