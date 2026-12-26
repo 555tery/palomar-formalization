@@ -28,7 +28,11 @@ theorem rank_two_full_norm_transfer (p k : ℕ) (hp : p.Prime)
     · left
       rw [hi]
       have he : weightedNorm (p^(k+2)) (directionLine i) = subgroupIndicator (directionLine i) := by
-        simp [weightedNorm,normDirection_card p (k+1) hp i,pow_ne_zero _ hp.ne_zero]
+        unfold weightedNorm
+        have hc : Nat.card (directionLine i) = p^(k+2) :=
+          normDirection_card p (k+1) hp i
+        rw [hc,Nat.div_self (pow_ne_zero _ hp.ne_zero)]
+        simp
       rw [he]
       exact single_direction_mem directionLine i _ (subgroupIndicator_invariant _)
     · right
@@ -49,7 +53,8 @@ theorem rank_two_full_norm_transfer (p k : ℕ) (hp : p.Prime)
     refine ⟨AddSubgroup.zmultiples (inflateNormPlane p (k+1) hp w),
       ⟨inflateNormPlane p (k+1) hp w,rfl⟩,
       ∑ j : Direction p k, selectedPrimitive directionLine (AddSubgroup.zmultiples w) j,
-      selectedPrimitive_sum_mem directionLine _,?_⟩
+      selectedPrimitive_sum_mem (ι := Direction p k)
+        (directionLine (R := ZMod (p^(k+1)))) (AddSubgroup.zmultiples w),?_⟩
     simpa only [hw] using rank_two_inflated_norm_correction_descends p k hp w (hperiodic w)
 
 #print axioms rank_two_full_norm_transfer
