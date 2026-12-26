@@ -2,6 +2,9 @@ module
 
 public import BurnsideRankTwo.SignedScalarSaturation
 public import BurnsideRankTwo.PrimeNormBase
+public import BurnsideRankTwo.PrimePeriodicGraph
+public import BurnsideRankTwo.SignedFullNormSaturation
+public import BurnsideRankTwo.SignedProjectionBoundary
 
 @[expose] public section
 
@@ -18,11 +21,9 @@ theorem signedChartQProjection_cycle_boundary_zero (p k : ℕ) [Fact p.Prime]
     (e : Edges (Binary.A (p^(k+1))) 2)
     (he : e ∈ analyticCycleLattice (p^(k+1))) (i : Chart (p^(k+1))) :
     signedChartQBoundary p k i (signedChartQProjection p k e i)=0 := by
-  apply (signedChartQBoundary_zero_iff_characterCycle p k Fact.out hζ i _).2
-  rw [signedChartQProjection_eval]
-  change _ = 0
-  rw [← char_boundary_eval]
-  rw [show edgeBoundary (Binary.P (p^(k+1))) e=0 from he,map_zero]
+  rw [signed_projection_boundary_commutes p k Fact.out hζ,
+    show edgeBoundary (Binary.P (p^(k+1))) e=0 from he,map_zero]
+  rfl
 
 theorem signedChartQBoundary_nsmul_zero (p k : ℕ) [Fact p.Prime]
     {K : Type} [Field K] [CharZero K] {ζ : K}
@@ -40,18 +41,20 @@ theorem signedChartQBoundary_nsmul_zero (p k : ℕ) [Fact p.Prime]
   rw [nsmul_eq_mul] at hh
   exact (mul_eq_zero.mp hh).resolve_left hn
 
-theorem signed_graph_cycle_projection_of_primitive_norm (p k : ℕ) [Fact p.Prime]
+theorem signed_graph_cycle_projection_of_scalar_image (p k : ℕ) [Fact p.Prime]
     {K : Type} [Field K] [CharZero K] {ζ : K}
     (hζ : IsPrimitiveRoot ζ (p^(k+1)))
     (e : Edges (Binary.A (p^(k+1))) 2)
     (he : e ∈ analyticCycleLattice (p^(k+1)))
-    (hx : (binaryEdgeArray (p^(k+1)) e).1 ∈ directionSum (directionLine (R := ZMod (p^(k+1)))))
-    (hy : (binaryEdgeArray (p^(k+1)) e).2 ∈ directionSum (directionLine (R := ZMod (p^(k+1))))) :
+    (hx : signedScalarQProjection p k (binaryEdgeArray (p^(k+1)) e).1 ∈
+      (directionSum (directionLine (R := ZMod (p^(k+1))))).map (signedScalarQProjection p k))
+    (hy : signedScalarQProjection p k (binaryEdgeArray (p^(k+1)) e).2 ∈
+      (directionSum (directionLine (R := ZMod (p^(k+1))))).map (signedScalarQProjection p k)) :
     signedChartQProjection p k e ∈
       (analyticRelationLattice (p^(k+1))).map (signedChartQProjection p k) := by
   classical
-  obtain ⟨X,hX⟩ := (signedScalarQ_saturation p k _).mp ⟨_,hx,rfl⟩
-  obtain ⟨Y,hY⟩ := (signedScalarQ_saturation p k _).mp ⟨_,hy,rfl⟩
+  obtain ⟨X,hX⟩ := (signedScalarQ_saturation p k _).mp hx
+  obtain ⟨Y,hY⟩ := (signedScalarQ_saturation p k _).mp hy
   apply (signedChartQ_saturation p k Fact.out hζ _).2
   intro i
   have hxy : p^(k+1) • (X i,Y i) = signedChartQProjection p k e i := by
@@ -62,6 +65,23 @@ theorem signed_graph_cycle_projection_of_primitive_norm (p k : ℕ) [Fact p.Prim
   rw [hxy]
   exact signedChartQProjection_cycle_boundary_zero p k hζ e he i
 
+theorem signed_graph_cycle_projection_of_full_norm (p k : ℕ) [Fact p.Prime]
+    {K : Type} [Field K] [CharZero K] {ζ : K}
+    (hζ : IsPrimitiveRoot ζ (p^(k+1)))
+    (e : Edges (Binary.A (p^(k+1))) 2)
+    (he : e ∈ analyticCycleLattice (p^(k+1)))
+    (hx : (binaryEdgeArray (p^(k+1)) e).1 ∈ weightedNormLattice (p^(k+1))
+        (cyclicNormFamily (NormPlane p (k+1))))
+    (hy : (binaryEdgeArray (p^(k+1)) e).2 ∈ weightedNormLattice (p^(k+1))
+        (cyclicNormFamily (NormPlane p (k+1)))) :
+    signedChartQProjection p k e ∈
+      (analyticRelationLattice (p^(k+1))).map (signedChartQProjection p k) := by
+  apply signed_graph_cycle_projection_of_scalar_image p k hζ e he
+  · rw [← signedScalarQProjection_full_norm_map]
+    exact ⟨_,hx,rfl⟩
+  · rw [← signedScalarQProjection_full_norm_map]
+    exact ⟨_,hy,rfl⟩
+
 theorem prime_graph_defect_vanishes (p : ℕ) [Fact p.Prime]
     (e : Edges (Binary.A (p^(0+1))) 2)
     (he : e ∈ analyticCycleLattice (p^(0+1)))
@@ -71,9 +91,8 @@ theorem prime_graph_defect_vanishes (p : ℕ) [Fact p.Prime]
         (cyclicNormFamily (NormPlane p (0+1)))) :
     e ∈ analyticRelationLattice (p^(0+1)) := by
   classical
-  rw [prime_full_norm_eq_directionSum] at hx hy
   have hζ := Complex.isPrimitiveRoot_exp (p^(0+1)) (pow_ne_zero _ (Fact.out : p.Prime).ne_zero)
-  obtain ⟨r,hr,hproj⟩ := signed_graph_cycle_projection_of_primitive_norm p 0 hζ e he hx hy
+  obtain ⟨r,hr,hproj⟩ := signed_graph_cycle_projection_of_full_norm p 0 hζ e he hx hy
   have hker : e-r ∈ (signedChartQProjection p 0).ker := by
     change signedChartQProjection p 0 (e-r)=0
     rw [map_sub,hproj,sub_self]

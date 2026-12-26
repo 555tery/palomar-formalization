@@ -81,7 +81,7 @@ theorem prime_graph_projection_index (p : ℕ) [Fact p.Prime] :
         ((analyticCycleLattice (p^(0+1))).map (signedChartQProjection p 0)) := by
   have hk := prime_projection_kernel_le_relation p
   have hs := analyticRelationLattice_le (p^(0+1))
-  rw [relative_projection_index _ _ _ hs]
+  rw [relative_projection_index (signedChartQProjection p 0) _ _ hs]
   have he : analyticRelationLattice (p^(0+1)) ⊓ (signedChartQProjection p 0).ker =
       analyticCycleLattice (p^(0+1)) ⊓ (signedChartQProjection p 0).ker := by
     rw [inf_eq_right.mpr hk,inf_eq_right.mpr (hk.trans hs)]

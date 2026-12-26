@@ -25,4 +25,4 @@ jobs:
           auto-config: false
           build: false
       - run: lake exe cache get
-      - run: lake build BurnsideRankTwo.SignedProjectionKernel BurnsideRankTwo.PrimePeriodicGraph BurnsideRankTwo.SignedScalarSaturation BurnsideRankTwo.PrimeGraphDefect BurnsideRankTwo.SignedOmegaIndex BurnsideRankTwo.SignedProductBoundaryIndex BurnsideRankTwo.SignedActualGraphTop
+      - run: lake build BurnsideRankTwo.SignedProjectionKernel BurnsideRankTwo.PrimePeriodicGraph BurnsideRankTwo.SignedScalarSaturation BurnsideRankTwo.SignedFullNormSaturation BurnsideRankTwo.PrimeSignedScalarIndex BurnsideRankTwo.PrimeGraphDefect BurnsideRankTwo.SignedOmegaIndex BurnsideRankTwo.SignedProductBoundaryIndex BurnsideRankTwo.SignedActualGraphTop

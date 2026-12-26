@@ -1,7 +1,8 @@
 module
 
-public import BurnsideRankTwo.SignedOmegaIndex
-public import BurnsideRankTwo.PrimeGraphDefect
+public import BurnsideRankTwo.SignedScalarSaturation
+public import BurnsideRankTwo.MixedProductBoundary
+public import BurnsideRankTwo.GraphSaturationArrayBridge
 public import BurnsideRankTwo.ProjectedTorusComparison
 
 @[expose] public section

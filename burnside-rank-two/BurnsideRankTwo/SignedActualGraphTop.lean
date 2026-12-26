@@ -2,6 +2,8 @@ module
 
 public import BurnsideRankTwo.SignedProductBoundaryIndex
 public import BurnsideRankTwo.SignedProjectionBoundary
+public import BurnsideRankTwo.SignedOmegaIndex
+public import BurnsideRankTwo.PrimeSignedScalarIndex
 
 @[expose] public section
 
@@ -19,7 +21,9 @@ theorem gridIntBoundary_eq_torusForwardBoundary (n : ℕ) [NeZero n] :
   funext v
   change z.1 (v+(1,0))-z.1 v+(z.2 (v+(0,1))-z.2 v) =
     z.1 (v.1+1,v.2)-z.1 v+(z.2 (v.1,v.2+1)-z.2 v)
-  simp [Prod.add_def]
+  have hx : v+(1,0)=(v.1+1,v.2) := Prod.ext rfl (add_zero _)
+  have hy : v+(0,1)=(v.1,v.2+1) := Prod.ext (add_zero _) rfl
+  rw [hx,hy]
 
 theorem signedProductBoundary_commutes (p k : ℕ) [Fact p.Prime] :
     (signedProductBoundary p k).comp (pairedProjection (signedScalarQProjection p k)) =
@@ -84,7 +88,7 @@ theorem prime_graph_paired_projection_index (p : ℕ) [Fact p.Prime] :
     rw [signedPairGraphProjection_ker]
     exact prime_projection_kernel_le_relation p
   have hs := analyticRelationLattice_le (p^(0+1))
-  rw [relative_projection_index _ _ _ hs]
+  rw [relative_projection_index (signedPairGraphProjection p 0) _ _ hs]
   have he : analyticRelationLattice (p^(0+1)) ⊓ (signedPairGraphProjection p 0).ker =
       analyticCycleLattice (p^(0+1)) ⊓ (signedPairGraphProjection p 0).ker := by
     rw [inf_eq_right.mpr hk,inf_eq_right.mpr (hk.trans hs)]
