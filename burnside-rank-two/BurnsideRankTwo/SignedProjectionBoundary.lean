@@ -73,7 +73,7 @@ theorem signed_projection_boundary_commutes (p k : ℕ) (hp : p.Prime) {ζ : K}
     signedVertexQProjection_eval p k hp hζ]
   exact (char_boundary_eval (Binary.P (p^(k+1))) (chartChar (integerRoot_primitive hζ).pow_eq_one i) e).symm
 
-theorem vertexPushforward_via_fibers {D B : Type} [Group D] [Fintype B] {n : ℕ}
+theorem vertexPushforward_via_fibers {D B : Type} [Group D] [Fintype B] {n : ℕ} [NeZero n]
     (coord : D → B) (q : B → ZMod n) (arr : FreeAbelianGroup D →+ (B→ℤ))
     (harr : ∀ a : D, arr (FreeAbelianGroup.of a) = finiteDelta (coord a))
     (e : FreeAbelianGroup D) :
