@@ -1,7 +1,7 @@
 module
 
 public import BurnsideRankTwo.DirectionTransfer
-public import BurnsideRankTwo.CosetTransfer
+public import BurnsideRankTwo.PrimitiveSpan
 
 @[expose] public section
 
@@ -140,5 +140,40 @@ theorem primitive_sum_descends (p k : ℕ) (hp : p.Prime)
   intro i j hij
   rw [← deepestPlane_eq_ker p k hp]
   exact deepestPlane_le_two_directions p k hp i j hij
+
+
+theorem reduced_direction_range (p k : ℕ) :
+    Set.range (fun i : Direction p k => (directionLine i).map (reducePlane p k)) =
+      Set.range (directionLine (R := ZMod (p^k))) := by
+  apply Set.Subset.antisymm
+  · rintro _ ⟨i, rfl⟩
+    rw [directionLine_range]
+    rcases i with c | c
+    · change (slopeLine c).map (reducePlane p k) ∈ _
+      rw [reduce_slope]
+      exact ⟨_, 1, Or.inr isUnit_one, rfl⟩
+    · change (verticalLine c.val).map (reducePlane p k) ∈ _
+      rw [reduce_vertical]
+      exact ⟨1, _, Or.inl isUnit_one, rfl⟩
+  · rintro _ ⟨i, rfl⟩
+    exact reduce_primitive_line_surjective p k i
+
+theorem exact_primitive_periodic_intersection (p k : ℕ) (hp : p.Prime)
+    [NeZero (p^(k+1))] [NeZero (p^k)]
+    [Fintype (Direction p k)]
+    [Fintype (ZMod (p^k) ⊕ {c : ZMod (p^k) // ¬ IsUnit c})] :
+    directionSum (directionLine (R := ZMod (p^(k+1)))) ⊓
+        periodicFunctions (reducePlane p k) =
+      (directionSum (directionLine (R := ZMod (p^k)))).map
+        (periodicPullback (reducePlane p k)) := by
+  have hc : ∀ i j : Direction p k, i ≠ j →
+      (reducePlane p k).ker ≤ directionLine i ⊔ directionLine j := by
+    intro i j hij
+    rw [← deepestPlane_eq_ker p k hp]
+    exact deepestPlane_le_two_directions p k hp i j hij
+  rw [primitive_span_intersection (reducePlane p k) (reducePlane_surjective p k) _ hc]
+  rw [directionSum_congr_range _ _ (reduced_direction_range p k)]
+
+#print axioms exact_primitive_periodic_intersection
 
 end BurnsideRankTwo
