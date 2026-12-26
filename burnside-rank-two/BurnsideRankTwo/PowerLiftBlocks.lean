@@ -67,6 +67,22 @@ theorem gridEdgePullback_shift_norm {A B : Type*}
 #print axioms gridEdgePullback_shift_pair
 #print axioms gridEdgePullback_shift_norm
 
+/-- Exact power-chain pullback, reduced to the pullback of its one-word
+path. The compatibility equations are the two torus reduction identities. -/
+theorem lower_power_pullback_as_norm (n m : ℕ) [NeZero n] [NeZero m]
+    (π : (ZMod n × ZMod n) →+ (ZMod m × ZMod m))
+    (t : Binary.A n) (b : Binary.A m) (w : Words 2)
+    (ht : π (Binary.xy t) = Binary.xy b)
+    (hg : π (Binary.xy ((Binary.P n) w)) = Binary.xy ((Binary.P m) w)) :
+    gridEdgePullback π (binaryEdgeArray m ((trace (Binary.P m) (w^m)).cost b)) =
+      ∑ j ∈ Finset.range m,
+        shiftArrayPair (Binary.xy t+j • Binary.xy ((Binary.P n) w))
+          (gridEdgePullback π (binaryEdgeArray m ((trace (Binary.P m) w).cost 1))) := by
+  rw [trace_power_eq_translatedNorm, binaryEdgeArray_translatedNorm, ← ht, ← hg,
+    gridEdgePullback_shift_norm]
+
+#print axioms lower_power_pullback_as_norm
+
 /-- If the pullback of a lower power chain is partitioned into complete
 upper displacement orbits, each orbit is an actual upper power relation.
 The separate geometric fibre-partition identity is not assumed elsewhere. -/
