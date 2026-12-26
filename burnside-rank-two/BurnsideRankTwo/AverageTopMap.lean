@@ -50,8 +50,7 @@ theorem projectedAverages_ker (q : A →+ B) (H : ι → AddSubgroup A)
     rw [← QuotientAddGroup.ker_mk' (periodicFunctions q)] at h
     exact h
 
-open Classical in
-theorem projected_single_direction (q : A →+ B) (H : ι → AddSubgroup A)
+theorem projected_single_direction [DecidableEq ι] (q : A →+ B) (H : ι → AddSubgroup A)
     (hcross : ∀ i j, i ≠ j → q.ker ≤ H i ⊔ H j)
     (i j : ι) (f : A → ℤ) (hf : InvariantUnder (H i) f) :
     projectedAverages q H f j =
