@@ -1,7 +1,7 @@
 module
 
 public import BurnsideRankTwo.GraphBoundary
-public import Mathlib.Tactic.Omega
+public import Mathlib
 
 @[expose] public section
 

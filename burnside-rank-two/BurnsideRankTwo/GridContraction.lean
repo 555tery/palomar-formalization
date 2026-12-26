@@ -2,7 +2,7 @@ module
 
 public import BurnsideRankTwo.GraphContractionPaths
 public import BurnsideRankTwo.Pessolano.Torus
-public import Mathlib.Tactic.Omega
+public import Mathlib
 
 @[expose] public section
 

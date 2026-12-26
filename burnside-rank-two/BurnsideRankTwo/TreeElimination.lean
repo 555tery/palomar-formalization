@@ -35,7 +35,6 @@ def coordinates (A : T ≃+ U) (B : C × F →+ U) (alpha : F →+ C) :
     change (A (t+t')+B ((c,f)+(c',f')),c+c'+alpha (f+f'),f+f') =
       (A t+B (c,f)+ (A t'+B (c',f')),c+alpha f+(c'+alpha f'),f+f')
     simp only [map_add]
-    congr 1 <;> try abel
     congr 1 <;> abel
 
 def boundary (A : T ≃+ U) (B : C × F →+ U) (alpha : F →+ C) (delta : C →+ V) :
@@ -93,48 +92,48 @@ components preserve them in both directions. Applied with coefficients
 in a group-ring ideal, each hypothesis follows from linearity. -/
 theorem coordinates_preserve
     (A : T ≃+ U) (B : C × F →+ U) (alpha : F →+ C)
-    (Iₜ : AddSubgroup T) (Iᵤ : AddSubgroup U)
-    (I꜀ : AddSubgroup C) (Iբ : AddSubgroup F)
-    (hA : ∀ t, t ∈ Iₜ ↔ A t ∈ Iᵤ)
-    (hB : ∀ c f, c ∈ I꜀ → f ∈ Iբ → B (c,f) ∈ Iᵤ)
-    (hAlpha : ∀ f, f ∈ Iբ → alpha f ∈ I꜀)
+    (IT : AddSubgroup T) (IU : AddSubgroup U)
+    (IC : AddSubgroup C) (IF : AddSubgroup F)
+    (hA : ∀ t, t ∈ IT ↔ A t ∈ IU)
+    (hB : ∀ c f, c ∈ IC → f ∈ IF → B (c,f) ∈ IU)
+    (hAlpha : ∀ f, f ∈ IF → alpha f ∈ IC)
     (x : T × C × F) :
-    x ∈ Iₜ.prod (I꜀.prod Iբ) ↔
-      coordinates A B alpha x ∈ Iᵤ.prod (I꜀.prod Iբ) := by
+    x ∈ IT.prod (IC.prod IF) ↔
+      coordinates A B alpha x ∈ IU.prod (IC.prod IF) := by
   rcases x with ⟨t,c,f⟩
-  change (t ∈ Iₜ ∧ c ∈ I꜀ ∧ f ∈ Iբ) ↔
-    (A t+B (c,f) ∈ Iᵤ ∧ c+alpha f ∈ I꜀ ∧ f ∈ Iբ)
+  change (t ∈ IT ∧ c ∈ IC ∧ f ∈ IF) ↔
+    (A t+B (c,f) ∈ IU ∧ c+alpha f ∈ IC ∧ f ∈ IF)
   constructor
   · rintro ⟨ht,hc,hf⟩
-    exact ⟨Iᵤ.add_mem ((hA t).1 ht) (hB c f hc hf),
-      I꜀.add_mem hc (hAlpha f hf),hf⟩
+    exact ⟨IU.add_mem ((hA t).1 ht) (hB c f hc hf),
+      IC.add_mem hc (hAlpha f hf),hf⟩
   · rintro ⟨ht,hc,hf⟩
-    have hc' : c ∈ I꜀ := by
-      simpa using I꜀.sub_mem hc (hAlpha f hf)
-    have ht' : A t ∈ Iᵤ := by
-      simpa using Iᵤ.sub_mem ht (hB c f hc' hf)
+    have hc' : c ∈ IC := by
+      simpa using IC.sub_mem hc (hAlpha f hf)
+    have ht' : A t ∈ IU := by
+      simpa using IU.sub_mem ht (hB c f hc' hf)
     exact ⟨(hA t).2 ht',hc',hf⟩
 
 /-- The exact lattice intersection with coefficient ideals in the cycle
 module, expressed through the integral cycle coordinates. -/
 theorem cycleEquiv_preserve
     (A : T ≃+ U) (B : C × F →+ U) (alpha : F →+ C) (delta : C →+ V)
-    (Iₜ : AddSubgroup T) (Iᵤ : AddSubgroup U)
-    (I꜀ : AddSubgroup C) (Iբ : AddSubgroup F)
-    (hA : ∀ t, t ∈ Iₜ ↔ A t ∈ Iᵤ)
-    (hB : ∀ c f, c ∈ I꜀ → f ∈ Iբ → B (c,f) ∈ Iᵤ)
-    (hAlpha : ∀ f, f ∈ Iբ → alpha f ∈ I꜀)
+    (IT : AddSubgroup T) (IU : AddSubgroup U)
+    (IC : AddSubgroup C) (IF : AddSubgroup F)
+    (hA : ∀ t, t ∈ IT ↔ A t ∈ IU)
+    (hB : ∀ c f, c ∈ IC → f ∈ IF → B (c,f) ∈ IU)
+    (hAlpha : ∀ f, f ∈ IF → alpha f ∈ IC)
     (x : (boundary A B alpha delta).ker) :
-    x.val ∈ Iₜ.prod (I꜀.prod Iբ) ↔
-      (cycleEquiv A B alpha delta x).1.val ∈ I꜀ ∧
-        (cycleEquiv A B alpha delta x).2 ∈ Iբ := by
-  have he := coordinates_preserve A B alpha Iₜ Iᵤ I꜀ Iբ hA hB hAlpha x.val
+    x.val ∈ IT.prod (IC.prod IF) ↔
+      (cycleEquiv A B alpha delta x).1.val ∈ IC ∧
+        (cycleEquiv A B alpha delta x).2 ∈ IF := by
+  have he := coordinates_preserve A B alpha IT IU IC IF hA hB hAlpha x.val
   rw [he]
   have h : A x.val.1+B x.val.2 = 0 :=
     congrArg Prod.fst (show boundary A B alpha delta x.val = 0 from x.property)
-  change (A x.val.1+B x.val.2 ∈ Iᵤ ∧
-    x.val.2.1+alpha x.val.2.2 ∈ I꜀ ∧ x.val.2.2 ∈ Iբ) ↔
-      x.val.2.1+alpha x.val.2.2 ∈ I꜀ ∧ x.val.2.2 ∈ Iբ
+  change (A x.val.1+B x.val.2 ∈ IU ∧
+    x.val.2.1+alpha x.val.2.2 ∈ IC ∧ x.val.2.2 ∈ IF) ↔
+      x.val.2.1+alpha x.val.2.2 ∈ IC ∧ x.val.2.2 ∈ IF
   rw [h]
   simp
 
