@@ -13,3 +13,19 @@ The target and induction are fixed by [issue #80, research log 55](https://githu
 | §5: a_k,c_k recursions, difference w_k and final order | LatticeIndex, Recurrence, FinalArithmetic, RecurrenceAssembly, RelativeGraphIndex | Same two-step recursions with unchanged base cases; final arithmetic and conditional assembly checked. The actual recurrence premises still require the preceding geometric and lattice proofs. |
 
 Do not treat a successful isolated module as the full proof, or a conditional statement as an established recurrence. Do not introduce axioms, placeholders, approximate floating-point indexes, or restrict the public target to a finite set of primes/depths. Keep the distinction between the already supplied handwritten mathematical proof, the precise formal proof of each of its obligations, and the final independently checked Palomar artifact.
+
+## Verified checkpoint (26 December, 17:39 Novosibirsk)
+
+This checkpoint supersedes older “worker branch” and “in progress” status descriptions above. All linked CI runs are exact immutable proof snapshots; the latest complete integrated build confirmed at this point is [51934922360](https://github.com/555tery/palomar-formalization/actions/runs/51934922360), commit de58b37532abe9beacee43822e849653700a6993. Newer modules have independently passed the builds below; the newest combined build is pending.
+
+| Original obligation | Verified result | Lean CI |
+| --- | --- | --- |
+| (1) and scalar periodic index | Full rank-two weighted norm transfer and exact periodic relative index | [51930245120](https://github.com/555tery/palomar-formalization/actions/runs/51930245120) |
+| (2), (5), graph top and prime base | Signed full norm projection, signed graph projection coverage, prime defect vanishing, and exact graph top exponent / prime index | [51934092565](https://github.com/555tery/palomar-formalization/actions/runs/51934092565) |
+| (4) | Actual graph contraction and both exact index identities; lower relative-index transport | [51931636690](https://github.com/555tery/palomar-formalization/actions/runs/51931636690), [51935180693](https://github.com/555tery/palomar-formalization/actions/runs/51935180693) |
+| (3) | Exact periodic square and axis identities, actual axis relation membership, cycle reflection; conditional power-chain block grouping and transport | [51934850013](https://github.com/555tery/palomar-formalization/actions/runs/51934850013), [51934596672](https://github.com/555tery/palomar-formalization/actions/runs/51934596672) |
+| Scalar recurrence | Both actual bases, exact factor and the exponent sequence a | [51933958137](https://github.com/555tery/palomar-formalization/actions/runs/51933958137), [51934871515](https://github.com/555tery/palomar-formalization/actions/runs/51934871515) |
+| Graph recurrence | Exact graph index factorization and recurrence **conditional on** periodic intersections | [51934081624](https://github.com/555tery/palomar-formalization/actions/runs/51934081624), [51935357069](https://github.com/555tery/palomar-formalization/actions/runs/51935357069) |
+| Public target | Exact definitional match of group and exponent, conditional final wrapper | [51932506244](https://github.com/555tery/palomar-formalization/actions/runs/51932506244) |
+
+The remaining mathematical formalization is the actual periodic graph inclusion (including norms of square cycles and lifted m-th power chains), concrete descent/induction glue, and elimination of all conditional premises in the final theorem. No general solution has yet passed the final comparator. The original \(F_{m,1}\) contains lower **m-th**, not l-th, power chains; the lower index l remains in the coefficient norms. The public target must not be weakened.
