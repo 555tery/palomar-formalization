@@ -1,4 +1,5 @@
 name: Burnside CI setup benchmark
+# Repeat after aligning GraphCharacters with the verified saturation snapshot.
 on:
   push:
     branches: [burnside-rank-two]
