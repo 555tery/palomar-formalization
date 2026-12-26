@@ -1,6 +1,7 @@
 module
 
 public import BurnsideRankTwo.TorusBoundaryExactness
+public import BurnsideRankTwo.PrimitiveIndexComparison
 
 @[expose] public section
 

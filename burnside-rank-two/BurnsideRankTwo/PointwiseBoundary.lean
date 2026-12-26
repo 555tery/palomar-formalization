@@ -1,6 +1,5 @@
 module
 
-public import BurnsideRankTwo.PrimitiveIndexComparison
 public import BurnsideRankTwo.CyclicQuotientIndex
 public import BurnsideRankTwo.CyclicQuotientKernel
 

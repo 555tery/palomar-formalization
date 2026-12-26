@@ -1,6 +1,7 @@
 module
 
-public import BurnsideRankTwo.PointwiseBoundary
+public import BurnsideRankTwo.ProjectedBoundaryExactness
+public import BurnsideRankTwo.CyclicQuotient
 
 @[expose] public section
 
