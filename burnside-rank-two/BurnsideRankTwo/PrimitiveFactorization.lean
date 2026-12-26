@@ -33,16 +33,16 @@ theorem primitive_factorization (p k : ℕ) [Fact p.Prime] (h : NormPlane p (k+1
       obtain ⟨y,hy⟩ := inflate_surj_nonunit p 0 hp h.2 hu.2
       have hx0 : x=0 := by
         change (x : ZMod 1)=0
-        exact Subsingleton.elim _ _
+        exact @Subsingleton.elim (ZMod 1) inferInstance x 0
       have hy0 : y=0 := by
         change (y : ZMod 1)=0
         exact Subsingleton.elim _ _
       have h0 : h=0 := by
         apply Prod.ext
         · rw [← hx,hx0]
-          simp [inflate]
+          simpa using inflate_natCast p 0 0
         · rw [← hy,hy0]
-          simp [inflate]
+          simpa using inflate_natCast p 0 0
       exact ⟨(1,0),0,Or.inl isUnit_one,by simpa using h0⟩
   | succ k ih =>
     by_cases hu : IsUnit h.1 ∨ IsUnit h.2
@@ -80,7 +80,9 @@ theorem full_norm_le_inflated_lower_norms (p k : ℕ) [Fact p.Prime] :
     let L := AddSubgroup.zmultiples (inflateNormPlane p k hp w)
     have hd : Nat.card L ∣ p^k := inflated_cyclic_card_divides_exponent p k hp w
     have he : p^(k+1) / Nat.card L = p * (p^k / Nat.card L) := by
-      rw [pow_succ',Nat.mul_div_assoc _ hd]
+      calc
+        _ = (p * p^k) / Nat.card L := congrArg (fun z : ℕ => z / Nat.card L) (pow_succ' p k)
+        _ = _ := Nat.mul_div_assoc _ hd
     have hm : weightedNorm (p^k) L ∈ weightedNormLattice (p^k) (inflatedCyclicFamily p k hp) := by
       have hh := weightedNormLattice_gen (p^k) (inflatedCyclicFamily p k hp) L ⟨w,rfl⟩ 0
       simpa only [translateArray_zero] using hh
