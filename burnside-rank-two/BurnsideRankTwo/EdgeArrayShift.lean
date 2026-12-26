@@ -37,11 +37,17 @@ theorem binaryEdgeArray_shift (n : ℕ) [NeZero n] (t : Binary.A n)
   | of z =>
     obtain ⟨a,i⟩ := z
     fin_cases i
-    · rw [shiftEdges,FreeAbelianGroup.lift_apply_of,binaryEdgeArray_basis_x,binaryEdgeArray_basis_x]
+    · rw [shiftEdges,FreeAbelianGroup.lift_apply_of]
+      change binaryEdgeArray n (FreeAbelianGroup.of (t*a,0)) = _
+      change _ = shiftArrayPair (Binary.xy t) (binaryEdgeArray n (FreeAbelianGroup.of (a,0)))
+      rw [binaryEdgeArray_basis_x,binaryEdgeArray_basis_x]
       change (intPointDelta (binaryNegGrid n (t*a)),0) =
         ((fun v => intPointDelta (binaryNegGrid n a) (v+Binary.xy t)),0)
       rw [pointDelta_shift,negGrid_mul]
-    · rw [shiftEdges,FreeAbelianGroup.lift_apply_of,binaryEdgeArray_basis_y,binaryEdgeArray_basis_y]
+    · rw [shiftEdges,FreeAbelianGroup.lift_apply_of]
+      change binaryEdgeArray n (FreeAbelianGroup.of (t*a,1)) = _
+      change _ = shiftArrayPair (Binary.xy t) (binaryEdgeArray n (FreeAbelianGroup.of (a,1)))
+      rw [binaryEdgeArray_basis_y,binaryEdgeArray_basis_y]
       change (0,intPointDelta (binaryNegGrid n (t*a))) =
         (0,(fun v => intPointDelta (binaryNegGrid n a) (v+Binary.xy t)))
       rw [pointDelta_shift,negGrid_mul]
@@ -56,7 +62,7 @@ theorem binaryEdgeArray_translatedNorm (n : ℕ) [NeZero n] (t g : Binary.A n)
     binaryEdgeArray n (translatedNorm t g n e) =
       ∑ j ∈ Finset.range n, shiftArrayPair (Binary.xy t + j • Binary.xy g) (binaryEdgeArray n e) := by
   unfold translatedNorm
-  rw [AddMonoidHom.sum_apply,map_sum]
+  rw [Finset.sum_apply,map_sum]
   apply Finset.sum_congr rfl
   intro j _
   rw [binaryEdgeArray_shift,Binary.xy_mul,xy_pow]
@@ -65,7 +71,7 @@ theorem trace_power_eq_translatedNorm {D : Type} [Group D] {d : ℕ}
     (P : Words d →* D) (t : D) (w : Words d) (n : ℕ) :
     (trace P (w^n)).cost t = translatedNorm t (P w) n ((trace P w).cost 1) := by
   change C P (AddMonoidHom.id _) t (w^n) = _
-  rw [cpow,translatedNorm,AddMonoidHom.sum_apply]
+  rw [cpow,translatedNorm,Finset.sum_apply]
   apply Finset.sum_congr rfl
   intro j _
   rw [shift_trace,mul_one]
