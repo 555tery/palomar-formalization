@@ -9,7 +9,7 @@ namespace BurnsideRankTwo
 open OMA.S_mo_485088
 open scoped BigOperators
 
-variable {A B : Type*} [Group A] [Group B] [Fintype A] {d : ℕ}
+variable {A B : Type} [Group A] [Group B] [Fintype A] [DecidableEq B] {d : ℕ}
 
 noncomputable def coverTransfer (φ : A →* B) : Edges B d →+ Edges A d := by
   classical
