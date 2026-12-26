@@ -1,7 +1,8 @@
 module
 
 public import BurnsideRankTwo.AnalyticPresentation
-public import BurnsideRankTwo.PrimeAugmentation
+public import BurnsideRankTwo.PrimeIntBoundaryCore
+public import BurnsideRankTwo.PrimeGraphArithmetic
 public import Mathlib.Algebra.FreeAbelianGroup.Finsupp
 
 @[expose] public section
