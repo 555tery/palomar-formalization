@@ -65,7 +65,8 @@ noncomputable def fiberOrbitEquiv (q : A →+ B) (h : A) (b : B)
       rw [← QuotientAddGroup.ker_mk' H]
       change π (x.val-fiberOrbitRep q h b i)=0
       rw [map_sub,fiberOrbitRep_mk]
-      rfl
+      change π x.val - π x.val = 0
+      exact sub_self _
     let z : H := ⟨x.val-fiberOrbitRep q h b i,hz⟩
     refine ⟨(i,e.symm z),Subtype.ext ?_⟩
     change fiberOrbitRep q h b i + (e (e.symm z)).val=x.val
@@ -78,7 +79,7 @@ theorem fiberOrbitEquiv_apply (q : A →+ B) (h : A) (b : B)
     (fiberOrbitEquiv q h b hh (i,j)).val =
       fiberOrbitRep q h b i + j.val • h := rfl
 
-theorem orbit_step_order (p m : ℕ) (hp : p.Prime) (hm : 0<m)
+theorem orbit_step_order (p m : ℕ) (hp : p.Prime) (hm : 0 < m)
     (g : A) (hg : addOrderOf g=p*m) :
     addOrderOf (m • g)=p := by
   have hkill : p • (m • g)=0 := by
@@ -121,7 +122,9 @@ theorem primitive_lift_step_kernel (p k : ℕ) [Fact p.Prime]
     (g : NormPlane p (k+2)) :
     reducePlane p (k+1) (p^(k+1) • g) = 0 := by
   rw [map_nsmul]
-  apply Prod.ext <;> simp [nsmul_eq_mul]
+  have hd := cyclic_pair_divides_exponent (p^(k+1)) (reducePlane p (k+1) g)
+  rw [Nat.card_zmultiples,addOrderOf_dvd_iff_nsmul_eq_zero] at hd
+  exact hd
 
 theorem primitive_fiber_orbit_partition (p k : ℕ) [Fact p.Prime]
     (g : NormPlane p (k+2))
@@ -143,6 +146,48 @@ theorem primitive_fiber_orbit_partition (p k : ℕ) [Fact p.Prime]
       (fiberOrbitEquiv q h b hh (i,finCongr ho.symm j)).val from rfl,
     fiberOrbitEquiv_apply]
   rfl
+
+theorem fiber_orbit_sum [Fintype A] [DecidableEq A] [DecidableEq B]
+    (q : A →+ B) (h : A) (b : B) (hh : q h=0)
+    {M : Type*} [AddCommMonoid M] :
+    ∃ T : Finset A, ∀ F : A → M,
+      (∑ a : A, if q a=b then F a else 0) =
+        ∑ t ∈ T, ∑ j ∈ Finset.range (addOrderOf h), F (t + j • h) := by
+  classical
+  let I := fiberOrbitIndex q h b
+  letI : Finite (A ⧸ AddSubgroup.zmultiples h) :=
+    Finite.of_surjective _ (QuotientAddGroup.mk'_surjective _)
+  letI : Fintype I := Fintype.ofFinite I
+  let rep := fiberOrbitRep q h b
+  have hinj : Function.Injective rep := by
+    intro i j he
+    apply Subtype.ext
+    rw [← fiberOrbitRep_mk q h b i,← fiberOrbitRep_mk q h b j,he]
+  refine ⟨Finset.univ.image rep,?_⟩
+  intro F
+  rw [← Finset.sum_filter,Finset.sum_subtype _ (by simp) F,
+    Finset.sum_image hinj.injOn]
+  calc
+    _ = ∑ x : I × Fin (addOrderOf h), F (rep x.1 + x.2.val • h) := by
+      symm
+      exact Fintype.sum_equiv (fiberOrbitEquiv q h b hh) _ _
+        (fun x => by rcases x with ⟨i,j⟩; rw [fiberOrbitEquiv_apply]; rfl)
+    _ = _ := by rw [Fintype.sum_prod_type]; simp_rw [Fin.sum_univ_eq_sum_range]
+
+theorem primitive_fiber_orbit_sum (p k : ℕ) [Fact p.Prime]
+    (g : NormPlane p (k+2))
+    (hg : IsUnit (reducePlane p (k+1) g).1 ∨ IsUnit (reducePlane p (k+1) g).2)
+    (b : NormPlane p (k+1))
+    {M : Type*} [AddCommMonoid M] :
+    ∃ T : Finset (NormPlane p (k+2)), ∀ F : NormPlane p (k+2) → M,
+      (∑ a : NormPlane p (k+2), if reducePlane p (k+1) a=b then F a else 0) =
+        ∑ t ∈ T, ∑ j ∈ Finset.range p, F (t + j • (p^(k+1) • g)) := by
+  obtain ⟨T,hT⟩ := fiber_orbit_sum (reducePlane p (k+1)) (p^(k+1) • g) b
+    (primitive_lift_step_kernel p k g) (M:=M)
+  rw [primitive_lift_step_order p k g hg] at hT
+  exact ⟨T,hT⟩
+
+#print axioms primitive_fiber_orbit_sum
 
 #print axioms primitive_fiber_orbit_partition
 
