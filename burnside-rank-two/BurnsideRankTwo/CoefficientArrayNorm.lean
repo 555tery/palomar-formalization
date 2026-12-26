@@ -110,7 +110,7 @@ theorem cyclic_coefficient_delta (n : ℕ) (t g : Multiplicative A)
   change (n/d) • (∑ j ∈ Finset.range (addOrderOf g.toAdd),
     coefficientDelta a (v+t.toAdd+j • g.toAdd)) = _
   rw [one_period_delta_count]
-  simp only [translateArray,weightedNorm,zmultiples_card_order]
+  simp only [translateArray,weightedNorm,zmultiples_card_order,Pi.smul_apply]
   change (n/d) • subgroupIndicator (AddSubgroup.zmultiples g.toAdd) (v+t.toAdd-a) =
     ((n/d : ℕ) : ℤ) • subgroupIndicator (AddSubgroup.zmultiples g.toAdd) (v+(t.toAdd-a))
   rw [← add_sub_assoc,nsmul_eq_mul,zsmul_eq_mul]
@@ -138,7 +138,7 @@ theorem coefficient_normLattice_eq_weighted (n : ℕ)
     intro a _
     rw [map_zsmul,cyclic_coefficient_delta n t g a (hexp g.toAdd)]
     exact (weightedNormLattice n _).zsmul_mem
-      (weightedNormLattice_gen n _ _ ⟨g.toAdd,rfl⟩ _) _
+      (weightedNormLattice_gen n (Set.range (fun u : A => AddSubgroup.zmultiples u)) _ ⟨g.toAdd,rfl⟩ _) _
   · rw [weightedNormLattice,AddSubgroup.closure_le]
     rintro _ ⟨_,⟨g,rfl⟩,a,rfl⟩
     have hc := cyclic_coefficient_delta n (Multiplicative.ofAdd a) (Multiplicative.ofAdd g) 0 (hexp g)
