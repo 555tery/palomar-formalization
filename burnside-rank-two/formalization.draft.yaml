@@ -1,0 +1,37 @@
+version: "v0.4"
+project:
+  name: "Orders of rank-two free metabelian Burnside groups of prime-power exponent"
+  description: "DRAFT: universal order formula for M(2,p^k), p prime, k positive; proof not yet formalized."
+  authors: ["Danil Pokulevskii"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["555tery"]
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20F50", "20D15", "03B35"]
+sources:
+  - title: "Rank-two prime-power order formula and analytical proof candidates (research issue 80, logs 4, 33, 55)"
+    authors: ["Danil Pokulevskii"]
+    type: "web discussion"
+    id: "https://github.com/555tery/quandle-orbit-series/issues/80"
+    relationship: "formalizes"
+    note: "AI-assisted public research from 28–29 November 2026. General proof has not yet been independently audited or implemented in Lean."
+  - title: "Invariants for metabelian groups of prime power exponent, colorings, and stairs"
+    authors: ["Jonathan Ariel Barmak"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2003.04392"
+    relationship: "background"
+  - title: "Orders and derived subgroups of four free metabelian Burnside groups"
+    authors: ["Aldo Roberto Pessolano"]
+    type: "paper"
+    id: "https://hexagonmath.org/2612.02882v1"
+    relationship: "background"
+    note: "Independent formal certificates for four prime-power exponents; not the general order theorem."
+automation:
+  methods:
+    - method: "agent"
+      models: ["ChatGPT"]
+      framework: "ChatGPT"
+      tool_setup: "AI-assisted proof planning and Lean statement preparation; exact models and budgets to be recorded for final formalization."
+review:
+  status: "self-assessed"
+  notes: "DRAFT only. No claimed universal Lean proof, Comparator pass, or independent human review."

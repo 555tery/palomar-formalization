@@ -1,0 +1,15 @@
+{
+  "challenge_module": "BurnsideRankTwo.Challenge",
+  "solution_module": "BurnsideRankTwo.Solution",
+  "theorem_names": [
+    "BurnsideRankTwo.order_prime_power"
+  ],
+  "definition_names": [
+    "BurnsideRankTwo.orderExponent"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
