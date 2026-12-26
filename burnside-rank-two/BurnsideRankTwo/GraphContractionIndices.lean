@@ -45,10 +45,9 @@ theorem fineInducedIntersection_index (p l : ℕ) (hp : 1<p)
     [NeZero p] [NeZero l] [NeZero (p*l)] :
     (fineInducedIntersection p l).index =
       (coarseIntersection l).index * (extraNorm p l).index := by
-  calc
-    _ = ((fineInducedIntersection p l).map (actualCycleEquiv p l hp).toAddMonoidHom).index :=
-      (AddSubgroup.index_map_equiv _ _).symm
-    _ = _ := by rw [fineInducedIntersection_split p l hp,AddSubgroup.index_prod]
+  have hi := index_eq_of_equiv_map (actualCycleEquiv p l hp) (fineInducedIntersection p l)
+    ((coarseIntersection l).prod (extraNorm p l)) (fineInducedIntersection_split p l hp)
+  exact hi.trans (AddSubgroup.index_prod _ _)
 
 /-- Index form of both equations of the original graph contraction
 argument, with the original weighted scalar norm lattice factor. -/

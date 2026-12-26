@@ -32,9 +32,9 @@ theorem scalarNormIndex [Finite A] (n : ℕ) (hexp : ∀ g : A, n • g = 0) :
   have he := CoefficientNorm.normLattice_map_eq (arrayShift (Q := Multiplicative A))
     coefficientShift negArrayEquiv negArrayEquiv_shift n
   change I.map negArrayEquiv.toAddMonoidHom = _ at he
-  calc
-    I.index = (I.map negArrayEquiv.toAddMonoidHom).index := (AddSubgroup.index_map_equiv _ _).symm
-    _ = _ := by rw [he,coefficient_normLattice_eq_weighted n hexp]
+  have hm := index_eq_of_equiv_map (negArrayEquiv (A := A)) I
+    (CoefficientNorm.normLattice coefficientShift n) he
+  exact hm.trans (congrArg AddSubgroup.index (coefficient_normLattice_eq_weighted n hexp))
 
 end ExtraBlocks
 

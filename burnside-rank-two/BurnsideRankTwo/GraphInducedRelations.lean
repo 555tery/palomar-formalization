@@ -2,6 +2,7 @@ module
 
 public import BurnsideRankTwo.CycleShiftEquivariance
 public import BurnsideRankTwo.GraphRelationSplit
+public import BurnsideRankTwo.EquivIndex
 
 @[expose] public section
 
@@ -130,10 +131,9 @@ theorem fineInducedRelations_index (p l : ℕ) (hp : 1<p)
     [NeZero p] [NeZero l] [NeZero (p*l)] :
     (fineInducedRelations p l).index =
       (gridLowerRelations l).index * (extraNorm p l).index := by
-  calc
-    _ = ((fineInducedRelations p l).map (actualCycleEquiv p l hp).toAddMonoidHom).index :=
-      (AddSubgroup.index_map_equiv _ _).symm
-    _ = _ := by rw [fineInducedRelations_split p l hp,AddSubgroup.index_prod]
+  have hi := index_eq_of_equiv_map (actualCycleEquiv p l hp) (fineInducedRelations p l)
+    ((gridLowerRelations l).prod (extraNorm p l)) (fineInducedRelations_split p l hp)
+  exact hi.trans (AddSubgroup.index_prod _ _)
 
 #print axioms fineInducedRelations_split
 end ChainCoordinates
