@@ -71,7 +71,7 @@ theorem signedChartQBoundary_zero_iff_characterCycle (p k : ℕ) (hp : p.Prime) 
         (Binary.X (p^(k+1)))-1)*E v.1 +
       (chartChar (integerRoot_primitive hζ).pow_eq_one (Sum.inl c)
         (Binary.Y (p^(k+1)))-1)*E v.2=0
-    rw [ZMod.natCast_zmod_val,chartChar_slope_Y]
+    rw [ZMod.natCast_zmod_val,chartChar_slope_Y (integerRoot_primitive hζ).pow_eq_one c]
     rw [show chartChar (integerRoot_primitive hζ).pow_eq_one (Sum.inl c) (Binary.X (p^(k+1))) =
       (integerRoot ζ)^(-c).val from torusChar_X _ _ _]
   · change E (cyclicQuotientStepDifference (p^(k+1)) (-c.val).val (reduceRing p k).toAddMonoidHom v.2 +
@@ -81,7 +81,7 @@ theorem signedChartQBoundary_zero_iff_characterCycle (p k : ℕ) (hp : p.Prime) 
         (Binary.X (p^(k+1)))-1)*E v.1 +
       (chartChar (integerRoot_primitive hζ).pow_eq_one (Sum.inr c)
         (Binary.Y (p^(k+1)))-1)*E v.2=0
-    rw [ZMod.natCast_zmod_val,chartChar_vertical_X]
+    rw [ZMod.natCast_zmod_val,chartChar_vertical_X (integerRoot_primitive hζ).pow_eq_one c]
     rw [show chartChar (integerRoot_primitive hζ).pow_eq_one (Sum.inr c) (Binary.Y (p^(k+1))) =
       (integerRoot ζ)^(-c.val).val from torusChar_Y _ _ _]
     rw [add_comm]
@@ -121,7 +121,8 @@ theorem signedChartQProjection_eval (p k : ℕ) (hp : p.Prime) {ζ : K}
       chartProjection (integerRoot_primitive hζ) e i := by
   change (cyclicQuotientEvalReverse p k hp hζ (QuotientAddGroup.mk' _ (edgePushforward (fun g => -chartIndex i g) e).1),
     cyclicQuotientEvalReverse p k hp hζ (QuotientAddGroup.mk' _ (edgePushforward (fun g => -chartIndex i g) e).2)) = _
-  rw [cyclicQuotientEvalReverse_mk,cyclicQuotientEvalReverse_mk,chartProjection_via_pushforward]
+  rw [cyclicQuotientEvalReverse_mk p k hp hζ,cyclicQuotientEvalReverse_mk p k hp hζ,
+    chartProjection_via_pushforward hζ e i]
   have he := edgePushforward_reverse_neg (chartIndex i) e
   apply Prod.ext
   · exact congrArg (cyclicEvaluation (p^(k+1)) ζ) (congrArg Prod.fst he)
@@ -150,7 +151,7 @@ theorem signedChartQ_saturation (p k : ℕ) (hp : p.Prime) {ζ : K}
       rw [hv]
       exact hw
     · apply rootQuotientPairEval_injective p k hp hζ
-      rw [rootQuotientPairEval_nsmul,hv,signedChartQProjection_eval]
+      rw [rootQuotientPairEval_nsmul p k hp hζ,hv,signedChartQProjection_eval p k hp hζ]
       exact hh
   · intro hF
     let G := fun i => E (F i)

@@ -81,7 +81,8 @@ theorem reverse_stepDifference (n r : ℕ) (f : ZMod n→ℤ) :
       fun x => cyclicReverseArray n f (x-(r : ZMod n))-cyclicReverseArray n f x := by
   funext x
   change f (-x+(r : ZMod n))-f (-x) = f (-(x-(r : ZMod n)))-f (-x)
-  rw [neg_sub,sub_eq_add_neg,add_comm]
+  have he : -(x-(r : ZMod n)) = -x+(r : ZMod n) := by abel
+  rw [he]
 
 theorem cyclicQuotientEvalReverse_step (p k r : ℕ) (hp : p.Prime) {ζ : K}
     [NeZero (p^(k+1))] (hζ : IsPrimitiveRoot ζ (p^(k+1))) (u : RootCyclicQ p k) :
