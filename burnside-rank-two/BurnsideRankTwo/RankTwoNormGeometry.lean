@@ -65,7 +65,7 @@ theorem slope_eq_zmultiples_pair {n : ℕ} [NeZero n] (c : ZMod n) :
   · intro v hv
     have he := (mem_slope c v).1 hv
     have hh := zmod_pair_scale_mem_zmultiples (1,c) v.1
-    have hpair : (v.1*1,v.1*c) = v := Prod.ext (mul_one _) (by rw [he,mul_comm])
+    have hpair : (v.1*1,v.1*c) = v := Prod.ext (mul_one _) (by change v.1*c=v.2; rw [he,mul_comm])
     exact hpair ▸ hh
   · rw [AddSubgroup.zmultiples_le,mem_slope]
     simp
@@ -76,7 +76,7 @@ theorem vertical_eq_zmultiples_pair {n : ℕ} [NeZero n] (c : ZMod n) :
   · intro v hv
     have he := (mem_vertical c v).1 hv
     have hh := zmod_pair_scale_mem_zmultiples (c,1) v.2
-    have hpair : (v.2*c,v.2*1) = v := Prod.ext (by rw [he,mul_comm]) (mul_one _)
+    have hpair : (v.2*c,v.2*1) = v := Prod.ext (by change v.2*c=v.1; rw [he,mul_comm]) (mul_one _)
     exact hpair ▸ hh
   · rw [AddSubgroup.zmultiples_le,mem_vertical]
     simp
