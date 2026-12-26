@@ -52,7 +52,7 @@ theorem binaryEdgeArray_shift (n : ℕ) [NeZero n] (t : Binary.A n)
         (0,(fun v => intPointDelta (binaryNegGrid n a) (v+Binary.xy t)))
       rw [pointDelta_shift,negGrid_mul]
 
-theorem xy_pow (n j : ℕ) (g : Binary.A n) : Binary.xy (g^j) = j • Binary.xy g := by
+theorem edge_array_xy_pow (n j : ℕ) (g : Binary.A n) : Binary.xy (g^j) = j • Binary.xy g := by
   induction j with
   | zero => simp
   | succ j ih => rw [pow_succ,Binary.xy_mul,ih,succ_nsmul]
@@ -73,7 +73,7 @@ theorem binaryEdgeArray_translatedNorm (n : ℕ) [NeZero n] (t g : Binary.A n)
   rw [translatedNorm_apply_sum,map_sum]
   apply Finset.sum_congr rfl
   intro j _
-  rw [binaryEdgeArray_shift,Binary.xy_mul,xy_pow]
+  rw [binaryEdgeArray_shift,Binary.xy_mul,edge_array_xy_pow]
 
 theorem trace_power_eq_translatedNorm {D : Type} [Group D] {d : ℕ}
     (P : Words d →* D) (t : D) (w : Words d) (n : ℕ) :
