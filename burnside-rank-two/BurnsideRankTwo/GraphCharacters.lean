@@ -40,7 +40,7 @@ theorem char_boundary_eval (p : Words 2 →* D) (χ : D →* R) (e : Edges D 2) 
 theorem char_shift_eval (χ : D →* R) (t : D) (e : Edges D 2) :
     charEdgeEval χ (shiftEdges t e) = pairScale (χ t) (charEdgeEval χ e) := by
   induction e using FreeAbelianGroup.induction_on with
-  | zero => simp [pairScale]
+  | zero => simp [pairScale]; rfl
   | of z =>
     obtain ⟨a,i⟩ := z
     fin_cases i <;>
@@ -67,21 +67,38 @@ theorem charPower_eval (p : Words 2 →* D) (χ : D →* R) (t : D) (w : Words 2
       intro j _
       rw [charTrace_shift, map_mul, map_pow]
     _ = _ := by
-      apply Prod.ext <;>
+      apply Prod.ext
+      · change (AddMonoidHom.fst R R) (∑ j ∈ Finset.range n, _) = _
+        rw [map_sum]
         simp [pairScale, Finset.sum_mul, Finset.mul_sum, mul_assoc]
+      · change (AddMonoidHom.snd R R) (∑ j ∈ Finset.range n, _) = _
+        rw [map_sum]
+        simp [pairScale, Finset.sum_mul, Finset.mul_sum, mul_assoc]
+
+theorem charNorm_sum_apply (t g : D) (n : ℕ) (e : Edges D 2) :
+    translatedNorm t g n e = ∑ j ∈ Finset.range n, shiftEdges (t*g^j) e := by
+  induction n with
+  | zero => simp [translatedNorm]
+  | succ n ih =>
+    unfold translatedNorm at ih ⊢
+    simp only [Finset.sum_range_succ, AddMonoidHom.add_apply, ih]
 
 theorem charNorm_eval (χ : D →* R) (t g : D) (n : ℕ) (e : Edges D 2) :
     charEdgeEval χ (translatedNorm t g n e) =
       pairScale (χ t * (∑ j ∈ Finset.range n, χ g^j)) (charEdgeEval χ e) := by
-  unfold translatedNorm
-  simp only [AddMonoidHom.sum_apply, map_sum]
+  rw [charNorm_sum_apply, map_sum]
   calc
     _ = ∑ j ∈ Finset.range n, pairScale (χ t * χ g^j) (charEdgeEval χ e) := by
       apply Finset.sum_congr rfl
       intro j _
       rw [char_shift_eval, map_mul, map_pow]
     _ = _ := by
-      apply Prod.ext <;>
+      apply Prod.ext
+      · change (AddMonoidHom.fst R R) (∑ j ∈ Finset.range n, _) = _
+        rw [map_sum]
+        simp [pairScale, Finset.sum_mul, Finset.mul_sum, mul_assoc]
+      · change (AddMonoidHom.snd R R) (∑ j ∈ Finset.range n, _) = _
+        rw [map_sum]
         simp [pairScale, Finset.sum_mul, Finset.mul_sum, mul_assoc]
 
 theorem geom_mul_sub_one (z : R) (n : ℕ) :
@@ -92,7 +109,7 @@ theorem geom_mul_sub_one (z : R) (n : ℕ) :
     rw [Finset.sum_range_succ, add_mul, ih, pow_succ]
     ring
 
-theorem domain_root_norm [IsDomain R] (z : R) (n : ℕ) (hz : z^n = 1) :
+theorem domain_root_norm [IsDomain R] [DecidableEq R] (z : R) (n : ℕ) (hz : z^n = 1) :
     (∑ j ∈ Finset.range n, z^j) = if z = 1 then (n : R) else 0 := by
   classical
   by_cases he : z = 1
@@ -107,7 +124,9 @@ theorem charTrace_boundary (p : Words 2 →* D) (χ : D →* R) (t : D) (w : Wor
     (χ (p (FreeGroup.of 1))-1) * (C p (charEdgeEval χ) t w).2 =
     χ (t * p w)-χ t := by
   unfold C
-  rw [← char_boundary_eval, trace_boundary p t w]
+  rw [← char_boundary_eval]
+  change charVertexEval χ (C p (edgeBoundary p) t w) = _
+  rw [trace_boundary p t w]
   simp [charVertexEval, FreeAbelianGroup.lift_apply_of]
 
 theorem charTrace_gen (p : Words 2 →* D) (χ : D →* R) (t : D) :

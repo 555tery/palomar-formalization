@@ -11,11 +11,19 @@ open scoped BigOperators
 
 variable {D : Type} [Group D] {d : ℕ}
 
+theorem translatedNorm_sum_apply (t g : D) (n : ℕ) (e : Edges D d) :
+    translatedNorm t g n e = ∑ j ∈ Finset.range n, shiftEdges (t*g^j) e := by
+  induction n with
+  | zero => simp [translatedNorm]
+  | succ n ih =>
+    unfold translatedNorm at ih ⊢
+    simp only [Finset.sum_range_succ, AddMonoidHom.add_apply, ih]
+
 theorem power_trace_as_norm (p : Words d →* D) (w : Words d) (n : ℕ) (t : D) :
     (trace p (w^n)).cost t = translatedNorm t (p w) n ((trace p w).cost 1) := by
   change C p (AddMonoidHom.id (Edges D d)) t (w^n) = _
   rw [cpow]
-  simp [C, translatedNorm, AddMonoidHom.sum_apply, shift_trace]
+  simp [C, translatedNorm_sum_apply, shift_trace]
 
 theorem all_power_rows_mem (p : Words d →* D) (s : D → Words d)
     (hs : ∀ a, p (s a) = a) (n : ℕ) (w : Words d) (t : D) :
