@@ -42,9 +42,9 @@ theorem scalar_graph_indices_from_factors (p : ℕ) (hp : p.Prime)
       obtain ⟨t,g,ht,hg,_,_⟩ := hstep k
       constructor
       · refine ⟨t + x*p^2,?_⟩
-        rw [ht,hx,pow_mul,pow_add]
+        rw [ht,hx,← pow_mul,← pow_add]
       · refine ⟨g + y + x*(p^2-1),?_⟩
-        rw [hg,hx,hy,pow_add,pow_add,pow_mul]
+        rw [hg,hx,hy,← pow_mul,← pow_add,← pow_add]
   let a : ℕ → ℕ := fun k => Nat.log p (A k)
   let c : ℕ → ℕ := fun k => Nat.log p (C k)
   have ha (k : ℕ) : A k = p^(a k) := by
@@ -65,12 +65,16 @@ theorem scalar_graph_indices_from_factors (p : ℕ) (hp : p.Prime)
   have ha1q : (a 1 : ℚ) = (p : ℚ)*((p : ℚ)-1)/2 := by
     rw [h1a]
     have he : (2 : ℚ)*(a₁ : ℚ) = (p : ℚ)*((p : ℚ)-1) := by
-      exact_mod_cast ha₁
+      have hh := congrArg (fun x : ℕ => (x : ℚ)) ha₁
+      push_cast [Nat.cast_sub hpa] at hh
+      exact hh
     nlinarith
   have hc1q : (c 1 : ℚ) = ((p : ℚ)-1)*((p : ℚ)-2)/2 := by
     rw [h1c]
     have he : (2 : ℚ)*(c₁ : ℚ) = ((p : ℚ)-1)*((p : ℚ)-2) := by
-      exact_mod_cast hc₁
+      have hh := congrArg (fun x : ℕ => (x : ℚ)) hc₁
+      push_cast [Nat.cast_sub hpa, Nat.cast_sub hp2] at hh
+      exact hh
     nlinarith
   refine ⟨a,c,ha,hc,h0a,h0c,ha1q,hc1q,?_,?_⟩
   · intro k
@@ -82,7 +86,9 @@ theorem scalar_graph_indices_from_factors (p : ℕ) (hp : p.Prime)
       have he : (2 : ℚ)*t + ((p : ℚ)+1)*((p : ℚ)^(k+1))^2 =
           ((k+2 : ℕ) : ℚ)*(((p : ℚ)^(k+1))^2*((p : ℚ)^2-1)) +
           2*((p : ℚ)^(k+1))^2 := by
-        exact_mod_cast hex
+        have hh := congrArg (fun x : ℕ => (x : ℚ)) hex
+        push_cast [Nat.cast_sub hpsq] at hh
+        exact hh
       unfold primitiveLength
       nlinarith
     rw [hnat]
@@ -98,7 +104,9 @@ theorem scalar_graph_indices_from_factors (p : ℕ) (hp : p.Prime)
       have he : (2 : ℚ)*t + ((p : ℚ)+1)*((p : ℚ)^(k+1))^2 =
           ((k+2 : ℕ) : ℚ)*(((p : ℚ)^(k+1))^2*((p : ℚ)^2-1)) +
           2*((p : ℚ)^(k+1))^2 := by
-        exact_mod_cast hex
+        have hh := congrArg (fun x : ℕ => (x : ℚ)) hex
+        push_cast [Nat.cast_sub hpsq] at hh
+        exact hh
       unfold primitiveLength
       nlinarith
     have hgq : (g : ℚ)+((p : ℚ)+1)*(p : ℚ)^(k+1) = (t : ℚ)+2 := by
