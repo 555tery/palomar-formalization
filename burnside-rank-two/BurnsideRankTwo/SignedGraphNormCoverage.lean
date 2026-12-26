@@ -28,7 +28,17 @@ theorem signedChartQBoundary_nsmul_zero (p k : ℕ) [Fact p.Prime]
     (i : Chart (p^(k+1))) (v : RootCyclicQ p k × RootCyclicQ p k)
     (hv : signedChartQBoundary p k i (p^(k+1) • v)=0) :
     signedChartQBoundary p k i v=0 := by
-  rw [map_nsmul] at hv
+  have hscale : signedChartQBoundary p k i (p^(k+1) • v) =
+      p^(k+1) • signedChartQBoundary p k i v := by
+    rcases i with c|c
+    · change cyclicQuotientBoundary (p^(k+1)) (-c).val (reduceRing p k).toAddMonoidHom
+        (p^(k+1) • v) = _
+      rw [map_nsmul] <;> rfl
+    · change cyclicQuotientBoundary (p^(k+1)) (-c.val).val (reduceRing p k).toAddMonoidHom
+        (p^(k+1) • (v.2,v.1)) = _
+      rw [map_nsmul]
+      rfl
+  rw [hscale] at hv
   apply cyclicQuotientEvalReverse_injective p k Fact.out hζ
   rw [map_zero]
   have hh := congrArg (cyclicQuotientEvalReverse p k Fact.out hζ) hv

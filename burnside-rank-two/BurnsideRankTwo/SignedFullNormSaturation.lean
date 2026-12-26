@@ -34,8 +34,7 @@ theorem weightedNormLattice_le_primitive_periodic (p k : ℕ) [Fact p.Prime] :
   refine ⟨translateArray a P,hP,translateArray a C,hC,?_⟩
   funext x
   change P (x+a) + C (x+a) = weightedNorm (p^(k+1)) K (x+a)
-  dsimp [C,normCorrection,P]
-  simp only [Pi.sub_apply]
+  change P (x+a) + (weightedNorm (p^(k+1)) K (x+a)-P (x+a)) = _
   abel
 
 theorem signedScalarQProjection_full_norm_map (p k : ℕ) [Fact p.Prime] :

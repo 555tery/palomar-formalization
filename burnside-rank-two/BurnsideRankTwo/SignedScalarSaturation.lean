@@ -21,7 +21,8 @@ noncomputable def signedDirectionQuotient (p k : ℕ) [Fact p.Prime] :
     rw [map_zero]
   map_add' x y := by
     funext i
-    let q := QuotientAddGroup.mk' (periodicFunctions (reduceRing p k).toAddMonoidHom)
+    let q : (ZMod (p^(k+1)) → ℤ) →+ RootCyclicQ p k :=
+      QuotientAddGroup.mk' (periodicFunctions (reduceRing p k).toAddMonoidHom)
     change q ((fun c => x (i,c))+(fun c => y (i,c)))=q (fun c => x (i,c))+q (fun c => y (i,c))
     rw [map_add]
 
@@ -42,7 +43,8 @@ theorem signedScalarQProjection_scalarPull (p k : ℕ) [Fact p.Prime]
       p^(k+1) • signedDirectionQuotient p k g := by
   classical
   funext i
-  let q := QuotientAddGroup.mk' (periodicFunctions (reduceRing p k).toAddMonoidHom)
+  let q : (ZMod (p^(k+1)) → ℤ) →+ RootCyclicQ p k :=
+      QuotientAddGroup.mk' (periodicFunctions (reduceRing p k).toAddMonoidHom)
   change q (cyclicFiberPush (chartLinear i) (scalarPull p k g)) =
     p^(k+1) • q (fun c => g (i,c))
   rw [cyclicFiberPush_eq_pushAlong,← map_nsmul,← sub_eq_zero,← map_sub]

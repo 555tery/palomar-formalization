@@ -104,9 +104,9 @@ theorem prime_actual_graph_index (p : ℕ) [Fact p.Prime] :
   rw [hh]
   congr 1
   have he : p*(p-1)=(p-1)*(p-2)+2*(p-1) := by
-    have h1 : p-1+1=p := Nat.sub_add_cancel hp.pos
-    have h2 : p-2+2=p := Nat.sub_add_cancel hp.two_le
-    nlinarith
+    calc
+      p*(p-1) = (p-2+2)*(p-1) := by rw [Nat.sub_add_cancel hp.two_le]
+      _ = _ := by ring
   simp only [pow_zero,mul_one]
   omega
 

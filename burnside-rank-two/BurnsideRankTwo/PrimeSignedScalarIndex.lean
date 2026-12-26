@@ -20,7 +20,7 @@ theorem prime_signedScalarQ_index (p : ℕ) [Fact p.Prime] :
   have hsub : p^2-1+1=p^2 := Nat.sub_add_cancel hp2
   have hmul : p*(p-1)=p^2-p := by
     rw [Nat.mul_sub_left_distrib,mul_one,pow_two]
-  simp only [pow_zero,mul_one,one_mul,Nat.zero_add] at hex
+  simp only [pow_zero,one_pow,mul_one,one_mul,Nat.zero_add] at hex
   have ht' : t=p*(p-1)/2 := by omega
   rw [ht']
 
