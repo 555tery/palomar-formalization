@@ -94,7 +94,8 @@ theorem reduceDirectionArray_push_component (p k : ℕ) [Fact p.Prime]
   refine Fintype.sum_equiv (directionArrayFiberEquiv p k (i,c)) _ _ ?_
   intro a
   change g a.val = g (i,a.val.2)
-  exact congrArg g (Prod.ext (congrArg Prod.fst a.property) rfl)
+  have hi : a.val.1 = i := congrArg Prod.fst a.property
+  exact congrArg g (Prod.ext hi rfl)
 
 theorem scalarPull_zero_fiberwise (p k : ℕ) [Fact p.Prime]
     (g : ScalarDirectionArrays p k)

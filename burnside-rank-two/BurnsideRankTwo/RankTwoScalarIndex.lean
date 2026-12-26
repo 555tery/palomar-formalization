@@ -177,4 +177,6 @@ theorem scalarTop_index (p k : ℕ) [Fact p.Prime] :
   rw [hB] at hex
   exact hex
 
+#print axioms scalarTop_index
+
 end BurnsideRankTwo
