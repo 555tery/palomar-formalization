@@ -91,6 +91,57 @@ theorem cyclicQuotientBoundaryKernel {B : Type*} [AddCommGroup B]
       _ = _ := zero_sub _
   · simp [h]
 
+def cyclicQuotientBoundary {B : Type*} [AddCommGroup B]
+    (n r : ℕ) (q : ZMod n →+ B) :
+    (((ZMod n → ℤ) ⧸ periodicFunctions q) × ((ZMod n → ℤ) ⧸ periodicFunctions q)) →+
+      ((ZMod n → ℤ) ⧸ periodicFunctions q) where
+  toFun z := cyclicQuotientStepDifference n r q z.1+cyclicQuotientDifference n q z.2
+  map_zero' := by simp
+  map_add' x y := by
+    change cyclicQuotientStepDifference n r q (x.1+y.1)+
+      cyclicQuotientDifference n q (x.2+y.2)=_
+    rw [map_add,map_add]
+    change _=(cyclicQuotientStepDifference n r q x.1+cyclicQuotientDifference n q x.2)+
+      (cyclicQuotientStepDifference n r q y.1+cyclicQuotientDifference n q y.2)
+    abel
+
+theorem cyclicQuotientBoundary_range {B : Type*} [AddCommGroup B]
+    (n r : ℕ) (q : ZMod n →+ B) :
+    (cyclicQuotientBoundary n r q).range=(cyclicQuotientDifference n q).range := by
+  ext z
+  constructor
+  · rintro ⟨x,rfl⟩
+    refine ⟨cyclicQuotientStepSum n r q x.1+x.2,?_⟩
+    change cyclicQuotientDifference n q (cyclicQuotientStepSum n r q x.1+x.2)=
+      cyclicQuotientStepDifference n r q x.1+cyclicQuotientDifference n q x.2
+    rw [map_add, ← cyclicQuotientStepDifference_factor]
+    rfl
+  · rintro ⟨y,rfl⟩
+    refine ⟨(0,y),?_⟩
+    change cyclicQuotientStepDifference n r q 0+cyclicQuotientDifference n q y=_
+    rw [map_zero,zero_add]
+
+noncomputable def cyclicQuotientBoundaryKernelEquiv {B : Type*} [AddCommGroup B]
+    (n r : ℕ) [NeZero n] (q : ZMod n →+ B) :
+    (cyclicQuotientBoundary n r q).ker ≃+ ((ZMod n → ℤ) ⧸ periodicFunctions q) where
+  toFun z := z.val.1
+  invFun x := ⟨(x,-cyclicQuotientStepSum n r q x),by
+    change cyclicQuotientStepDifference n r q x+
+      cyclicQuotientDifference n q (-cyclicQuotientStepSum n r q x)=0
+    exact (cyclicQuotientBoundaryKernel n r q x _).2 rfl⟩
+  left_inv z := by
+    apply Subtype.ext
+    apply Prod.ext
+    · rfl
+    · have h : cyclicQuotientStepDifference n r q z.val.1+
+          cyclicQuotientDifference n q z.val.2=0 := z.property
+      exact ((cyclicQuotientBoundaryKernel n r q z.val.1 z.val.2).1 h).symm
+  right_inv _ := rfl
+  map_add' _ _ := rfl
+
+#print axioms cyclicQuotientBoundary_range
+#print axioms cyclicQuotientBoundaryKernelEquiv
+
 #print axioms cyclicQuotientBoundaryKernel
 
 end BurnsideRankTwo
