@@ -91,6 +91,8 @@ theorem normDirection_kernel_card (p k : ℕ) (hp : p.Prime)
     (i : Direction p (k+1)) :
     Nat.card (directionLine i ⊓ (reducePlane p (k+1)).ker :
       AddSubgroup (NormPlane p (k+2))) = p := by
+  letI : NeZero (p^(k+1)) := ⟨pow_ne_zero _ hp.ne_zero⟩
+  letI : NeZero (p^(k+2)) := ⟨pow_ne_zero _ hp.ne_zero⟩
   apply primitive_direction_kernel_card (reducePlane p (k+1)) (directionLine i) p (p^(k+1))
     (pow_pos hp.pos _)
   · rw [normDirection_card p (k+1) hp i,pow_succ,mul_comm]
@@ -136,7 +138,12 @@ theorem rank_two_inflated_norm_correction_descends (p k : ℕ) (hp : p.Prime)
     (inflated_selection_const p k hp v) (reductionNormDirection_fiber p k hp) hper a
   rw [he,show K.map (reducePlane p (k+1)) = AddSubgroup.zmultiples
         (inflateNormPlane p k hp (reducePlane p k v)) from cyclic_inflated_map p k hp v] at hh
-  simpa only [periodicPullback,Pi.sub_apply,Finset.sum_apply,lowerSelected,selectedPrimitive] using hh
+  change normCorrection (p^(k+2)) directionLine K a =
+    (weightedNorm (p^k) (AddSubgroup.zmultiples
+          (inflateNormPlane p k hp (reducePlane p k v))) -
+      ∑ j : Direction p k, selectedPrimitive directionLine (AddSubgroup.zmultiples v) j)
+        (reducePlane p (k+1) a)
+  simpa only [Pi.sub_apply,Finset.sum_apply,lowerSelected,selectedPrimitive] using hh
 
 #print axioms rank_two_inflated_norm_correction_descends
 
