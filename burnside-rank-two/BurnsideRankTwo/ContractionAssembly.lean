@@ -55,7 +55,10 @@ theorem boundary_coordinates (eCoord : E ≃+ T × C × F) (vCoord : V ≃+ U ×
       TreeElimination.boundary A (restBoundary eCoord vCoord d)
         (extraContract eCoord f) delta (eCoord x) := by
   apply Prod.ext
-  · have he : eCoord x = ((eCoord x).1,0,0)+(0,(eCoord x).2.1,(eCoord x).2.2) := by simp
+  · have he : eCoord x = ((eCoord x).1,0,0)+(0,(eCoord x).2.1,(eCoord x).2.2) := by
+      rcases eCoord x with ⟨t,c,z⟩
+      change (t,c,z)=(t+0,0+c,0+z)
+      simp
     have hex : x = eCoord.symm ((eCoord x).1,0,0)+
         eCoord.symm (0,(eCoord x).2.1,(eCoord x).2.2) := by
       conv_lhs => rw [← eCoord.symm_apply_apply x,he,map_add]

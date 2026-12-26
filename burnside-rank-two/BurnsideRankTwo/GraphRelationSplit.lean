@@ -22,12 +22,12 @@ theorem graph_relation_split (P : AddSubgroup (A × B)) (IA Q : AddSubgroup A)
     · intro x hx
       constructor
       · rw [← hCoarse]
-        exact le_sup_left (show x.1 ∈ P.map (AddMonoidHom.fst A B) from ⟨x,hx,rfl⟩)
+        exact (show P.map (AddMonoidHom.fst A B) ≤ P.map (AddMonoidHom.fst A B) ⊔ IA from le_sup_left) ⟨x,hx,rfl⟩
       · exact hExtra x hx
     · intro x hx
       constructor
       · rw [← hCoarse]
-        exact le_sup_right hx.1
+        exact (show IA ≤ P.map (AddMonoidHom.fst A B) ⊔ IA from le_sup_right) hx.1
       · exact hx.2
   · intro x hx
     have hc : x.1 ∈ P.map (AddMonoidHom.fst A B) ⊔ IA := hCoarse.symm ▸ hx.1
