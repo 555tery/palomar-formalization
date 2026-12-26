@@ -97,7 +97,7 @@ theorem scalarPullPush_periodic (p k : ℕ) [Fact p.Prime]
     exact traceResidual_periodic p k
   · exact rank_two_trace_identity p k
 
-/-- The primitive scalar lattice index of research log 55, §5. The common
+/- The primitive scalar lattice index of research log 55, §5. The common
 periodic kernel of the orthogonal projection is divided out integrally; the
 transpose determinant identity computes exactly the same projected index as
 the covolume calculation. Here the upper exponent is `k+1` and `m=p^k`. -/
