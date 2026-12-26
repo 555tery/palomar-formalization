@@ -60,7 +60,13 @@ noncomputable def cyclicDelta (a : ZMod n) : ZMod n → ℤ :=
 theorem cyclicEvaluation_delta (ζ : K) (a : ZMod n) :
     cyclicEvaluation n ζ (cyclicDelta a) = (integerRoot ζ)^a.val := by
   classical
-  simp [cyclicEvaluation,cyclicDelta]
+  change (∑ x : ZMod n, ((if x=a then 1 else 0 : ℤ) : RootIntegerRing ζ) *
+    (integerRoot ζ)^x.val) = (integerRoot ζ)^a.val
+  rw [Finset.sum_eq_single a]
+  · simp
+  · intro x _ hx
+    simp [hx]
+  · simp
 
 noncomputable def vertexPushforward (q : D → ZMod n) :
     FreeAbelianGroup D →+ (ZMod n → ℤ) :=
@@ -91,7 +97,7 @@ theorem edge_eval_via_pushforward (ζ : K) (χ : D →* RootIntegerRing ζ)
     charEdgeEval χ e = (cyclicEvaluation n ζ (edgePushforward q e).1,
       cyclicEvaluation n ζ (edgePushforward q e).2) := by
   induction e using FreeAbelianGroup.induction_on with
-  | zero => simp; rfl
+  | zero => simp <;> rfl
   | of a =>
     obtain ⟨g,i⟩ := a
     fin_cases i <;>
