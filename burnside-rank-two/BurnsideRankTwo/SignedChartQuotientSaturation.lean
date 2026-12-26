@@ -73,7 +73,7 @@ theorem signedChartQBoundary_zero_iff_characterCycle (p k : ℕ) (hp : p.Prime) 
         (Binary.Y (p^(k+1)))-1)*E v.2=0
     rw [ZMod.natCast_zmod_val,chartChar_slope_Y (integerRoot_primitive hζ).pow_eq_one c]
     rw [show chartChar (integerRoot_primitive hζ).pow_eq_one (Sum.inl c) (Binary.X (p^(k+1))) =
-      (integerRoot ζ)^(-c).val from torusChar_X _ _ _]
+      (integerRoot ζ)^(-c).val from torusChar_X (integerRoot_primitive hζ).pow_eq_one (-c) 1]
   · change E (cyclicQuotientStepDifference (p^(k+1)) (-c.val).val (reduceRing p k).toAddMonoidHom v.2 +
        cyclicQuotientDifference (p^(k+1)) (reduceRing p k).toAddMonoidHom v.1)=0 ↔ _
     rw [map_add,cyclicQuotientEvalReverse_step p k _ hp hζ,cyclicQuotientEvalReverse_difference p k hp hζ]
@@ -83,7 +83,7 @@ theorem signedChartQBoundary_zero_iff_characterCycle (p k : ℕ) (hp : p.Prime) 
         (Binary.Y (p^(k+1)))-1)*E v.2=0
     rw [ZMod.natCast_zmod_val,chartChar_vertical_X (integerRoot_primitive hζ).pow_eq_one c]
     rw [show chartChar (integerRoot_primitive hζ).pow_eq_one (Sum.inr c) (Binary.Y (p^(k+1))) =
-      (integerRoot ζ)^(-c.val).val from torusChar_Y _ _ _]
+      (integerRoot ζ)^(-c.val).val from torusChar_Y (integerRoot_primitive hζ).pow_eq_one 1 (-c.val)]
     rw [add_comm]
 
 theorem cyclicReverse_delta_neg {n : ℕ} (a : ZMod n) :
@@ -104,8 +104,18 @@ theorem edgePushforward_reverse_neg {D : Type} [Group D] {n : ℕ}
     obtain ⟨g,i⟩ := a
     fin_cases i <;>
       simp [edgePushforward,FreeAbelianGroup.lift_apply_of,cyclicReverse_delta_neg]
-  | neg a ha => simp [ha]
-  | add a b ha hb => simp [ha,hb]
+  | neg a ha =>
+    have hx := congrArg Prod.fst ha
+    have hy := congrArg Prod.snd ha
+    simp only [Prod.fst_mk,Prod.snd_mk] at hx hy
+    apply Prod.ext <;> simp [hx,hy]
+  | add a b ha hb =>
+    have hax := congrArg Prod.fst ha
+    have hay := congrArg Prod.snd ha
+    have hbx := congrArg Prod.fst hb
+    have hby := congrArg Prod.snd hb
+    simp only [Prod.fst_mk,Prod.snd_mk] at hax hay hbx hby
+    apply Prod.ext <;> simp [hax,hay,hbx,hby]
 
 noncomputable def signedChartQProjection (p k : ℕ) :
     Edges (Binary.A (p^(k+1))) 2 →+ (Chart (p^(k+1)) → RootCyclicQ p k × RootCyclicQ p k) where
