@@ -6,6 +6,9 @@ on:
       - 'burnside-rank-two/**'
       - '.github/workflows/burnside-prime-norm-base.yml'
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:

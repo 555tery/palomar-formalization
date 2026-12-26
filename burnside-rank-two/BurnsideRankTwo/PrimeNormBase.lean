@@ -24,14 +24,18 @@ theorem prime_full_norm_eq_directionSum (p : ℕ) [Fact p.Prime] :
     have hcard := normDirection_card p 0 hp i
     have hn : p^(0+1) ≠ 0 := pow_ne_zero _ hp.ne_zero
     have he : weightedNorm (p^(0+1)) (directionLine i) = subgroupIndicator (directionLine i) := by
-      simp [weightedNorm,hcard,hn]
+      rw [weightedNorm,hcard,Nat.div_self (Nat.pos_of_ne_zero hn),Nat.cast_one,one_smul]
     rw [he,directionSum_eq_span]
     exact AddSubgroup.subset_closure ⟨i,subgroupIndicator_invariant _⟩
   · have hw0 : w = 0 := by
       change (w : ZMod 1 × ZMod 1) = 0
-      exact Subsingleton.elim _ _
+      exact @Subsingleton.elim (ZMod 1 × ZMod 1) inferInstance w 0
     have hv : v = 0 := by rw [hw,hw0,map_zero]
-    rw [hv,AddSubgroup.zmultiples_zero]
+    have hz : AddSubgroup.zmultiples (0 : NormPlane p (0+1)) = ⊥ := by
+      apply le_antisymm _ bot_le
+      rw [AddSubgroup.zmultiples_le]
+      exact AddSubgroup.zero_mem _
+    rw [hv,hz]
     have hcard : Nat.card (⊥ : AddSubgroup (NormPlane p (0+1))) = 1 := by simp
     rw [weightedNorm,hcard,Nat.div_one]
     have hsum : (∑ i : Direction p 0, subgroupIndicator (directionLine i)) ∈
