@@ -82,7 +82,7 @@ def curryArray : ((Q × X) → ℤ) ≃+ (X → Q → ℤ) where
 noncomputable def blockArray : FreeAbelianGroup (Q × X) ≃+ (X → Q → ℤ) :=
   (freeAbelianArrayEquiv (Q × X)).trans curryArray
 
-theorem freeArray_basis {A : Type} [Finite A] (a b : A) :
+theorem freeArray_basis {A : Type} [Finite A] [DecidableEq A] (a b : A) :
     freeAbelianArrayEquiv A (FreeAbelianGroup.of a) b = (if a=b then (1:ℤ) else 0) := by
   classical
   change (FreeAbelianGroup.toFinsupp (FreeAbelianGroup.of a)) b = _
@@ -122,9 +122,12 @@ theorem blockArray_normIndex [Fintype X] (n : ℕ) :
         CoefficientNorm.piAction arrayShift t (blockArray z) := by
     funext i x
     exact blockArray_shift t z i x
-  rw [← AddSubgroup.index_map_equiv _ (blockArray (Q := Q) (X := X)),
-    CoefficientNorm.normLattice_map_eq _ _ _ he,
-    CoefficientNorm.normLattice_pi_index]
+  have hm := CoefficientNorm.normLattice_map_eq (cellShift (Q := Q) (X := X))
+    (CoefficientNorm.piAction (I := X) (arrayShift (Q := Q))) (blockArray (Q := Q) (X := X)) he n
+  calc
+    _ = ((CoefficientNorm.normLattice (cellShift (Q := Q) (X := X)) n).map
+      (blockArray (Q := Q) (X := X)).toAddMonoidHom).index := (AddSubgroup.index_map_equiv _ _).symm
+    _ = _ := by rw [hm,CoefficientNorm.normLattice_pi_index]
 
 end ExtraBlocks
 
