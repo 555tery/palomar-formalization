@@ -50,4 +50,30 @@ theorem projectedAverages_ker (q : A →+ B) (H : ι → AddSubgroup A)
     rw [← QuotientAddGroup.ker_mk' (periodicFunctions q)] at h
     exact h
 
+open Classical in
+theorem projected_single_direction (q : A →+ B) (H : ι → AddSubgroup A)
+    (hcross : ∀ i j, i ≠ j → q.ker ≤ H i ⊔ H j)
+    (i j : ι) (f : A → ℤ) (hf : InvariantUnder (H i) f) :
+    projectedAverages q H f j =
+      if j = i then Nat.card (H i) • QuotientAddGroup.mk' (periodicFunctions q) f else 0 := by
+  classical
+  by_cases h : j = i
+  · subst j
+    rw [if_pos rfl]
+    change QuotientAddGroup.mk' (periodicFunctions q) (averageHom (H i) f) =
+      Nat.card (H i) • QuotientAddGroup.mk' (periodicFunctions q) f
+    rw [← map_nsmul]
+    congr 1
+    funext a
+    change subgroupAverage (H i) f a = (Nat.card (H i) • f) a
+    rw [average_fixed (H i) f hf]
+    simp [Pi.smul_apply, nsmul_eq_mul]
+  · rw [if_neg h]
+    change QuotientAddGroup.mk' (periodicFunctions q) (averageHom (H j) f) = 0
+    have hh : averageHom (H j) f ∈ periodicFunctions q := by
+      intro a t ht
+      exact average_invariant_sup (H j) (H i) f hf a t (hcross j i h ht)
+    rw [← QuotientAddGroup.ker_mk' (periodicFunctions q)] at hh
+    exact hh
+
 end BurnsideRankTwo
