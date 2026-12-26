@@ -84,7 +84,8 @@ theorem traceResidual_inflate (p k : ℕ) [Fact p.Prime]
   · have hz' := he.mpr hz
     simp only [if_pos hz, if_pos hz']
     push_cast
-    rw [pow_succ]
+    have hpow : (p : ℤ)^(k+1+1) = (p : ℤ) * (p : ℤ)^(k+1) := by ring
+    rw [hpow]
     ring
   · have hz' := mt he.mp hz
     simp [hz,hz']
