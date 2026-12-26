@@ -1,6 +1,7 @@
 module
 
 public import BurnsideRankTwo.CoefficientNorm
+public import BurnsideRankTwo.EquivIndex
 public import BurnsideRankTwo.EdgeArrayEquiv
 public import BurnsideRankTwo.GridContraction
 public import BurnsideRankTwo.ResidueEdges
@@ -132,13 +133,10 @@ theorem blockArray_normIndex [Fintype X] (n : ℕ) :
   have hm : I.map e.toAddMonoidHom = J :=
     CoefficientNorm.normLattice_map_eq (cellShift (Q := Q) (X := X))
       (CoefficientNorm.piAction (I := X) (arrayShift (Q := Q))) e he n
-  have hi : (I.map e.toAddMonoidHom).index = I.index :=
-    AddSubgroup.index_map_equiv I e
   have hj : J.index =
       (CoefficientNorm.normLattice (arrayShift (Q := Q)) n).index ^ Nat.card X :=
     CoefficientNorm.normLattice_pi_index (I := X) (arrayShift (Q := Q)) n
-  change I.index = _
-  rw [← hi,hm,hj]
+  exact (index_eq_of_equiv_map e I J hm).trans hj
 
 end ExtraBlocks
 
