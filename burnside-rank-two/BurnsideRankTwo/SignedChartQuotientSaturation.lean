@@ -169,6 +169,27 @@ theorem signedChartQ_saturation (p k : ℕ) (hp : p.Prime) {ζ : K}
     rw [signedChartQProjection_eval]
     exact congrFun hproj i
 
+theorem signedChartQProjection_via_fibers (p k : ℕ) [NeZero (p^(k+1))]
+    (arr : Edges (Binary.A (p^(k+1))) 2 →+
+      ((Binary.T (p^(k+1)) → ℤ) × (Binary.T (p^(k+1)) → ℤ)))
+    (harr : ∀ a : Binary.A (p^(k+1)) × Fin 2, arr (FreeAbelianGroup.of a) =
+      if a.2=0 then (finiteDelta (-Binary.xy a.1),0)
+      else (0,finiteDelta (-Binary.xy a.1)))
+    (e : Edges (Binary.A (p^(k+1))) 2) (i : Chart (p^(k+1))) :
+    signedChartQProjection p k e i =
+      (QuotientAddGroup.mk' _ (cyclicFiberPush (chartLinear i) (arr e).1),
+       QuotientAddGroup.mk' _ (cyclicFiberPush (chartLinear i) (arr e).2)) := by
+  have hq : (fun g => -chartIndex i g) = chartLinear i ∘ fun g => -Binary.xy g := by
+    funext g
+    simp [chartIndex_via_negative_coords]
+  have he := edgePushforward_via_fibers (fun g : Binary.A (p^(k+1)) => -Binary.xy g)
+    (chartLinear i) arr harr e
+  change (QuotientAddGroup.mk' _ (edgePushforward (fun g => -chartIndex i g) e).1,
+    QuotientAddGroup.mk' _ (edgePushforward (fun g => -chartIndex i g) e).2) = _
+  rw [hq,he]
+
+#print axioms signedChartQProjection_via_fibers
+
 #print axioms signedChartQ_saturation
 
 end BurnsideRankTwo
