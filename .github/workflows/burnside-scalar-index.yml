@@ -22,4 +22,4 @@ jobs:
           auto-config: false
           build: false
       - run: lake exe cache get
-      - run: lake build BurnsideRankTwo.ScalarGram BurnsideRankTwo.ScalarFiber
+      - run: lake build BurnsideRankTwo.ScalarGram BurnsideRankTwo.ScalarFiber BurnsideRankTwo.ScalarTranspose
