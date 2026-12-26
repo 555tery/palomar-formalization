@@ -68,7 +68,8 @@ theorem cyclicQuotientStepDifference_factor {B : Type*} [AddCommGroup B]
     (n r : ℕ) (q : ZMod n →+ B) :
     (cyclicQuotientDifference n q).comp (cyclicQuotientStepSum n r q)=
       cyclicQuotientStepDifference n r q := by
-  ext x
+  apply AddMonoidHom.ext
+  intro x
   obtain ⟨f,rfl⟩ := QuotientAddGroup.mk'_surjective (periodicFunctions q) x
   change QuotientAddGroup.mk' (periodicFunctions q) ((cyclicDifference n).comp (cyclicStepSum n r) f)=
     QuotientAddGroup.mk' (periodicFunctions q) (cyclicStepDifference n r f)

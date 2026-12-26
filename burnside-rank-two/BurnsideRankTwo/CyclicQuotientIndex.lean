@@ -13,7 +13,7 @@ def cyclicReduction (p m : ℕ) : ZMod (p*m) →+ ZMod m :=
 
 theorem cyclicReduction_surjective (p m : ℕ) :
     Function.Surjective (cyclicReduction p m) :=
-  ZMod.castHom_surjective _
+  ZMod.castHom_surjective (show m ∣ p*m from ⟨p,by ring⟩)
 
 theorem cyclic_fiber_eq_card_ker {A B : Type*} [AddCommGroup A] [AddCommGroup B]
     (q : A →+ B) (hq : Function.Surjective q) (b : B) :
