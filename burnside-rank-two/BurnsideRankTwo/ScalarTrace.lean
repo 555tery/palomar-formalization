@@ -2,12 +2,13 @@ module
 
 public import BurnsideRankTwo.IncidenceTrace
 public import BurnsideRankTwo.RankTwoNormCorrection
+public import BurnsideRankTwo.AverageTopMap
 
 @[expose] public section
 
 namespace BurnsideRankTwo
 
-open scoped BigOperators
+open scoped BigOperators Classical
 
 local instance (p k : ℕ) [Fact p.Prime] : NeZero (p^k) := ⟨pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
 
@@ -29,8 +30,7 @@ theorem rank_two_trace_identity (p k : ℕ) [Fact p.Prime] :
   rw [he]
   change lineMultiplicity p k v = ((p^(k+1) : ℕ) : ℤ) *
     subgroupIndicator (⊥ : AddSubgroup (ZMod (p^(k+1)) × ZMod (p^(k+1)))) v + traceResidual p k v
-  simp only [traceResidual, subgroupIndicator, AddSubgroup.mem_bot]
-  split <;> ring
+  by_cases hv : v = 0 <;> simp [traceResidual, subgroupIndicator, AddSubgroup.mem_bot, hv] <;> ring
 
 theorem rank_two_weighted_correction_periodic (p k : ℕ) [Fact p.Prime]
     (K : AddSubgroup (ZMod (p^(k+1)) × ZMod (p^(k+1))))
@@ -41,5 +41,19 @@ theorem rank_two_weighted_correction_periodic (p k : ℕ) [Fact p.Prime]
     (traceResidual_periodic p k) (rank_two_trace_identity p k)
 
 #print axioms rank_two_weighted_correction_periodic
+
+theorem rank_two_projectedAverages_ker (p k : ℕ) [Fact p.Prime] :
+    (projectedAverages (reducePlane p k) (directionLine (R := ZMod (p^(k+1))))).ker =
+      periodicFunctions (reducePlane p k) := by
+  classical
+  have hc : InvariantUnder (reducePlane p k).ker (traceResidual p k) := by
+    rw [← deepestPlane_eq_ker p k Fact.out]
+    exact traceResidual_periodic p k
+  exact projectedAverages_ker (reducePlane p k) directionLine
+    ((p^(k+1) : ℕ) : ℤ)
+    (by exact_mod_cast pow_ne_zero (k+1) (Fact.out : p.Prime).ne_zero)
+    (traceResidual p k) hc (rank_two_trace_identity p k)
+
+#print axioms rank_two_projectedAverages_ker
 
 end BurnsideRankTwo
