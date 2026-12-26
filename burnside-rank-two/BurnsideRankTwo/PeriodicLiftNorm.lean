@@ -4,6 +4,7 @@ public import BurnsideRankTwo.CoefficientArrayNorm
 public import BurnsideRankTwo.GridArrayBoundary
 public import BurnsideRankTwo.AxisCycles
 public import BurnsideRankTwo.GridConstantArray
+public import BurnsideRankTwo.EdgeArrayShift
 
 @[expose] public section
 
@@ -166,7 +167,7 @@ theorem grid_row_delta_sum (n s : ℕ) [NeZero n] (v : ZMod n × ZMod n) :
       intPointDelta (-(s : ZMod n)) v.2 := by
   classical
   rw [Finset.sum_eq_single (-v.1).val]
-  · simp [intPointDelta,ZMod.natCast_zmod_val]
+  · simp [intPointDelta,Prod.ext_iff]
   · intro r hr hne
     unfold intPointDelta
     apply if_neg
@@ -183,7 +184,7 @@ theorem grid_col_delta_sum (n r : ℕ) [NeZero n] (v : ZMod n × ZMod n) :
       intPointDelta (-(r : ZMod n)) v.1 := by
   classical
   rw [Finset.sum_eq_single (-v.2).val]
-  · simp [intPointDelta,ZMod.natCast_zmod_val]
+  · simp [intPointDelta,Prod.ext_iff]
   · intro s hs hne
     unfold intPointDelta
     apply if_neg
@@ -195,7 +196,7 @@ theorem grid_col_delta_sum (n r : ℕ) [NeZero n] (v : ZMod n × ZMod n) :
   · intro hn
     exact (hn (Finset.mem_range.mpr (ZMod.val_lt _))).elim
 
-def gridRelationLattice (n : ℕ) [NeZero n] :
+noncomputable def gridRelationLattice (n : ℕ) [NeZero n] :
     AddSubgroup (((ZMod n × ZMod n) → ℤ) × ((ZMod n × ZMod n) → ℤ)) :=
   (analyticRelationLattice n).map (binaryEdgeArray n).toAddMonoidHom
 
@@ -229,9 +230,63 @@ theorem grid_xaxis_relation (n : ℕ) [NeZero n] (a : ZMod n) :
     change (∑ r ∈ Finset.range n, intPointDelta (-(r : ZMod n),-(s : ZMod n)) v) =
       intPointDelta a v.2
     rw [grid_row_delta_sum,hs]
-  · simp [gridXAxis]
+  · simp [gridXAxis,Prod.snd_sum]
 
 #print axioms grid_xaxis_relation
+
+theorem grid_yaxis_relation (n : ℕ) [NeZero n] (a : ZMod n) :
+    gridYAxis n (intPointDelta a) ∈ gridRelationLattice n := by
+  classical
+  let r := (-a).val
+  have hr : -(r : ZMod n) = a := by simp [r,ZMod.natCast_zmod_val]
+  let e : Edges (Binary.A n) 2 :=
+    ∑ s ∈ Finset.range n, FreeAbelianGroup.of (Binary.pos n r s,(1 : Fin 2))
+  have ht := all_power_rows_mem (Binary.P n) Binary.secW Binary.sec_proj n
+    Binary.y (Binary.X n ^ r)
+  have he : (trace (Binary.P n) (Binary.y^n)).cost (Binary.X n^r) = e := by
+    dsimp [e]
+    rw [power_trace_as_norm, translatedNorm_sum_apply, generator_trace]
+    apply Finset.sum_congr rfl
+    intro s _
+    rw [shiftEdges, FreeAbelianGroup.lift_apply_of]
+    simp [Binary.pos]
+  rw [he] at ht
+  have hm : e ∈ analyticRelationLattice n := by
+    change e ∈ AddSubgroup.closure _
+    rw [← cycleRelations_eq_allNormCycles (Binary.P n) Binary.secW Binary.sec_proj n]
+    exact ht
+  refine ⟨e,hm,?_⟩
+  dsimp [e]
+  simp_rw [map_sum,binaryEdgeArray_basis_y,binaryNegGrid_pos]
+  apply Prod.ext
+  · simp [gridYAxis,Prod.fst_sum]
+  · funext v
+    simp only [Finset.sum_apply,Prod.snd_sum]
+    change (∑ s ∈ Finset.range n, intPointDelta (-(r : ZMod n),-(s : ZMod n)) v) =
+      intPointDelta a v.1
+    rw [grid_col_delta_sum,hr]
+
+#print axioms grid_yaxis_relation
+
+
+/-- Every n-fold translated norm of a genuine array cycle belongs to the
+actual Burnside relation lattice. -/
+theorem grid_norm_cycle_relation (n : ℕ) [NeZero n] (t g : Binary.A n)
+    (f : ((ZMod n × ZMod n) → ℤ) × ((ZMod n × ZMod n) → ℤ))
+    (hf : f ∈ (gridIntBoundary n).ker) :
+    (∑ j ∈ Finset.range n,
+      shiftArrayPair (Binary.xy t + j • Binary.xy g) f) ∈ gridRelationLattice n := by
+  have hf' : f ∈ (analyticCycleLattice n).map (binaryEdgeArray n).toAddMonoidHom := by
+    rw [grid_cycleLattice_transport]
+    exact hf
+  obtain ⟨e, he, heq⟩ := hf'
+  refine ⟨translatedNorm t g n e, ?_, ?_⟩
+  · change translatedNorm t g n e ∈ AddSubgroup.closure _
+    rw [← cycleRelations_eq_allNormCycles (Binary.P n) Binary.secW Binary.sec_proj n]
+    exact norm_mem_cycleRelations (Binary.P n) Binary.secW Binary.sec_proj n t g e he
+  · rw [binaryEdgeArray_translatedNorm, heq]
+
+#print axioms grid_norm_cycle_relation
 
 #print axioms grid_square_pullback
 
