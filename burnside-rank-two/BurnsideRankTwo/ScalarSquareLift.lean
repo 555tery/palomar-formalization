@@ -13,9 +13,15 @@ open scoped BigOperators
 theorem gridCurl_coefficientShift (n : ℕ) [NeZero n]
     (t : Multiplicative (ZMod n × ZMod n)) (f : (ZMod n × ZMod n) → ℤ) :
     gridCurl n (coefficientShift t f) = shiftArrayPair t.toAdd (gridCurl n f) := by
-  apply Prod.ext <;> funext x <;>
-    simp [gridCurl,gridIntShiftDiff,coefficientShift,shiftArrayPair,
-      add_assoc,add_comm,add_left_comm]
+  apply Prod.ext
+  · funext x
+    change f (x+(0,1)+t.toAdd)-f (x+t.toAdd) =
+      f (x+t.toAdd+(0,1))-f (x+t.toAdd)
+    rw [show x+(0,1)+t.toAdd = x+t.toAdd+(0,1) by abel]
+  · funext x
+    change -(f (x+(1,0)+t.toAdd)-f (x+t.toAdd)) =
+      -(f (x+t.toAdd+(1,0))-f (x+t.toAdd))
+    rw [show x+(1,0)+t.toAdd = x+t.toAdd+(1,0) by abel]
 
 theorem gridCurl_mem_relation_of_scalar_norm (n : ℕ) [NeZero n]
     (f : (ZMod n × ZMod n) → ℤ)
