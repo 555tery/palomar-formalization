@@ -44,7 +44,11 @@ theorem order_from_index_recurrences (p : ℕ) (hp : p.Prime)
   have hr' : 2*(k : ℚ) + (c k : ℚ) =
       (k : ℚ)*((p : ℚ)^k)^2/2 -
       ((p : ℚ)^k-1)*((p : ℚ)^k+2*(p : ℚ))/(2*((p : ℚ)-1)) + 3*(k : ℚ) := by
-    simpa [w] using hr
+    calc
+      2*(k : ℚ) + (c k : ℚ) = 2*(k : ℚ)+(a k : ℚ)-w k := by
+        dsimp [w]
+        ring
+      _ = _ := hr
   have he : 2*((p : ℚ)-1)*(2*(k : ℚ)+(c k : ℚ)) +
       ((p : ℚ)^k-1)*((p : ℚ)^k+2*(p : ℚ)) =
       ((p : ℚ)-1)*((k : ℚ)*((p : ℚ)^k)^2+6*(k : ℚ)) := by
