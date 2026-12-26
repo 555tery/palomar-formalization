@@ -57,12 +57,20 @@ theorem xy_pow (n j : ℕ) (g : Binary.A n) : Binary.xy (g^j) = j • Binary.xy 
   | zero => simp
   | succ j ih => rw [pow_succ,Binary.xy_mul,ih,succ_nsmul]
 
+theorem translatedNorm_apply_sum {D : Type*} [Group D] {d : ℕ}
+    (t g : D) (n : ℕ) (e : Edges D d) :
+    translatedNorm t g n e = ∑ j ∈ Finset.range n, shiftEdges (t*g^j) e := by
+  induction n with
+  | zero => simp [translatedNorm]
+  | succ n ih =>
+    unfold translatedNorm at ih ⊢
+    simp only [Finset.sum_range_succ,AddMonoidHom.add_apply,ih]
+
 theorem binaryEdgeArray_translatedNorm (n : ℕ) [NeZero n] (t g : Binary.A n)
     (e : Edges (Binary.A n) 2) :
     binaryEdgeArray n (translatedNorm t g n e) =
       ∑ j ∈ Finset.range n, shiftArrayPair (Binary.xy t + j • Binary.xy g) (binaryEdgeArray n e) := by
-  unfold translatedNorm
-  rw [Finset.sum_apply,map_sum]
+  rw [translatedNorm_apply_sum,map_sum]
   apply Finset.sum_congr rfl
   intro j _
   rw [binaryEdgeArray_shift,Binary.xy_mul,xy_pow]
@@ -71,7 +79,7 @@ theorem trace_power_eq_translatedNorm {D : Type} [Group D] {d : ℕ}
     (P : Words d →* D) (t : D) (w : Words d) (n : ℕ) :
     (trace P (w^n)).cost t = translatedNorm t (P w) n ((trace P w).cost 1) := by
   change C P (AddMonoidHom.id _) t (w^n) = _
-  rw [cpow,translatedNorm,Finset.sum_apply]
+  rw [cpow,translatedNorm_apply_sum]
   apply Finset.sum_congr rfl
   intro j _
   rw [shift_trace,mul_one]
