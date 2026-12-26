@@ -94,7 +94,9 @@ theorem signedVertexQProjection_binaryVertexArray (p k : ℕ) [NeZero (p^(k+1))]
   have he := vertexPushforward_via_fibers (fun g : Binary.A (p^(k+1)) => -Binary.xy g)
     (chartLinear i) (binaryVertexArray (p^(k+1))).toAddMonoidHom (by
       intro a
-      simpa [finiteDelta,intPointDelta,binaryNegGrid] using binaryVertexArray_basis (p^(k+1)) a) e
+      change binaryVertexArray (p^(k+1)) (FreeAbelianGroup.of a) = finiteDelta (-Binary.xy a)
+      rw [binaryVertexArray_basis,intPointDelta_eq_finiteDelta]
+      rfl) e
   change QuotientAddGroup.mk' _ (vertexPushforward (fun g => -chartIndex i g) e) = _
   rw [hq,he]
 
