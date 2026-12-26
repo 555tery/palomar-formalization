@@ -20,6 +20,7 @@ theorem power_trace_period_blocks {D : Type} [Group D] {d : ℕ}
   apply Finset.sum_congr rfl
   intro j _
   rw [map_pow, ← pow_mul]
+  rfl
 
 theorem power_trace_period_blocks_mem (n : ℕ) [NeZero n]
     (m q : ℕ) (hn : m*q=n) (w : Words 2) (t : Binary.A n) :
