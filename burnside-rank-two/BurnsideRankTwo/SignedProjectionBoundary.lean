@@ -80,7 +80,9 @@ theorem vertexPushforward_via_fibers {D B : Type} [Group D] [Fintype B] {n : ℕ
     vertexPushforward (q ∘ coord) e = cyclicFiberPush q (arr e) := by
   induction e using FreeAbelianGroup.induction_on with
   | zero => simp
-  | of a => simp [vertexPushforward,FreeAbelianGroup.lift_apply_of,harr,cyclicFiberPush_delta]
+  | of a =>
+    rw [harr,cyclicFiberPush_delta]
+    simp [vertexPushforward,FreeAbelianGroup.lift_apply_of]
   | neg a ha => simp [ha]
   | add a b ha hb => simp [ha,hb]
 
@@ -99,6 +101,7 @@ theorem signedVertexQProjection_binaryVertexArray (p k : ℕ) [NeZero (p^(k+1))]
       rfl) e
   change QuotientAddGroup.mk' _ (vertexPushforward (fun g => -chartIndex i g) e) = _
   rw [hq,he]
+  rfl
 
 #print axioms signed_projection_boundary_commutes
 #print axioms signedVertexQProjection_binaryVertexArray
