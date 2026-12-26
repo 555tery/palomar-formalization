@@ -2,12 +2,15 @@ module
 
 public import BurnsideRankTwo.CoefficientArrayNorm
 public import BurnsideRankTwo.GridArrayBoundary
+public import BurnsideRankTwo.AxisCycles
+public import BurnsideRankTwo.GridConstantArray
 
 @[expose] public section
 
 namespace BurnsideRankTwo
 
 open scoped BigOperators
+open OMA.S_mo_485088
 
 /-- Pullback commutes with translation sums along an actual additive map.
 This is an equality of coefficient arrays, not an assertion about cycles. -/
@@ -156,6 +159,79 @@ theorem grid_yaxis_pullback (n m : ℕ) [NeZero n] (ρ : ZMod n → ZMod m) (a :
 
 #print axioms grid_xaxis_pullback
 #print axioms grid_yaxis_pullback
+
+
+theorem grid_row_delta_sum (n s : ℕ) [NeZero n] (v : ZMod n × ZMod n) :
+    (∑ r ∈ Finset.range n, intPointDelta (-(r : ZMod n),-(s : ZMod n)) v) =
+      intPointDelta (-(s : ZMod n)) v.2 := by
+  classical
+  rw [Finset.sum_eq_single (-v.1).val]
+  · simp [intPointDelta,ZMod.natCast_zmod_val]
+  · intro r hr hne
+    unfold intPointDelta
+    apply if_neg
+    intro he
+    have hh := congrArg Prod.fst he
+    have hr' : r<n := Finset.mem_range.mp hr
+    have hc : (r : ZMod n) = -v.1 := by simpa using congrArg Neg.neg hh.symm
+    exact hne ((ZMod.val_natCast_of_lt hr').symm.trans (congrArg ZMod.val hc))
+  · intro hn
+    exact (hn (Finset.mem_range.mpr (ZMod.val_lt _))).elim
+
+theorem grid_col_delta_sum (n r : ℕ) [NeZero n] (v : ZMod n × ZMod n) :
+    (∑ s ∈ Finset.range n, intPointDelta (-(r : ZMod n),-(s : ZMod n)) v) =
+      intPointDelta (-(r : ZMod n)) v.1 := by
+  classical
+  rw [Finset.sum_eq_single (-v.2).val]
+  · simp [intPointDelta,ZMod.natCast_zmod_val]
+  · intro s hs hne
+    unfold intPointDelta
+    apply if_neg
+    intro he
+    have hh := congrArg Prod.snd he
+    have hs' : s<n := Finset.mem_range.mp hs
+    have hc : (s : ZMod n) = -v.2 := by simpa using congrArg Neg.neg hh.symm
+    exact hne ((ZMod.val_natCast_of_lt hs').symm.trans (congrArg ZMod.val hc))
+  · intro hn
+    exact (hn (Finset.mem_range.mpr (ZMod.val_lt _))).elim
+
+def gridRelationLattice (n : ℕ) [NeZero n] :
+    AddSubgroup (((ZMod n × ZMod n) → ℤ) × ((ZMod n × ZMod n) → ℤ)) :=
+  (analyticRelationLattice n).map (binaryEdgeArray n).toAddMonoidHom
+
+theorem grid_xaxis_relation (n : ℕ) [NeZero n] (a : ZMod n) :
+    gridXAxis n (intPointDelta a) ∈ gridRelationLattice n := by
+  classical
+  let s := (-a).val
+  have hs : -(s : ZMod n) = a := by simp [s,ZMod.natCast_zmod_val]
+  let e : Edges (Binary.A n) 2 :=
+    ∑ r ∈ Finset.range n, FreeAbelianGroup.of (Binary.pos n r s,(0 : Fin 2))
+  have ht := all_power_rows_mem (Binary.P n) Binary.secW Binary.sec_proj n
+    Binary.x (Binary.Y n ^ s)
+  have he : (trace (Binary.P n) (Binary.x^n)).cost (Binary.Y n^s) = e := by
+    dsimp [e]
+    rw [power_trace_as_norm, translatedNorm_sum_apply, generator_trace]
+    apply Finset.sum_congr rfl
+    intro r _
+    rw [shiftEdges, FreeAbelianGroup.lift_apply_of]
+    simp [Binary.pos, mul_comm]
+  rw [he] at ht
+  have hm : e ∈ analyticRelationLattice n := by
+    change e ∈ AddSubgroup.closure _
+    rw [← cycleRelations_eq_allNormCycles (Binary.P n) Binary.secW Binary.sec_proj n]
+    exact ht
+  refine ⟨e,hm,?_⟩
+  dsimp [e]
+  simp_rw [map_sum,binaryEdgeArray_basis_x,binaryNegGrid_pos]
+  apply Prod.ext
+  · funext v
+    simp only [Finset.sum_apply,Prod.fst_sum]
+    change (∑ r ∈ Finset.range n, intPointDelta (-(r : ZMod n),-(s : ZMod n)) v) =
+      intPointDelta a v.2
+    rw [grid_row_delta_sum,hs]
+  · simp [gridXAxis]
+
+#print axioms grid_xaxis_relation
 
 #print axioms grid_square_pullback
 
