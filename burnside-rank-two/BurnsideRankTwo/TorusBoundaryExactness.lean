@@ -112,13 +112,21 @@ theorem torusForwardBoundary_aug_zero (n : ℕ) [NeZero n]
   have h1 : (∑ x : ZMod n × ZMod n, z.1 (x.1+1,x.2))=∑ x : ZMod n × ZMod n, z.1 x := by
     exact Fintype.sum_equiv (Equiv.addRight ((1,0) : ZMod n × ZMod n)) _ _ (by
       intro x
-      congr 1
-      exact Prod.ext rfl (add_zero _).symm)
+      have he : (x.1+1,x.2)=x+((1,0) : ZMod n×ZMod n) := by
+        apply Prod.ext
+        · rfl
+        · change x.2=x.2+0
+          rw [add_zero]
+      exact congrArg z.1 he)
   have h2 : (∑ x : ZMod n × ZMod n, z.2 (x.1,x.2+1))=∑ x : ZMod n × ZMod n, z.2 x := by
     exact Fintype.sum_equiv (Equiv.addRight ((0,1) : ZMod n × ZMod n)) _ _ (by
       intro x
-      congr 1
-      exact Prod.ext (add_zero _).symm rfl)
+      have he : (x.1,x.2+1)=x+((0,1) : ZMod n×ZMod n) := by
+        apply Prod.ext
+        · change x.1=x.1+0
+          rw [add_zero]
+        · rfl
+      exact congrArg z.2 he)
   rw [h1,h2,sub_self,sub_self,zero_add]
 
 theorem torusForwardBoundary_range (n : ℕ) [NeZero n] :
