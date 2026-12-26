@@ -90,7 +90,7 @@ theorem primitive_graph_exponent (U I : AddSubgroup B)
     p P hp.ne_zero hP ha hb
   rw [hscalar] at h
   have hdvd : p^(P-2) ∣ p^T := ⟨_,by rw [h,mul_comm]⟩
-  have hle : P-2≤T := (pow_le_pow_iff_right' hp.one_lt).mp (Nat.le_of_dvd (pow_pos hp.pos T) hdvd)
+  have hle : P-2≤T := (Nat.pow_le_pow_iff_right hp.two_le).mp (Nat.le_of_dvd (pow_pos hp.pos T) hdvd)
   refine ⟨hle,?_⟩
   apply Nat.eq_of_mul_eq_mul_right (pow_pos hp.pos _)
   rw [← h, ← pow_add]
