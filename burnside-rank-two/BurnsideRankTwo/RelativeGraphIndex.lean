@@ -40,7 +40,8 @@ theorem relative_projection_index (f : E →+ F) (S L : AddSubgroup E) (hSL : S 
     apply le_antisymm
     · exact le_inf inf_le_left (inf_le_right.trans inf_le_right)
     · exact le_inf inf_le_left (le_inf (inf_le_left.trans hSL) inf_le_right)
-  rw [htop, ← hker, mul_comm, AddSubgroup.relIndex_mul_relIndex hST hTL]
+  rw [htop, ← hker, mul_comm]
+  exact (AddSubgroup.relIndex_mul_relIndex hST hTL).symm
 
 theorem subgroup_eq_of_image_and_periodic (f : E →+ F) (S U : AddSubgroup E)
     (hSU : S ≤ U) (himage : S.map f = U.map f)

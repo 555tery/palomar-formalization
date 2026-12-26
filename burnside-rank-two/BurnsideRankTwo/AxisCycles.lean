@@ -14,11 +14,10 @@ noncomputable def axisTotal (n : ℕ) (i : Fin 2) : Edges (Binary.A n) 2 :=
   ∑ r ∈ Finset.range n, ∑ s ∈ Finset.range n,
     FreeAbelianGroup.of (Binary.pos n r s,i)
 
-theorem generator_trace {D : Type*} [Group D] {d : ℕ} (p : Words d →* D) (a : D) (i : Fin d) :
+theorem generator_trace {D : Type} [Group D] {d : ℕ} (p : Words d →* D) (a : D) (i : Fin d) :
     (trace p (FreeGroup.of i)).cost a = FreeAbelianGroup.of (a,i) := by
   change C p (AddMonoidHom.id _) a (FreeGroup.of i) = _
-  rw [cgen]
-  rfl
+  rw [cgen] <;> rfl
 
 theorem axisTotal_mem_cycleRelations (n : ℕ) [NeZero n] (i : Fin 2) :
     axisTotal n i ∈ cycleRelations (Binary.P n) Binary.secW n := by
