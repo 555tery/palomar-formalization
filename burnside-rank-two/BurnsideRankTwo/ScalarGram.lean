@@ -60,7 +60,7 @@ theorem gram_index_square {ι : Type*} [Fintype ι] [DecidableEq ι]
     (G : Matrix ι ι ℚ)
     (M : Matrix ι ι ℚ)
     (hM : M = (LinearMap.toMatrix (Pi.basisFun ℤ ι) (Pi.basisFun ℤ ι) f).map
-      (Int.castRingHom ℚ)) :
+      (fun x : ℤ => (x : ℚ))) :
     (Mᵀ * G * M).det = (f.range.toAddSubgroup.index : ℚ)^2 * G.det := by
   rw [gram_det_change, index_range_det f hf, hM, ← Int.cast_det,
     LinearMap.det_toMatrix]

@@ -44,7 +44,7 @@ def dualLiftHom : QuotFiber B d →+ FullFiber B d where
     funext x
     rcases x with ⟨b,i⟩
     refine Fin.lastCases ?_ (fun j => ?_) i <;>
-      simp [fiberDualLift, Finset.sum_add_distrib, neg_add]
+      simp [fiberDualLift, Finset.sum_add_distrib, neg_add, add_comm]
 
 @[simp] theorem fiberRestriction_dualLift (f : QuotFiber B d) :
     fiberRestriction B d (dualLiftHom B d f) = f := by
@@ -129,8 +129,10 @@ theorem quotient_dual_intertwine
   change quotientFiberMap C B e d J (fiberDiff C e (dualLiftHom C e y)) =
     fiberDiff B d (dualLiftHom B d
       (fiberRestriction B d (J (dualLiftHom C e y))))
-  rw [quotientFiberMap_descends C B e d J hJ,
-    dualLift_restriction B d _ (hJ₀ _ (dualLift_mem_zeroSum C e y))]
+  have hm : J (dualLiftHom C e y) ∈ fiberZeroSum B d :=
+    hJ₀ _ (dualLift_mem_zeroSum C e y)
+  rw [quotientFiberMap_descends C B e d J hJ]
+  exact congrArg (fiberDiff B d) (dualLift_restriction B d _ hm).symm
 
 theorem quotient_dual_adjoint [Fintype B] [Fintype C]
     (F : FullFiber B d →+ FullFiber C e)
