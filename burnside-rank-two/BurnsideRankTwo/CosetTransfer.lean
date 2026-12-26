@@ -11,11 +11,13 @@ open scoped BigOperators
 
 variable {A B : Type*} [AddCommGroup A] [AddCommGroup B]
 
-noncomputable def fiberIndicator (q : A →+ B) (b : B) (a : A) : ℤ :=
-  if q a = b then 1 else 0
+noncomputable def fiberIndicator (q : A →+ B) (b : B) (a : A) : ℤ := by
+  classical
+  exact if q a = b then 1 else 0
 
 theorem indicator_mem_periodic (q : A →+ B) (b : B) :
     fiberIndicator q b ∈ periodicFunctions q := by
+  classical
   intro a t ht
   simp [fiberIndicator, map_add, ht]
 
@@ -32,14 +34,19 @@ theorem fiberIndicators_span (q : A →+ B) (hq : Function.Surjective q)
     obtain ⟨g, rfl⟩ := hf
     have he : periodicPullback q g = ∑ b : B, g b • fiberIndicator q b := by
       funext a
-      simp only [periodicPullback, AddMonoidHom.coe_mk, ZeroHom.coe_mk, Finset.sum_apply,
-        Pi.smul_apply, zsmul_eq_mul, fiberIndicator, mul_ite, mul_one, mul_zero]
-      rw [Finset.sum_ite_eq']
-      simp
+      rw [Finset.sum_apply]
+      change g (q a) = ∑ b : B, g b • fiberIndicator q b a
+      rw [Finset.sum_eq_single (q a)]
+      · simp [fiberIndicator]
+      · intro b _ hb
+        simp [fiberIndicator, Ne.symm hb]
+      · simp
     rw [he]
     apply AddSubgroup.sum_mem
     intro b _
-    exact AddSubgroup.zsmul_mem _ (AddSubgroup.subset_closure ⟨b, rfl⟩) _
+    have hm : fiberIndicator q b ∈ AddSubgroup.closure (Set.range (fiberIndicator q)) :=
+      AddSubgroup.subset_closure ⟨b, rfl⟩
+    exact (AddSubgroup.closure (Set.range (fiberIndicator q))).zsmul_mem hm (g b)
 
 theorem invariant_pullback_iff [Finite A] [Finite B]
     (q : A →+ B) (hq : Function.Surjective q) (H : AddSubgroup A) (g : B → ℤ) :

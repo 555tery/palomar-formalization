@@ -32,7 +32,7 @@ theorem reduceRing_natCast (p k a : ℕ) :
 
 theorem reduceRing_power (p k : ℕ) :
     reduceRing p k ((p^k : ℕ) : ZMod (p^(k+1))) = 0 := by
-  rw [reduceRing_natCast, ZMod.natCast_eq_zero_iff]
+  simp [reduceRing_natCast, ZMod.natCast_eq_zero_iff]
 
 theorem reduceRing_zero_multiple (p k : ℕ) (hp : p.Prime)
     (x : ZMod (p^(k+1))) (hx : reduceRing p k x = 0) :
@@ -57,7 +57,7 @@ theorem deepestPlane_eq_ker (p k : ℕ) (hp : p.Prime) :
     intro v hv
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hv
     rcases hv with rfl | rfl <;>
-      change (_, _) = (0, 0) <;> simp [reduceRing_power]
+      simp [AddMonoidHom.mem_ker, reducePlane, reduceRing_power]
   · intro v hv
     change (reduceRing p k v.1, reduceRing p k v.2) = (0,0) at hv
     obtain ⟨a,ha⟩ := reduceRing_zero_multiple p k hp v.1 (congrArg Prod.fst hv)
