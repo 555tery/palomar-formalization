@@ -18,7 +18,7 @@ theorem top_exponent_matches_primitiveLength (p k t : ℕ) (hp : p.Prime)
       2*((p : ℚ)^(k+1))^2 := by
     have hh := congrArg (fun x : ℕ => (x : ℚ)) hex
     push_cast [Nat.cast_sub hpsq] at hh
-    exact hh
+    simpa only [Nat.cast_add, Nat.cast_ofNat] using hh
   unfold primitiveLength
   nlinarith
 
