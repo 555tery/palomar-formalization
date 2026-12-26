@@ -20,7 +20,7 @@ def primeTotal : ((ZMod p × ZMod p) → ZMod p) →ₗ[ZMod p] ZMod p where
 theorem primeTotal_shiftDiff (a : ZMod p × ZMod p) (f : (ZMod p × ZMod p) → ZMod p) :
     primeTotal p (primeShiftDiff p a f) = 0 := by
   classical
-  change (∑ v, f (v+a)-f v)=0
+  change (∑ v : ZMod p × ZMod p, (f (v+a) - f v)) = 0
   rw [Finset.sum_sub_distrib,sub_eq_zero]
   exact Fintype.sum_equiv (Equiv.addRight a) _ _ (fun _ => rfl)
 

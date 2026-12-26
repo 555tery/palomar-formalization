@@ -41,7 +41,7 @@ def primeIntBoundary :
 
 theorem primeIntTotal_shiftDiff (a : ZMod p × ZMod p) (f : (ZMod p × ZMod p) → ℤ) :
     primeIntTotal p (primeIntShiftDiff p a f) = 0 := by
-  change (∑ v, f (v+a)-f v)=0
+  change (∑ v : ZMod p × ZMod p, (f (v+a) - f v)) = 0
   rw [Finset.sum_sub_distrib,sub_eq_zero]
   exact Fintype.sum_equiv (Equiv.addRight a) _ _ (fun _ => rfl)
 
