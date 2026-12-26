@@ -2,6 +2,7 @@ module
 
 import BurnsideRankTwo.Pessolano.General
 import Mathlib.Tactic.Abel
+import BurnsideRankTwo.LatticeIndex
 
 namespace BurnsideRankTwo
 
@@ -73,5 +74,45 @@ theorem row_boundary_image (p : Words d →* D) (s : D → Words d)
     refine ⟨(trace p (s a)).cost 1, AddSubgroup.subset_closure ?_, ?_⟩
     · exact Or.inl (Or.inl ⟨a, rfl⟩)
     · exact section_boundary p s hs a
+
+theorem boundary_mem_augmentation (p : Words d →* D) (e : Edges D d) :
+    edgeBoundary p e ∈ augmentationLattice D := by
+  induction e using FreeAbelianGroup.induction_on with
+  | zero => rw [map_zero]; exact AddSubgroup.zero_mem _
+  | of z =>
+    rw [edgeBoundary, FreeAbelianGroup.lift_apply_of]
+    have h₁ : FreeAbelianGroup.of (z.1 * p (FreeGroup.of z.2)) -
+        FreeAbelianGroup.of (1 : D) ∈ augmentationLattice D :=
+      AddSubgroup.subset_closure ⟨_, rfl⟩
+    have h₂ : FreeAbelianGroup.of z.1 - FreeAbelianGroup.of (1 : D) ∈
+        augmentationLattice D :=
+      AddSubgroup.subset_closure ⟨_, rfl⟩
+    convert (augmentationLattice D).sub_mem h₁ h₂ using 1 <;> abel
+  | neg z hz =>
+    rw [map_neg]
+    exact (augmentationLattice D).neg_mem hz
+  | add x y hx hy =>
+    rw [map_add]
+    exact (augmentationLattice D).add_mem hx hy
+
+theorem rows_sup_cycles (p : Words d →* D) (s : D → Words d)
+    (hs : ∀ a, p (s a) = a) (n : ℕ) (hexp : ∀ g : D, g ^ n = 1) :
+    AddSubgroup.closure (rows p s n) ⊔ (edgeBoundary p).ker = ⊤ := by
+  apply top_unique
+  intro e _
+  have hb : edgeBoundary p e ∈ (AddSubgroup.closure (rows p s n)).map (edgeBoundary p) := by
+    rw [row_boundary_image p s hs n hexp]
+    exact boundary_mem_augmentation p e
+  obtain ⟨v, hv, heq⟩ := hb
+  have hk : e - v ∈ (edgeBoundary p).ker := by
+    rw [AddMonoidHom.mem_ker, map_sub, heq, sub_self]
+  exact AddSubgroup.mem_sup.mpr ⟨v, hv, e - v, hk, by abel⟩
+
+theorem rows_index_eq_cycle_index (p : Words d →* D) (s : D → Words d)
+    (hs : ∀ a, p (s a) = a) (n : ℕ) (hexp : ∀ g : D, g ^ n = 1) :
+    (AddSubgroup.closure (rows p s n)).index =
+      (AddSubgroup.closure (rows p s n) ⊓ (edgeBoundary p).ker).relIndex
+        (edgeBoundary p).ker := by
+  rw [split_index, rows_sup_cycles p s hs n hexp, AddSubgroup.index_top, one_mul]
 
 end BurnsideRankTwo
