@@ -6,7 +6,7 @@ namespace BurnsideRankTwo
 
 open scoped BigOperators
 
-theorem root_norm_sum {K : Type*} [Field K] (z : K) (n : ℕ)
+theorem root_norm_sum {K : Type*} [Field K] [DecidableEq K] (z : K) (n : ℕ)
     (hn : z ^ n = 1) :
     (∑ i ∈ Finset.range n, z ^ i) = if z = 1 then (n : K) else 0 := by
   classical
@@ -26,7 +26,7 @@ theorem root_norm_sum {K : Type*} [Field K] (z : K) (n : ℕ)
       rw [telescope, hn, sub_self]
     exact (mul_eq_zero.mp hz0).resolve_right (sub_ne_zero.mpr hz)
 
-theorem character_norm_eval {G K : Type*} [Group G] [Field K]
+theorem character_norm_eval {G K : Type*} [Group G] [Field K] [DecidableEq K]
     (χ : G →* K) (g : G) (n : ℕ) (hg : g ^ n = 1) :
     (∑ i ∈ Finset.range n, χ (g ^ i)) =
       if χ g = 1 then (n : K) else 0 := by
@@ -34,7 +34,7 @@ theorem character_norm_eval {G K : Type*} [Group G] [Field K]
   apply root_norm_sum
   rw [← map_pow, hg, map_one]
 
-theorem weighted_character_norm_eval {G K : Type*} [Group G] [Field K]
+theorem weighted_character_norm_eval {G K : Type*} [Group G] [Field K] [DecidableEq K]
     (χ : G →* K) (g : G) (d n : ℕ) (hg : g ^ d = 1) (hdn : d ∣ n) :
     ((n / d : ℕ) : K) * (∑ i ∈ Finset.range d, χ (g ^ i)) =
       if χ g = 1 then (n : K) else 0 := by
