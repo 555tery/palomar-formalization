@@ -1,0 +1,27 @@
+name: Burnside conditional wrapper preflight
+on:
+  push:
+    branches: [burnside-final-gate]
+    paths:
+      - 'burnside-rank-two/**'
+      - '.github/workflows/burnside-final-gate.yml'
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  statement:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: burnside-rank-two
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: burnside-rank-two
+          auto-config: false
+          build: false
+      - run: bash scripts/verify_burnside.sh --wrapper-only

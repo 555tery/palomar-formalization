@@ -1,6 +1,6 @@
 module
 
-public import BurnsideRankTwo.Challenge
+public import BurnsideRankTwo.Statement
 public import BurnsideRankTwo.RecurrenceAssembly
 
 @[expose] public section

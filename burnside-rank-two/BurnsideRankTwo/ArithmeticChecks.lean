@@ -1,6 +1,6 @@
 module
 
-import BurnsideRankTwo.Challenge
+import BurnsideRankTwo.Statement
 import Mathlib.Tactic
 
 namespace BurnsideRankTwo
