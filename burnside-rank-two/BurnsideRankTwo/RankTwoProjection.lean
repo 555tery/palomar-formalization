@@ -93,7 +93,7 @@ theorem scalarPushPull_periodic (p k : ℕ) [Fact p.Prime]
     (g : ScalarDirectionArrays p k) (i : Direction p k) :
     InvariantUnder (reduceRing p k).toAddMonoidHom.ker
       (fun c => scalarPush p k (scalarPull p k g) (i,c) -
-        ((p^(k+1) : ℕ) : ℤ) * g(i,c)) := by
+        ((p^(k+1) : ℕ) : ℤ) * g (i,c)) := by
   classical
   apply pushAll_pullAll_periodic_component (reducePlane p k) (reduceRing p k).toAddMonoidHom
     (fun i : Direction p k => directionCoord i)

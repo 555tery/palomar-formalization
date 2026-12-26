@@ -22,7 +22,8 @@ noncomputable def pushAlong (q : A → C) : (A → ℤ) →+ (C → ℤ) where
   map_add' f g := by
     classical
     funext c
-    change (∑ a : A, if q a = c then f a + g a else 0) = _
+    change (∑ a : A, if q a = c then f a + g a else 0) =
+      (∑ a : A, if q a=c then f a else 0) + (∑ a : A, if q a=c then g a else 0)
     rw [← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
     intro a _
@@ -63,7 +64,7 @@ theorem pushPull_adjoint {ι : Type*} [Fintype ι] (q : ι → A → C)
     _ = ∑ i : ι, ∑ a : A, f a * g (i,q i a) := by
       apply Finset.sum_congr rfl
       intro i _
-      exact pushAlong_adjoint (q i) f (fun c => g(i,c))
+      exact pushAlong_adjoint (q i) f (fun c => g (i,c))
     _ = _ := by
       rw [Finset.sum_comm]
       apply Finset.sum_congr rfl
@@ -101,6 +102,7 @@ theorem pushAlong_average (q : A →+ C) (f : A → ℤ) (a : A) :
 theorem pullInvariant (q : A →+ C) (g : C → ℤ) :
     InvariantUnder q.ker (fun a => g (q a)) := by
   intro a t ht
+  change g (q (a+t)) = g (q a)
   rw [map_add, show q t = 0 from ht, add_zero]
 
 theorem pushAlong_own (q : A →+ C) (hq : Function.Surjective q) (g : C → ℤ)
@@ -151,6 +153,10 @@ theorem pushAll_pullAll_periodic_component {ι : Type*} [Fintype ι]
     rw [hh,hcard]
     ring
   intro c v hv
+  change pushAll (fun i a => q i a) (pullAll (fun i a => q i a) g) (i,c+v) -
+      (n : ℤ) * g (i,c+v) =
+    pushAll (fun i a => q i a) (pullAll (fun i a => q i a) g) (i,c) -
+      (n : ℤ) * g (i,c)
   rw [he,he]
   apply Finset.sum_congr rfl
   intro j hj
@@ -181,6 +187,8 @@ theorem pullAll_pushAll_trace {ι : Type*} [Fintype ι]
         exact (correlation_indicator _ f a).symm
       _ = _ := by rw [htrace,correlation_add,correlation_smul,correlation_delta]
   intro a v hv
+  change pullAll (fun i a => q i a) (pushAll (fun i a => q i a) f) (a+v) - n*f (a+v) =
+    pullAll (fun i a => q i a) (pushAll (fun i a => q i a) f) a - n*f a
   rw [he,he]
   have hh := correlation_invariant r.ker f correction hc a v hv
   linarith

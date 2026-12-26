@@ -35,7 +35,7 @@ theorem scalarIndex_via_endos {ι : Type*}
     intro x y he
     have hh := congrArg F he
     have hs (z : ι → ℤ) := DFunLike.congr_fun hFJ z
-    change F (J x) = F (J y) at hh
+    change (F.comp J) x = (F.comp J) y at hh
     rw [hs,hs] at hh
     funext i
     have h := congrFun hh i
