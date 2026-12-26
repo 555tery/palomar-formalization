@@ -80,11 +80,11 @@ theorem cyclicQuotientDifference_injective {B : Type*} [AddCommGroup B]
   change QuotientAddGroup.mk' (periodicFunctions q) (cyclicDifference n f)=
     QuotientAddGroup.mk' (periodicFunctions q) (cyclicDifference n g) at he
   have hc : cyclicDifference n (f-g) ∈ periodicFunctions q := by
-    rw [← QuotientAddGroup.ker_mk']
+    rw [← QuotientAddGroup.ker_mk' (periodicFunctions q)]
     change QuotientAddGroup.mk' (periodicFunctions q) (cyclicDifference n (f-g))=0
     rw [map_sub,map_sub,he,sub_self]
   have hg := cyclicDifference_detects n q (f-g) hc
-  rw [← QuotientAddGroup.ker_mk'] at hg
+  rw [← QuotientAddGroup.ker_mk' (periodicFunctions q)] at hg
   change QuotientAddGroup.mk' (periodicFunctions q) (f-g)=0 at hg
   rw [map_sub] at hg
   exact sub_eq_zero.mp hg
