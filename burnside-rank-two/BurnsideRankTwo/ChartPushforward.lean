@@ -112,6 +112,52 @@ theorem chartProjection_via_pushforward {ζ : K} (hζ : IsPrimitiveRoot ζ n)
        cyclicEvaluation n ζ (edgePushforward (chartIndex i) e).2) :=
   edge_eval_via_pushforward ζ _ _ (chartChar_eq_pow_chartIndex hζ i) e
 
+noncomputable def finiteDelta {B : Type} (b : B) : B → ℤ := by
+  classical
+  exact fun x => if x=b then 1 else 0
+
+noncomputable def cyclicFiberPush {B : Type} [Fintype B] (q : B → ZMod n) :
+    (B → ℤ) →+ (ZMod n → ℤ) where
+  toFun f y := ∑ b : B, if q b=y then f b else 0
+  map_zero' := by funext y; simp
+  map_add' f g := by
+    funext y
+    change (∑ b : B, if q b=y then f b+g b else 0) = _
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro b _
+    split <;> simp [*]
+
+theorem cyclicFiberPush_delta {B : Type} [Fintype B] (q : B → ZMod n) (b : B) :
+    cyclicFiberPush q (finiteDelta b) = cyclicDelta (q b) := by
+  classical
+  funext y
+  change (∑ x : B, if q x=y then (if x=b then 1 else 0 : ℤ) else 0) =
+    if y=q b then 1 else 0
+  rw [Finset.sum_eq_single b]
+  · simp [eq_comm]
+  · intro x _ hne
+    simp [hne]
+  · simp
+
+theorem edgePushforward_via_fibers {B : Type} [Fintype B] (coord : D → B)
+    (q : B → ZMod n) (arr : Edges D 2 →+ ((B→ℤ)×(B→ℤ)))
+    (harr : ∀ a : D × Fin 2, arr (FreeAbelianGroup.of a) =
+      if a.2=0 then (finiteDelta (coord a.1),0)
+      else (0,finiteDelta (coord a.1))) (e : Edges D 2) :
+    edgePushforward (q ∘ coord) e =
+      (cyclicFiberPush q (arr e).1,cyclicFiberPush q (arr e).2) := by
+  induction e using FreeAbelianGroup.induction_on with
+  | zero => simp <;> rfl
+  | of a =>
+    obtain ⟨g,i⟩ := a
+    fin_cases i <;>
+      simp [edgePushforward,FreeAbelianGroup.lift_apply_of,harr,cyclicFiberPush_delta]
+  | neg a ha => simp [ha]
+  | add a b ha hb => simp [ha,hb]
+
+#print axioms edgePushforward_via_fibers
+
 #print axioms chartProjection_via_pushforward
 
 end BurnsideRankTwo
