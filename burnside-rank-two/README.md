@@ -27,6 +27,6 @@ See PROOF_PLAN.md. The proof target is the full group, not only its commutator, 
 Pin Lean v4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
 
     lake exe cache get
-    lake build BurnsideRankTwo.Challenge BurnsideRankTwo.ArithmeticChecks
+    lake build BurnsideRankTwo.Challenge BurnsideRankTwo.ArithmeticChecks BurnsideRankTwo.Recurrence
 
-This checks the Challenge elaboration and arithmetic specializations only. Do not run official Palomar submission until the verified Solution and final metadata are present. The Comparator configuration is preparatory.
+This checks Challenge elaboration, arithmetic specializations, and purely rational polynomial identities for the proposed two-step recurrences. Those identities do not prove that the group orders satisfy the recurrences. Do not run official Palomar submission until the verified Solution and final metadata are present. The Comparator configuration is preparatory.
