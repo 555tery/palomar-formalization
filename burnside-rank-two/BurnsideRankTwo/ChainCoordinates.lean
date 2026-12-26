@@ -106,14 +106,37 @@ def blockEdgeEquiv (p l : ℕ) (hp : 0<p) [NeZero l] [NeZero (p*l)] :
     GridContraction.Grid (p*l) × Fin 2 ≃ GridContraction.Grid l × ResidueTree.ResidueEdges p :=
   (Equiv.prodCongr (blockVertexEquiv p l hp) (Equiv.refl _)).trans (Equiv.prodAssoc _ _ _)
 
-/-- Partition the fine edge chain module using the actual residue tree,
-the two distinguished wraps, and the residual edge basis. -/
-noncomputable def edgeChainCoordinates (p l : ℕ) (hp : 0<p)
+def splitTriple (T C F : Type) :
+    FreeAbelianGroup ((T ⊕ C) ⊕ F) ≃+
+      FreeAbelianGroup T × FreeAbelianGroup C × FreeAbelianGroup F := by
+  let e : (FreeAbelianGroup T × FreeAbelianGroup C) × FreeAbelianGroup F ≃+
+      FreeAbelianGroup T × FreeAbelianGroup C × FreeAbelianGroup F := AddEquiv.prodAssoc
+  exact ((splitSum (T ⊕ C) F).trans
+    ((splitSum T C).prodCongr (AddEquiv.refl (FreeAbelianGroup F)))).trans e
+
+@[simp] theorem splitTriple_inv_left {T C F : Type} (t : T) :
+    (splitTriple T C F).symm (FreeAbelianGroup.of t,0,0) =
+      FreeAbelianGroup.of (Sum.inl (Sum.inl t)) := by
+  change joinSumHom (T ⊕ C) F (joinSumHom T C (FreeAbelianGroup.of t,0),0) = _
+  simp [joinSumHom,FreeAbelianGroup.map_of_apply]
+
+@[simp] theorem splitTriple_inv_middle {T C F : Type} (c : C) :
+    (splitTriple T C F).symm (0,FreeAbelianGroup.of c,0) =
+      FreeAbelianGroup.of (Sum.inl (Sum.inr c)) := by
+  change joinSumHom (T ⊕ C) F (joinSumHom T C (0,FreeAbelianGroup.of c),0) = _
+  simp [joinSumHom,FreeAbelianGroup.map_of_apply]
+
+@[simp] theorem splitTriple_inv_right {T C F : Type} (f : F) :
+    (splitTriple T C F).symm (0,0,FreeAbelianGroup.of f) =
+      FreeAbelianGroup.of (Sum.inr f) := by
+  change joinSumHom (T ⊕ C) F (joinSumHom T C (0,0),FreeAbelianGroup.of f) = _
+  simp [joinSumHom,FreeAbelianGroup.map_of_apply]
+
+noncomputable def edgeIndexEquiv (p l : ℕ) (hp : 0<p)
     [NeZero p] [NeZero l] [NeZero (p*l)] :
-    Edges (GridContraction.Grid (p*l)) 2 ≃+
-      ResidueTree.TreeChains (GridContraction.Grid l) ((0,0) : ResidueTree.Vertices p) ×
-        Edges (GridContraction.Grid l) 2 ×
-          FreeAbelianGroup (GridContraction.Grid l × ResidueTree.ExtraEdge p) := by
+    GridContraction.Grid (p*l) × Fin 2 ≃
+      ((GridContraction.Grid l × ResidueTree.TreeIndex p) ⊕ (GridContraction.Grid l × Fin 2)) ⊕
+      (GridContraction.Grid l × ResidueTree.ExtraEdge p) := by
   let Q := GridContraction.Grid l
   let T := Q × ResidueTree.TreeIndex p
   let C := Q × Fin 2
@@ -124,10 +147,52 @@ noncomputable def edgeChainCoordinates (p l : ℕ) (hp : 0<p)
     Equiv.prodCongr (Equiv.refl _) (ResidueTree.edgePartition p).symm
   let e3 : Q × ((ResidueTree.TreeIndex p ⊕ Fin 2) ⊕ ResidueTree.ExtraEdge p) ≃ (T ⊕ C) ⊕ F :=
     (Equiv.prodSumDistrib _ _ _).trans (Equiv.sumCongr (Equiv.prodSumDistrib _ _ _) (Equiv.refl _))
-  let e4 : (FreeAbelianGroup T × FreeAbelianGroup C) × FreeAbelianGroup F ≃+
-      FreeAbelianGroup T × FreeAbelianGroup C × FreeAbelianGroup F := AddEquiv.prodAssoc
-  exact (((relabel ((e1.trans e2).trans e3)).trans (splitSum (T ⊕ C) F)).trans
-      ((splitSum T C).prodCongr (AddEquiv.refl (FreeAbelianGroup F)))).trans e4
+  exact (e1.trans e2).trans e3
+
+/-- Partition the fine edge chain module using the actual residue tree,
+the two distinguished wraps, and the residual edge basis. -/
+noncomputable def edgeChainCoordinates (p l : ℕ) (hp : 0<p)
+    [NeZero p] [NeZero l] [NeZero (p*l)] :
+    Edges (GridContraction.Grid (p*l)) 2 ≃+
+      ResidueTree.TreeChains (GridContraction.Grid l) ((0,0) : ResidueTree.Vertices p) ×
+        Edges (GridContraction.Grid l) 2 ×
+          FreeAbelianGroup (GridContraction.Grid l × ResidueTree.ExtraEdge p) :=
+  (relabel (edgeIndexEquiv p l hp)).trans (splitTriple _ _ _)
+
+theorem edgeIndexEquiv_inv_tree (p l : ℕ) (hp : 0<p)
+    [NeZero p] [NeZero l] [NeZero (p*l)]
+    (q : GridContraction.Grid l) (v : ResidueTree.TreeIndex p) :
+    (edgeIndexEquiv p l hp).symm (Sum.inl (Sum.inl (q,v))) =
+      ((blockVertexEquiv p l hp).symm (q,(ResidueTree.treeEdge p v).1),
+        (ResidueTree.treeEdge p v).2) := by
+  rfl
+
+theorem edgeIndexEquiv_inv_wrap (p l : ℕ) (hp : 0<p)
+    [NeZero p] [NeZero l] [NeZero (p*l)]
+    (q : GridContraction.Grid l) (i : Fin 2) :
+    (edgeIndexEquiv p l hp).symm (Sum.inl (Sum.inr (q,i))) =
+      ((blockVertexEquiv p l hp).symm (q,(ResidueTree.distinguishedWrap p i).1),i) := by
+  rfl
+
+theorem edgeChainCoordinates_inv_tree (p l : ℕ) (hp : 0<p)
+    [NeZero p] [NeZero l] [NeZero (p*l)]
+    (q : GridContraction.Grid l) (v : ResidueTree.TreeIndex p) :
+    (edgeChainCoordinates p l hp).symm (FreeAbelianGroup.of (q,v),0,0) =
+      FreeAbelianGroup.of ((blockVertexEquiv p l hp).symm
+        (q,(ResidueTree.treeEdge p v).1),(ResidueTree.treeEdge p v).2) := by
+  change FreeAbelianGroup.map (edgeIndexEquiv p l hp).symm
+    ((splitTriple _ _ _).symm (FreeAbelianGroup.of (q,v),0,0)) = _
+  rw [splitTriple_inv_left,FreeAbelianGroup.map_of_apply,edgeIndexEquiv_inv_tree]
+
+theorem edgeChainCoordinates_inv_wrap (p l : ℕ) (hp : 0<p)
+    [NeZero p] [NeZero l] [NeZero (p*l)]
+    (q : GridContraction.Grid l) (i : Fin 2) :
+    (edgeChainCoordinates p l hp).symm (0,FreeAbelianGroup.of (q,i),0) =
+      FreeAbelianGroup.of ((blockVertexEquiv p l hp).symm
+        (q,(ResidueTree.distinguishedWrap p i).1),i) := by
+  change FreeAbelianGroup.map (edgeIndexEquiv p l hp).symm
+    ((splitTriple _ _ _).symm (0,FreeAbelianGroup.of (q,i),0)) = _
+  rw [splitTriple_inv_middle,FreeAbelianGroup.map_of_apply,edgeIndexEquiv_inv_wrap]
 
 end ChainCoordinates
 end BurnsideRankTwo
