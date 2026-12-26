@@ -96,7 +96,7 @@ theorem normDirection_kernel_card (p k : ℕ) (hp : p.Prime)
   apply primitive_direction_kernel_card (reducePlane p (k+1)) (directionLine i) p (p^(k+1))
     (pow_pos hp.pos _)
   · rw [normDirection_card p (k+1) hp i,pow_succ,mul_comm]
-  · rw [reductionNormDirection_map,normDirection_card p k hp]
+  · rw [reductionNormDirection_map p k hp i,normDirection_card p k hp]
 
 theorem inflated_selection_const (p k : ℕ) (hp : p.Prime)
     (v : NormPlane p (k+1)) (i : Direction p (k+1)) :
