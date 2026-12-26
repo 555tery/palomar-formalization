@@ -71,6 +71,59 @@ theorem deepestPlane_eq_ker (p k : ℕ) (hp : p.Prime) :
     rw [← he]
     simpa using hh
 
+
+theorem reduceRing_surjective (p k : ℕ) :
+    Function.Surjective (reduceRing p k) :=
+  ZMod.castHom_surjective (pow_dvd_pow p (Nat.le_succ k))
+
+theorem reduce_slope (p k : ℕ) (c : ZMod (p^(k+1))) :
+    (slopeLine c).map (reducePlane p k) = slopeLine (reduceRing p k c) := by
+  ext v
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    have he := (mem_slope c x).1 hx
+    apply (mem_slope _ _).2
+    change reduceRing p k x.2 = reduceRing p k c * reduceRing p k x.1
+    rw [he, map_mul]
+  · intro hv
+    have he := (mem_slope _ v).1 hv
+    obtain ⟨x, hx⟩ := reduceRing_surjective p k v.1
+    refine ⟨(x,c*x), (mem_slope _ _).2 rfl, ?_⟩
+    apply Prod.ext
+    · exact hx
+    · change reduceRing p k (c*x) = v.2
+      rw [map_mul, hx, he]
+
+theorem reduce_vertical (p k : ℕ) (c : ZMod (p^(k+1))) :
+    (verticalLine c).map (reducePlane p k) = verticalLine (reduceRing p k c) := by
+  ext v
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    have he := (mem_vertical c x).1 hx
+    apply (mem_vertical _ _).2
+    change reduceRing p k x.1 = reduceRing p k c * reduceRing p k x.2
+    rw [he, map_mul]
+  · intro hv
+    have he := (mem_vertical _ v).1 hv
+    obtain ⟨x, hx⟩ := reduceRing_surjective p k v.2
+    refine ⟨(c*x,x), (mem_vertical _ _).2 rfl, ?_⟩
+    apply Prod.ext
+    · change reduceRing p k (c*x) = v.1
+      rw [map_mul, hx, he]
+    · exact hx
+
+theorem reduce_primitive_line_surjective (p k : ℕ)
+    (x : ZMod (p^k) ⊕ {c : ZMod (p^k) // ¬ IsUnit c}) :
+    ∃ y : Direction p k, (directionLine y).map (reducePlane p k) = directionLine x := by
+  rcases x with a | a
+  · obtain ⟨b, hb⟩ := reduceRing_surjective p k a
+    exact ⟨Sum.inl b, by simpa [directionLine, hb] using reduce_slope p k b⟩
+  · obtain ⟨b, hb⟩ := reduceRing_surjective p k a.val
+    have hn : ¬ IsUnit b := by
+      intro hu
+      exact a.property (hb ▸ hu.map (reduceRing p k))
+    exact ⟨Sum.inr ⟨b,hn⟩, by simpa [directionLine, hb] using reduce_vertical p k b⟩
+
 open scoped BigOperators
 
 theorem primitive_sum_descends (p k : ℕ) (hp : p.Prime)
