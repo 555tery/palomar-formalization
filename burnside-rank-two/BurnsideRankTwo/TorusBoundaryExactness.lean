@@ -106,8 +106,8 @@ theorem torusForwardBoundary_aug_zero (n : ℕ) [NeZero n]
     (z : ((ZMod n × ZMod n) → ℤ) × ((ZMod n × ZMod n) → ℤ)) :
     topAugmentation (ZMod n × ZMod n) (torusForwardBoundary n z)=0 := by
   classical
-  change (∑ x : ZMod n × ZMod n, z.1 (x.1+1,x.2)-z.1 x+
-      (z.2 (x.1,x.2+1)-z.2 x))=0
+  change (∑ x : ZMod n × ZMod n, (z.1 (x.1+1,x.2)-z.1 x+
+      (z.2 (x.1,x.2+1)-z.2 x)))=0
   rw [Finset.sum_add_distrib,Finset.sum_sub_distrib,Finset.sum_sub_distrib]
   have h1 : (∑ x : ZMod n × ZMod n, z.1 (x.1+1,x.2))=∑ x : ZMod n × ZMod n, z.1 x := by
     exact Fintype.sum_equiv (Equiv.addRight ((1,0) : ZMod n × ZMod n)) _ _ (by intro x; simp)
@@ -133,7 +133,7 @@ theorem torusForwardBoundary_range (n : ℕ) [NeZero n] :
     let R : ZMod n → ZMod n → ℤ := fun a b => f (a,b)-if b=0 then r a else 0
     have hr (a : ZMod n) : R a ∈ (cyclicDifference n).range := by
       rw [cyclicDifference_range]
-      change (∑ b : ZMod n, f (a,b)-if b=0 then r a else 0)=0
+      change (∑ b : ZMod n, (f (a,b)-(if b=0 then r a else 0)))=0
       rw [Finset.sum_sub_distrib]
       simp [r]
     have hrr : ∀ a : ZMod n, ∃ h : ZMod n → ℤ, cyclicDifference n h=R a := hr
