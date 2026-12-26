@@ -93,7 +93,8 @@ theorem shiftDiff_x_degree_exact (d : ℕ) (hd : d+1 < p) :
         have hdiv := (ZMod.natCast_eq_zero_iff _ _).mp hz
         exact (by omega : ¬ p ≤ i+1) (Nat.le_of_dvd (by omega) hdiv)
       have hr := S.smul_mem (((i+1 : ℕ) : ZMod p)⁻¹) hfactor
-      simpa [smul_smul,inv_mul_cancel₀ hne] using hr
+      rw [smul_smul,inv_mul_cancel₀ hne,one_smul] at hr
+      exact hr
   rw [degreeSpan,Submodule.span_le]
   rintro _ ⟨i,j,hij,rfl⟩
   exact hmono i j hij
