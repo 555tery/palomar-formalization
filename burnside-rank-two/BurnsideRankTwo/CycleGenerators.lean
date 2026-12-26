@@ -85,7 +85,12 @@ theorem norm_loop_row (p : Words d →* D) (s : D → Words d)
     (n : ℕ) (t g b : D) (i : Fin d) :
     translatedNorm t g n ((trace p (loop p s b i)).cost 1) =
       ∑ j ∈ Finset.range n, (trace p (loop p s b i)).cost (t * g ^ j) := by
-  simp only [translatedNorm, AddMonoidHom.sum_apply, shift_trace, mul_one]
+  induction n with
+  | zero => simp [translatedNorm]
+  | succ n ih =>
+    unfold translatedNorm at ih ⊢
+    simp only [Finset.sum_range_succ, AddMonoidHom.add_apply]
+    rw [ih, shift_trace, mul_one]
 
 def allNormCycles (p : Words d →* D) (n : ℕ) : Set (Edges D d) :=
   {e | ∃ t g : D, ∃ c : Edges D d, c ∈ (edgeBoundary p).ker ∧
