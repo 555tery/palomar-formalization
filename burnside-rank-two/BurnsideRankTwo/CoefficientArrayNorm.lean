@@ -16,8 +16,8 @@ theorem sum_range_periodic_mul (d : ℕ) (f : ℕ → ℤ)
     induction k with
     | zero => simp
     | succ k ih =>
-      rw [Nat.mul_succ,add_assoc,add_comm d (d*k+j)] <;> try rw [hf]
-      simpa [add_assoc,add_comm,add_left_comm] using ih
+      have he : d*(k+1)+j = d + (d*k+j) := by rw [Nat.mul_succ]; omega
+      rw [he,hf,ih]
   induction q with
   | zero => simp
   | succ q ih =>
@@ -103,7 +103,10 @@ theorem cyclic_coefficient_delta (n : ℕ) (t g : Multiplicative A)
     rw [add_nsmul]
     change coefficientDelta a (v+t.toAdd+(addOrderOf g.toAdd • g.toAdd+j • g.toAdd))=_
     rw [addOrderOf_nsmul_eq_zero,zero_add]
-  rw [← hd,sum_range_periodic_mul d (fun j => coefficientDelta a (v+t.toAdd+j • g.toAdd)) hperiod]
+  have hsum : (∑ j ∈ Finset.range n, coefficientDelta a (v+t.toAdd+j • g.toAdd)) = (n/d) • (∑ j ∈ Finset.range d, coefficientDelta a (v+t.toAdd+j • g.toAdd)) := by
+    nth_rw 1 [← hd]
+    exact sum_range_periodic_mul d (fun j => coefficientDelta a (v+t.toAdd+j • g.toAdd)) hperiod (n/d)
+  rw [hsum]
   change (n/d) • (∑ j ∈ Finset.range (addOrderOf g.toAdd),
     coefficientDelta a (v+t.toAdd+j • g.toAdd)) = _
   rw [one_period_delta_count]
@@ -112,10 +115,9 @@ theorem cyclic_coefficient_delta (n : ℕ) (t g : Multiplicative A)
     ((n/d : ℕ) : ℤ) • subgroupIndicator (AddSubgroup.zmultiples g.toAdd) (v+(t.toAdd-a))
   rw [← add_sub_assoc,nsmul_eq_mul,zsmul_eq_mul]
 
-theorem coefficient_array_expand (f : A → ℤ) :
+theorem coefficient_array_expand [Fintype A] (f : A → ℤ) :
     f = ∑ a : A, f a • coefficientDelta a := by
   classical
-  letI : Fintype A := Fintype.ofFinite _
   funext v
   rw [Finset.sum_apply,Finset.sum_eq_single v]
   · simp [coefficientDelta]
@@ -125,7 +127,7 @@ theorem coefficient_array_expand (f : A → ℤ) :
 theorem coefficient_normLattice_eq_weighted (n : ℕ)
     (hexp : ∀ g : A, n • g = 0) :
     CoefficientNorm.normLattice (coefficientShift (A:=A)) n =
-      weightedNormLattice n (Set.range (AddSubgroup.zmultiples (G:=A))) := by
+      weightedNormLattice n (Set.range (fun g : A => AddSubgroup.zmultiples g)) := by
   classical
   letI : Fintype A := Fintype.ofFinite _
   apply le_antisymm
