@@ -15,7 +15,7 @@ theorem det_fiberGram (t : ℕ) (c : ℚ) :
     (fiberGram t c).det = 1 + t * c := by
   let u : Fin t → ℚ := fun _ => c
   let v : Fin t → ℚ := fun _ => 1
-  have he : Matrix.replicateCol PUnit u * Matrix.replicateRow PUnit v =
+  have he : Matrix.replicateCol Unit u * Matrix.replicateRow Unit v =
       Matrix.of (fun _ _ => c) := by
     ext i j
     simp [Matrix.mul_apply, u, v]
@@ -34,7 +34,9 @@ theorem det_scaledProjectedBlocks (b d : ℕ) (hd : 0 < d) (s : ℚ) :
       s • fiberGram (d-1) (-(1/(d : ℚ))))).det =
       (s^(d-1) / (d : ℚ))^b := by
   rw [Matrix.det_blockDiagonal]
-  simp [Matrix.det_smul, det_projectedFiberGram d hd, div_eq_mul_inv]
+  simp only [Matrix.det_smul, Fintype.card_fin, det_projectedFiberGram d hd, Finset.prod_const, Finset.card_univ]
+  rw [div_eq_mul_inv]
+  simp [div_eq_mul_inv]
 
 theorem index_range_det {ι : Type*} [Fintype ι] [DecidableEq ι]
     (f : Module.End ℤ (ι → ℤ)) (hf : Function.Injective f) :
@@ -60,7 +62,7 @@ theorem gram_index_square {ι : Type*} [Fintype ι] [DecidableEq ι]
     (hM : M = (LinearMap.toMatrix (Pi.basisFun ℤ ι) (Pi.basisFun ℤ ι) f).map
       (Int.castRingHom ℚ)) :
     (Mᵀ * G * M).det = (f.range.toAddSubgroup.index : ℚ)^2 * G.det := by
-  rw [gram_det_change, index_range_det f hf, hM, ← RingHom.map_det,
+  rw [gram_det_change, index_range_det f hf, hM, ← Int.cast_det,
     LinearMap.det_toMatrix]
   push_cast
   rw [sq_abs]
