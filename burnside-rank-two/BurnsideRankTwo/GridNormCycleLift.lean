@@ -101,7 +101,8 @@ theorem grid_norm_cycle_lift_of_scalar
     change gridYAxis (p^(k+2))
       (fun x => b (reduceRing p (k+1) x + (t*g^j).toAdd.1)) ∈ _
     exact gridYAxis_all_relation _ _
-  rw [← hpN f,hf',map_add,map_add,map_zsmul,map_add,map_add,map_zsmul]
+  rw [← hpN f,hf']
+  simp only [map_add,map_zsmul]
   exact (gridRelationLattice _).add_mem
     ((gridRelationLattice _).add_mem hc ((gridRelationLattice _).zsmul_mem hx a)) hy
 
