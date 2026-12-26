@@ -5,6 +5,7 @@ public import BurnsideRankTwo.GridArrayBoundary
 public import BurnsideRankTwo.AxisCycles
 public import BurnsideRankTwo.GridConstantArray
 public import BurnsideRankTwo.EdgeArrayShift
+public import BurnsideRankTwo.PrimePowerReduction
 
 @[expose] public section
 
@@ -323,6 +324,34 @@ theorem reducePlane_cycle_pullback_iff (p k : ℕ) [Fact p.Prime]
 
 #print axioms grid_cycle_pullback_iff
 #print axioms reducePlane_cycle_pullback_iff
+
+
+theorem grid_xaxis_pullback_relation (n m : ℕ) [NeZero n]
+    (ρ : ZMod n → ZMod m) (a : ZMod m) :
+    gridEdgePullback (fun v => (ρ v.1,ρ v.2)) (gridXAxis m (intPointDelta a))
+      ∈ gridRelationLattice n := by
+  classical
+  rw [grid_xaxis_pullback]
+  apply AddSubgroup.sum_mem
+  intro b _
+  by_cases h : ρ b = a
+  · simpa [h] using grid_xaxis_relation n b
+  · simp [h]
+
+theorem grid_yaxis_pullback_relation (n m : ℕ) [NeZero n]
+    (ρ : ZMod n → ZMod m) (a : ZMod m) :
+    gridEdgePullback (fun v => (ρ v.1,ρ v.2)) (gridYAxis m (intPointDelta a))
+      ∈ gridRelationLattice n := by
+  classical
+  rw [grid_yaxis_pullback]
+  apply AddSubgroup.sum_mem
+  intro b _
+  by_cases h : ρ b = a
+  · simpa [h] using grid_yaxis_relation n b
+  · simp [h]
+
+#print axioms grid_xaxis_pullback_relation
+#print axioms grid_yaxis_pullback_relation
 
 #print axioms grid_square_pullback
 
