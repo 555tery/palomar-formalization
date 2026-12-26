@@ -95,4 +95,103 @@ theorem arrayPolynomial_natDegree_lt {m : ℕ} (hm : 0<m) (f : Fin m → ℤ) :
     exact natDegree_C_mul_X_pow_le.trans (by omega)
   omega
 
+theorem primePower_coeff_periodic_eval_zero {K : Type*} [Field K] [CharZero K]
+    {ζ : K} (p k : ℕ) (hp : p.Prime) (hζ : IsPrimitiveRoot ζ (p^(k+1)))
+    (P : ℤ[X]) (hdeg : P.natDegree < p^(k+1))
+    (hper : ∀ r j, r<p^k → j<p → P.coeff (r+p^k*j) = P.coeff r) :
+    aeval ζ P = 0 := by
+  let Q := arrayPolynomial (p^k) (fun i => P.coeff i.val)
+  have hQ : Q.natDegree < p^k := arrayPolynomial_natDegree_lt (pow_pos hp.pos _) _
+  have hQcoeff (r : ℕ) (hr : r<p^k) : Q.coeff r = P.coeff r :=
+    arrayPolynomial_coeff _ ⟨r,hr⟩
+  have he : P = cyclotomic (p^(k+1)) ℤ * Q := by
+    ext t
+    by_cases ht : t<p^(k+1)
+    · let r := t % p^k
+      let j := t / p^k
+      have hr : r<p^k := Nat.mod_lt _ (pow_pos hp.pos _)
+      have hj : j<p := (Nat.div_lt_iff_lt_mul (pow_pos hp.pos k)).2 (by simpa [pow_succ,mul_comm] using ht)
+      have hdecomp : r+p^k*j=t := Nat.mod_add_div t _
+      rw [← hdecomp, hper r j hr hj, coeff_cyclotomic_prime_power_mul p k r j hp hr hj Q hQ,
+        hQcoeff r hr]
+    · have hprod : (cyclotomic (p^(k+1)) ℤ * Q).natDegree < p^(k+1) := by
+        apply lt_of_le_of_lt natDegree_mul_le
+        rw [cyclotomic_prime_power_degree p k hp]
+        have he : p^k*(p-1)+p^k = p^(k+1) := by
+          rw [← Nat.mul_succ, Nat.sub_add_cancel hp.one_le, pow_succ]
+        omega
+      exact (coeff_eq_zero_of_natDegree_lt (hdeg.trans_le (Nat.le_of_not_gt ht))).trans
+        (coeff_eq_zero_of_natDegree_lt (hprod.trans_le (Nat.le_of_not_gt ht))).symm
+  exact (primitive_eval_zero_iff_cyclotomic_dvd hζ (pow_pos hp.pos _) P).2 ⟨Q,he⟩
+
+noncomputable def cyclicPoly (n : ℕ) (f : ZMod n → ℤ) : ℤ[X] :=
+  arrayPolynomial n fun i => f i.val
+
+theorem cyclicPoly_coeff (n : ℕ) (f : ZMod n → ℤ) (i : ℕ) (hi : i<n) :
+    (cyclicPoly n f).coeff i = f (i : ZMod n) :=
+  arrayPolynomial_coeff _ ⟨i,hi⟩
+
+theorem cyclic_poly_eval_iff_blocks {K : Type*} [Field K] [CharZero K]
+    {ζ : K} (p k : ℕ) (hp : p.Prime) (hζ : IsPrimitiveRoot ζ (p^(k+1)))
+    (f : ZMod (p^(k+1)) → ℤ) :
+    aeval ζ (cyclicPoly (p^(k+1)) f) = 0 ↔
+      ∀ r j : ℕ, r<p^k → j<p → f ((r+p^k*j : ℕ) : ZMod (p^(k+1))) = f (r : ZMod (p^(k+1))) := by
+  have hdeg : (cyclicPoly (p^(k+1)) f).natDegree < p^(k+1) :=
+    arrayPolynomial_natDegree_lt (pow_pos hp.pos _) _
+  have hbounds (r j : ℕ) (hr:r<p^k) (hj:j<p) :
+      r+p^k*j < p^(k+1) := by
+    rw [pow_succ]
+    have h := Nat.mul_le_mul_left (p^k) (Nat.succ_le_of_lt hj)
+    rw [Nat.mul_succ] at h
+    omega
+  constructor
+  · intro h r j hr hj
+    have e := primePower_eval_zero_coeff_periodic p k hp hζ _ hdeg h r j hr hj
+    rw [cyclicPoly_coeff _ _ _ (hbounds r j hr hj),
+      cyclicPoly_coeff _ _ _ (show r<p^(k+1) from by simpa using hbounds r 0 hr hp.pos)] at e
+    exact e
+  · intro h
+    apply primePower_coeff_periodic_eval_zero p k hp hζ _ hdeg
+    intro r j hr hj
+    rw [cyclicPoly_coeff _ _ _ (hbounds r j hr hj)]
+    have hr' : r<p^(k+1) := by simpa using hbounds r 0 hr hp.pos
+    rw [cyclicPoly_coeff _ _ _ hr']
+    exact h r j hr hj
+
+theorem blocks_iff_cyclic_period (p k : ℕ) (hp : p.Prime)
+    (f : ZMod (p^(k+1)) → ℤ) :
+    (∀ r j : ℕ, r<p^k → j<p → f ((r+p^k*j : ℕ) : ZMod (p^(k+1))) = f (r : ZMod (p^(k+1)))) ↔
+      ∀ x : ZMod (p^(k+1)), f (x + (p^k : ℕ)) = f x := by
+  letI : NeZero (p^(k+1)) := ⟨pow_ne_zero _ hp.ne_zero⟩
+  constructor
+  · intro h x
+    let r := x.val % p^k
+    let j := x.val / p^k
+    have hr : r<p^k := Nat.mod_lt _ (pow_pos hp.pos _)
+    have hj : j<p := (Nat.div_lt_iff_lt_mul (pow_pos hp.pos k)).2
+      (by simpa [pow_succ,mul_comm] using ZMod.val_lt x)
+    have hx : ((r+p^k*j : ℕ) : ZMod (p^(k+1))) = x := by
+      rw [Nat.mod_add_div,ZMod.natCast_zmod_val]
+    have hnext : x + ((p^k : ℕ) : ZMod (p^(k+1))) = ((r+p^k*(j+1) : ℕ) : ZMod (p^(k+1))) := by
+      rw [← hx, Nat.mul_succ, ← add_assoc, Nat.cast_add]
+    rw [hnext]
+    by_cases hj' : j+1<p
+    · rw [h r (j+1) hr hj', ← hx, h r j hr hj]
+    · have he : j+1=p := by omega
+      rw [he, ← pow_succ,Nat.cast_add,ZMod.natCast_self,add_zero,← hx,h r j hr hj]
+  · intro h r j _ _
+    induction j with
+    | zero => simp
+    | succ j ih =>
+      rw [Nat.mul_succ, ← add_assoc, Nat.cast_add,h,ih]
+
+theorem cyclic_poly_eval_iff_period {K : Type*} [Field K] [CharZero K]
+    {ζ : K} (p k : ℕ) (hp : p.Prime) (hζ : IsPrimitiveRoot ζ (p^(k+1)))
+    (f : ZMod (p^(k+1)) → ℤ) :
+    aeval ζ (cyclicPoly (p^(k+1)) f) = 0 ↔
+      ∀ x : ZMod (p^(k+1)), f (x + (p^k : ℕ)) = f x := by
+  rw [cyclic_poly_eval_iff_blocks p k hp hζ, blocks_iff_cyclic_period p k hp]
+
+#print axioms cyclic_poly_eval_iff_period
+
 end BurnsideRankTwo
