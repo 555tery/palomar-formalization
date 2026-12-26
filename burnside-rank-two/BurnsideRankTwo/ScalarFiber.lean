@@ -132,7 +132,10 @@ theorem fiberZeroSum_image :
       linarith
     change (∑ i : Fin d, ((g (b,i.castSucc) - g (b,Fin.last d) : ℤ) : ZMod (d+1))) = 0
     rw [← Int.cast_sum, he]
-    simp
+    have hz : ((d+1 : ℤ) : ZMod (d+1)) = 0 := by
+      change (((d+1 : ℕ) : ℤ) : ZMod (d+1)) = 0
+      simp
+    rw [Int.cast_mul, Int.cast_neg, hz, neg_zero, zero_mul]
   · intro hf
     have hdiv (b : B) : (d+1 : ℤ) ∣ ∑ i : Fin d, f (b,i) := by
       apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp
