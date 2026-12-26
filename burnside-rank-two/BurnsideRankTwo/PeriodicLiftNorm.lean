@@ -359,8 +359,10 @@ theorem gridCurl_boundary_zero (n : ℕ) [NeZero n]
     (f : (ZMod n × ZMod n) → ℤ) :
     gridIntBoundary n (gridCurl n f) = 0 := by
   funext v
-  simp only [gridIntBoundary,gridCurl,gridIntShiftDiff,Pi.add_apply,
-    Pi.neg_apply,Pi.zero_apply]
+  change (f (v+(1,0)+(0,1)) - f (v+(1,0)) -
+    (f (v+(0,1)) - f v)) +
+    (-(f (v+(0,1)+(1,0)) - f (v+(0,1))) +
+      (f (v+(1,0)) - f v)) = 0
   have he : v+(1,0)+(0,1)=v+(0,1)+(1,0) := by abel
   rw [he]
   abel
