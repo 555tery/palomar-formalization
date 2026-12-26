@@ -2,6 +2,7 @@ module
 
 public import BurnsideRankTwo.PowerRows
 public import BurnsideRankTwo.PeriodicLiftNorm
+public import BurnsideRankTwo.EdgeArrayShift
 
 @[expose] public section
 
@@ -40,6 +41,31 @@ theorem power_trace_finite_orbits_mem (n : ℕ) [NeZero n]
   apply AddSubgroup.sum_mem
   intro t ht
   exact power_trace_period_blocks_mem n m q hn w t
+
+/-- The actual array pullback intertwines all translations of the
+covering and covered torus, including translations by word displacements. -/
+theorem gridEdgePullback_shift_pair {A B : Type*}
+    [AddCommGroup A] [AddCommGroup B] (π : A →+ B) (t : A)
+    (f : (B → ℤ) × (B → ℤ)) :
+    gridEdgePullback π (shiftArrayPair (π t) f) =
+      shiftArrayPair t (gridEdgePullback π f) := by
+  apply Prod.ext <;> funext x <;>
+    simp [gridEdgePullback,shiftArrayPair,map_add]
+
+theorem gridEdgePullback_shift_norm {A B : Type*}
+    [AddCommGroup A] [AddCommGroup B] (π : A →+ B) (t g : A)
+    (f : (B → ℤ) × (B → ℤ)) (m : ℕ) :
+    gridEdgePullback π (∑ j ∈ Finset.range m,
+      shiftArrayPair (π t+j • π g) f) =
+        ∑ j ∈ Finset.range m,
+          shiftArrayPair (t+j • g) (gridEdgePullback π f) := by
+  rw [map_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [← map_nsmul, ← map_add, gridEdgePullback_shift_pair]
+
+#print axioms gridEdgePullback_shift_pair
+#print axioms gridEdgePullback_shift_norm
 
 /-- If the pullback of a lower power chain is partitioned into complete
 upper displacement orbits, each orbit is an actual upper power relation.
