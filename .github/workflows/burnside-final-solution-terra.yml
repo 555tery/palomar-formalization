@@ -23,4 +23,8 @@ jobs:
           build: false
       - run: lake exe cache get
       - run: lake build BurnsideRankTwo.Solution
-      - run: bash scripts/verify_burnside.sh
+      - name: Exact comparator and external kernel checks with local metadata fixture
+        run: |
+          printf 'status:\n  notes: "Local verification fixture; not submission metadata"\n' > formalization.yaml
+          trap 'rm -f formalization.yaml' EXIT
+          bash scripts/verify_burnside.sh
