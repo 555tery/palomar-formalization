@@ -25,13 +25,17 @@ theorem scalar_index_factor (p k : ℕ) [Fact p.Prime] :
 
 theorem scalar_index_zero (p : ℕ) : scalarIndex p 0 = 1 := by
   classical
+  letI : Subsingleton (NormPlane p 0) := by
+    change Subsingleton (ZMod 1 × ZMod 1)
+    infer_instance
   have hK : AddSubgroup.zmultiples (0 : NormPlane p 0) = ⊥ := by
     apply le_antisymm _ bot_le
     rw [AddSubgroup.zmultiples_le]
     exact AddSubgroup.zero_mem _
   have hcard : Nat.card (⊥ : AddSubgroup (NormPlane p 0)) = 1 := by simp
   have hw : weightedNorm (p^0) (⊥ : AddSubgroup (NormPlane p 0)) = 1 := by
-    rw [pow_zero,weightedNorm,hcard,Nat.div_one,Nat.cast_one,one_smul]
+    change weightedNorm 1 (⊥ : AddSubgroup (NormPlane p 0)) = 1
+    rw [weightedNorm,hcard,Nat.div_one,Nat.cast_one,one_smul]
     funext x
     have hx : x = 0 := Subsingleton.elim x 0
     simp [subgroupIndicator,hx]
