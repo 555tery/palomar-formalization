@@ -96,7 +96,10 @@ theorem binary_primitive_fiber_orbit_sum (p k : ℕ) [Fact p.Prime]
       intro a
       change (if binaryReducePlane p (k+1) a=b then F a else 0) =
         (if reducePlane p (k+1) (Binary.xy a)=Binary.xy b then F (e.symm (e a)) else 0)
-      rw [e.symm_apply_apply,hfib]
+      rw [e.symm_apply_apply]
+      by_cases h : binaryReducePlane p (k+1) a=b
+      · rw [if_pos h,if_pos ((hfib a).mp h)]
+      · rw [if_neg h,if_neg (fun he => h ((hfib a).mpr he))]
     _ = ∑ t ∈ T, ∑ j ∈ Finset.range p, F (e.symm (t+j • (p^(k+1) • Binary.xy g))) :=
       hT (fun a => F (e.symm a))
     _ = _ := by
@@ -108,7 +111,9 @@ theorem binary_primitive_fiber_orbit_sum (p k : ℕ) [Fact p.Prime]
       apply e.injective
       rw [e.apply_symm_apply]
       change t + j • (p^(k+1) • Binary.xy g) = Binary.xy (e.symm t * g^(p^(k+1)*j))
-      rw [Binary.xy_mul,xy_pow]
+      have hpw : Binary.xy (g^(p^(k+1)*j)) = (p^(k+1)*j) • Binary.xy g := by
+        simp [Binary.xy]
+      rw [Binary.xy_mul,hpw]
       change t + j • (p^(k+1) • Binary.xy g) = e (e.symm t) + (p^(k+1)*j) • Binary.xy g
       rw [e.apply_symm_apply,smul_smul,mul_comm j]
 
