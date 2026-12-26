@@ -17,6 +17,35 @@ noncomputable def chartIndex (i : Chart n) (g : Binary.A n) : ZMod n :=
   | Sum.inl c => -c*(Binary.xy g).1+(Binary.xy g).2
   | Sum.inr c => (Binary.xy g).1-c.val*(Binary.xy g).2
 
+theorem chartIndex_mul (i : Chart n) (g h : Binary.A n) :
+    chartIndex i (g*h) = chartIndex i g + chartIndex i h := by
+  rcases i with c|c <;> simp [chartIndex, Binary.xy_mul, mul_add] <;> ring
+
+theorem chartIndex_one (i : Chart n) :
+    chartIndex i (1 : Binary.A n) = 0 := by
+  rcases i with c|c <;> simp [chartIndex]
+
+noncomputable def chartIndexHom (i : Chart n) : Binary.A n →* Multiplicative (ZMod n) where
+  toFun g := Multiplicative.ofAdd (chartIndex i g)
+  map_one' := chartIndex_one i
+  map_mul' := chartIndex_mul i
+
+theorem chartIndex_kernel (i : Chart n) (g : Binary.A n) :
+    chartIndex i g=0 ↔ Binary.xy g ∈ directionLine i := by
+  rcases i with c|c
+  · rw [chartIndex, directionLine, mem_slope]
+    constructor <;> intro h <;> linear_combination h
+  · rw [chartIndex, directionLine, mem_vertical]
+    constructor <;> intro h <;> linear_combination h
+
+theorem chartIndex_surjective (i : Chart n) : Function.Surjective (chartIndex i) := by
+  intro r
+  rcases i with c|c
+  · refine ⟨Binary.Y n ^ r.val,?_⟩
+    simp [chartIndex,xy_pow,nsmul_eq_mul]
+  · refine ⟨Binary.X n ^ r.val,?_⟩
+    simp [chartIndex,xy_pow,nsmul_eq_mul]
+
 theorem chartChar_eq_pow_chartIndex {ζ : K} (hζ : IsPrimitiveRoot ζ n) (i : Chart n)
     (g : Binary.A n) :
     chartChar (integerRoot_primitive hζ).pow_eq_one i g =
