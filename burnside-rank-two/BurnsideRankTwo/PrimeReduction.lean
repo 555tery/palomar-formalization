@@ -20,8 +20,8 @@ theorem primeReduction_surjective : Function.Surjective (primeReduction p) := by
   intro f
   refine ⟨fun v => (f v).val,?_⟩
   funext v
-  change (((f v).val : ℕ) : ZMod p) = f v
-  exact ZMod.natCast_zmod_val _
+  change (((f v).val : ℤ) : ZMod p) = f v
+  rw [Int.cast_natCast,ZMod.natCast_zmod_val]
 
 theorem primeReduction_kernel_le : (primeReduction p).ker ≤ primeLineLattice p := by
   intro f hf
@@ -44,7 +44,7 @@ noncomputable def primeReducedLattice : Submodule (ZMod p) ((ZMod p × ZMod p) �
     refine ⟨r.val • g, (primeLineLattice p).nsmul_mem hg _,?_⟩
     rw [map_nsmul]
     funext v
-    change (r.val : ZMod p) * (g v : ZMod p) = r * (g v : ZMod p)
+    simp only [Pi.smul_apply,nsmul_eq_mul,smul_eq_mul]
     rw [ZMod.natCast_zmod_val]
 
 noncomputable def primeLineSpan : Submodule (ZMod p) ((ZMod p × ZMod p) → ZMod p) :=
@@ -152,13 +152,13 @@ theorem reducedSlope_in_degreeSpan (cb : ZMod p × ZMod p) :
   have he : primeReduction p (primeSlopeRow p cb) =
       1 - (fun v : ZMod p × ZMod p => -cb.1*v.1+1*v.2-cb.2) ^ (p-1) := by
     funext v
-    change ((if v.2-cb.1*v.1 = cb.2 then 1 else 0 : ℤ) : ZMod p) =
-      1 - (-cb.1*v.1+1*v.2-cb.2)^(p-1)
+    simp only [primeReduction,primeSlopeRow,fiberIndicator,primeSlopeForm,
+      AddMonoidHom.coe_mk,ZeroHom.coe_mk,Pi.sub_apply,Pi.one_apply,Pi.pow_apply]
     have hiff : v.2-cb.1*v.1 = cb.2 ↔ -cb.1*v.1+1*v.2-cb.2=0 := by
       constructor <;> intro h <;> linear_combination h
     rw [hiff]
-    push_cast
-    exact primeDeltaField p _
+    rw [← primeDeltaField p _]
+    split <;> simp_all
   rw [he]
   exact (degreeSpan p _).sub_mem (degreeSpan_one_mem p _)
     (degreeSpan_pow_mem p (affineFunction_mem p _ _ _) _)
@@ -168,8 +168,8 @@ theorem reducedVertical_in_degreeSpan (b : ZMod p) :
   have he : primeReduction p (primeVerticalRow p b) =
       1 - (fun v : ZMod p × ZMod p => 1*v.1+0*v.2-b) ^ (p-1) := by
     funext v
-    change ((if v.1 = b then 1 else 0 : ℤ) : ZMod p) =
-      1 - (1*v.1+0*v.2-b)^(p-1)
+    simp only [primeReduction,primeVerticalRow,fiberIndicator,primeVerticalForm,
+      AddMonoidHom.coe_mk,ZeroHom.coe_mk,Pi.sub_apply,Pi.one_apply,Pi.pow_apply]
     simp only [one_mul,zero_mul,add_zero]
     rw [← sub_eq_zero]
     push_cast
