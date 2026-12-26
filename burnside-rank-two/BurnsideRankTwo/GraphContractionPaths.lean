@@ -121,7 +121,10 @@ theorem contract_trace (p : Words d →* D) (q : Words e →* E)
     simp only [T, cmul, contractWord_mul, ← contractWord_endpoint p q vertex label hlabel]
     abel
   · intro b i
-    simp [T, f, cgen, contractEdges, FreeAbelianGroup.lift_apply_of, C]
+    simp only [T, cgen, contractWord_gen]
+    change f (FreeAbelianGroup.of (b,i)) - (trace q (label b i)).cost (vertex b) = 0
+    rw [show f (FreeAbelianGroup.of (b,i)) = (trace q (label b i)).cost (vertex b) by
+      simp [f, contractEdges, FreeAbelianGroup.lift_apply_of], sub_self]
 
 def contractVertices (vertex : D → E) : FreeAbelianGroup D →+ FreeAbelianGroup E :=
   FreeAbelianGroup.lift fun a => FreeAbelianGroup.of (vertex a)
@@ -165,11 +168,11 @@ theorem contractWord_shift (p : Words d →* D) (label : D → Fin d → Words e
 
 /-- A block whose displacement preserves residue labels contracts repeated
 copies of that block to ordinary powers of a single coarse word. -/
-theorem contractWord_pow_of_period [CommGroup D] (p : Words d →* D)
-    (label : D → Fin d → Words e) (a : D) (w : Words d)
+theorem contractWord_pow_of_period {D' : Type} [CommGroup D'] (p : Words d →* D')
+    (label : D' → Fin d → Words e) (a : D') (w : Words d)
     (hperiod : ∀ b i, label (p w*b) i = label b i) (k : ℕ) :
     contractWord p label a (w^k) = (contractWord p label a w)^k := by
-  have hpow (j : ℕ) (b : D) (i : Fin d) :
+  have hpow (j : ℕ) (b : D') (i : Fin d) :
       label (p w^j*b) i = label b i := by
     induction j with
     | zero => simp
@@ -177,14 +180,13 @@ theorem contractWord_pow_of_period [CommGroup D] (p : Words d →* D)
   induction k with
   | zero => simp
   | succ k ih =>
-    rw [pow_succ, contractWord_mul, ih, map_pow,
-      mul_comm a (p w^k),
-      contractWord_shift p label (p w^k) (hpow k) a w, pow_succ]
+    simp only [pow_succ, contractWord_mul, ih, map_pow]
+    rw [mul_comm a (p w^k), contractWord_shift p label (p w^k) (hpow k) a w]
 
-theorem contract_power_block [CommGroup D] (p : Words d →* D) (q : Words e →* E)
-    (vertex : D → E) (label : D → Fin d → Words e)
+theorem contract_power_block {D' : Type} [CommGroup D'] (p : Words d →* D') (q : Words e →* E)
+    (vertex : D' → E) (label : D' → Fin d → Words e)
     (hlabel : ∀ a i, vertex (a*p (FreeGroup.of i)) = vertex a*q (label a i))
-    (a : D) (w : Words d) (r k : ℕ)
+    (a : D') (w : Words d) (r k : ℕ)
     (hperiod : ∀ b i, label (p (w^r)*b) i = label b i) :
     contractEdges q vertex label ((trace p (w^(r*k))).cost a) =
       (trace q ((contractWord p label a (w^r))^k)).cost (vertex a) := by
