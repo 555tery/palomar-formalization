@@ -105,8 +105,7 @@ theorem gridCycle_row_shift
   have h (y : ZMod n) :
       (f.1 (x+1,y)-f.1 (x,y)) + (f.2 (x,y+1)-f.2 (x,y))=0 := by
     have hz := congrFun (show gridIntBoundary n f = 0 from hf) (x,y)
-    change (f.1 (x+1,y)-f.1 (x,y)) + (f.2 (x,y+1)-f.2 (x,y))=0 at hz
-    exact hz
+    simpa [gridIntBoundary,gridIntShiftDiff] using hz
   have hs : (∑ y : ZMod n, ((f.1 (x+1,y)-f.1 (x,y)) +
       (f.2 (x,y+1)-f.2 (x,y)))) = 0 :=
     Finset.sum_eq_zero (fun y _ => h y)
@@ -144,15 +143,16 @@ theorem grid_cycle_curl_axes
       f.1 (x,y) = (h (x,y+1)-h (x,y)) + a*intPointDelta 0 y := by
     have hh := congrFun (hG x) y
     change h (x,y+1)-h (x,y) = f.1 (x,y)-a*intPointDelta 0 y at hh
-    abel
+    omega
   let R (x y : ZMod n) := f.2 (x,y)+h (x+1,y)-h (x,y)
   have hRstep (x y : ZMod n) : R x (y+1) = R x y := by
-    have hc := congrFun (show gridIntBoundary n f = 0 from hf) (x,y)
-    change (f.1 (x+1,y)-f.1 (x,y)) + (f.2 (x,y+1)-f.2 (x,y))=0 at hc
+    have hc : (f.1 (x+1,y)-f.1 (x,y)) + (f.2 (x,y+1)-f.2 (x,y))=0 := by
+      have hh := congrFun (show gridIntBoundary n f = 0 from hf) (x,y)
+      simpa [gridIntBoundary,gridIntShiftDiff] using hh
     have h1 := hu (x+1) y
     have h0 := hu x y
     dsimp [R]
-    abel
+    omega
   have hR (x y : ZMod n) : R x y = R x 0 := by
     apply lineIntDiff_zero_constant n (R x)
     funext z
@@ -168,7 +168,7 @@ theorem grid_cycle_curl_axes
     have hh := hR x y
     dsimp [R] at hh
     simp [gridCurl,gridXAxis,gridYAxis,gridIntShiftDiff,zsmul_eq_mul,R]
-    abel
+    omega
 
 #print axioms grid_cycle_curl_axes
 
