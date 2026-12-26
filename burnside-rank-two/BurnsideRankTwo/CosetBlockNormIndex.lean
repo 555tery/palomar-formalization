@@ -31,6 +31,7 @@ theorem normCosetBlock_bijective (q : B →+ C) (j : A →+ B)
     simp only [map_add,hs,image_in_kernel q j hJ,add_zero] at hc
     apply Prod.ext hc
     apply hj
+    change s x.1+j x.2 = s y.1+j y.2 at he
     rw [hc] at he
     exact add_left_cancel he
   · intro b
@@ -75,7 +76,7 @@ theorem weightedNorm_map_at_image (n : ℕ) (j : A →+ B) (hj : Function.Inject
       exact hj he ▸ hx
     · intro ha
       exact ⟨a,ha,rfl⟩
-  simp [weightedNorm,subgroupIndicator,hc,hm]
+  simp only [weightedNorm,Pi.smul_apply,hc,subgroupIndicator,hm]
 
 theorem weightedNorm_map_eq_zero_off_image (n : ℕ) (q : B →+ C) (j : A →+ B)
     (hJ : j.range = q.ker) (K : AddSubgroup A) (b : B) (hb : q b ≠ 0) :
@@ -103,7 +104,7 @@ theorem embedded_generator_blocks_mem (q : B →+ C) (j : A →+ B)
         translateArray r (weightedNorm n K) := by
       funext a
       change weightedNorm n (K.map j) (s c+j a+b) = weightedNorm n K (a+r)
-      have hh : s c+j a+b = j(a+r) := by rw [map_add,hr]; abel
+      have hh : s c+j a+b = j (a+r) := by rw [map_add,hr]; abel
       rw [hh,weightedNorm_map_at_image n j hj]
     rw [he]
     exact weightedNormLattice_gen n S K hK r
@@ -133,7 +134,7 @@ theorem embedded_generator_single_block (q : B →+ C) (j : A →+ B)
   by_cases hd : d=c
   · subst d
     rw [if_pos rfl]
-    have he : s c+j a+(j b-s c) = j(a+b) := by rw [map_add]; abel
+    have he : s c+j a+(j b-s c) = j (a+b) := by rw [map_add]; abel
     rw [he,weightedNorm_map_at_image n j hj]
     rfl
   · rw [if_neg hd]
@@ -197,7 +198,10 @@ theorem embedded_norm_lattice_index (q : B →+ C) (j : A →+ B)
     (weightedNormLattice n (embeddedNormFamily j S)).index =
       (weightedNormLattice n S).index ^ Nat.card C := by
   rw [← AddSubgroup.index_map_equiv _ (normArrayBlocks q j hj hJ s hs)]
-  rw [embedded_norm_lattice_blocks,AddSubgroup.index_pi,Nat.card_eq_fintype_card]
+  change ((weightedNormLattice n (embeddedNormFamily j S)).map
+    (normArrayBlocks q j hj hJ s hs).toAddMonoidHom).index =
+      (weightedNormLattice n S).index ^ Nat.card C
+  rw [embedded_norm_lattice_blocks q j hj hJ s hs n S,AddSubgroup.index_pi,Nat.card_eq_fintype_card]
   simp
 
 end BurnsideRankTwo
