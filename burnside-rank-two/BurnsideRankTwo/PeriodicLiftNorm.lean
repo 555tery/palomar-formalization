@@ -353,6 +353,31 @@ theorem grid_yaxis_pullback_relation (n m : ℕ) [NeZero n]
 #print axioms grid_xaxis_pullback_relation
 #print axioms grid_yaxis_pullback_relation
 
+
+/-- The boundary of every elementary square chain vanishes. -/
+theorem gridCurl_boundary_zero (n : ℕ) [NeZero n]
+    (f : (ZMod n × ZMod n) → ℤ) :
+    gridIntBoundary n (gridCurl n f) = 0 := by
+  funext v
+  change (f (v+(1,0)+(0,1)) - f (v+(1,0)) -
+    (f (v+(0,1)) - f v)) +
+    (-(f (v+(0,1)+(1,0)) - f (v+(0,1))) -
+      (-(f (v+(1,0)) - f v))) = 0
+  have he : v+(1,0)+(0,1)=v+(0,1)+(1,0) := by abel
+  rw [he]
+  abel
+
+theorem grid_square_norm_relation (n : ℕ) [NeZero n]
+    (t g : Binary.A n) (a : ZMod n × ZMod n) :
+    (∑ j ∈ Finset.range n,
+      shiftArrayPair (Binary.xy t + j • Binary.xy g) (gridCurl n (intPointDelta a)))
+      ∈ gridRelationLattice n := by
+  apply grid_norm_cycle_relation
+  exact gridCurl_boundary_zero n (intPointDelta a)
+
+#print axioms gridCurl_boundary_zero
+#print axioms grid_square_norm_relation
+
 #print axioms grid_square_pullback
 
 #print axioms grid_cycle_pullback
