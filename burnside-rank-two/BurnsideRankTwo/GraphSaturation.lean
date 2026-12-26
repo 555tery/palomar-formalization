@@ -152,6 +152,43 @@ theorem analytic_graph_joint_saturation (hζ : IsPrimitiveRoot ζ n) (hn : 1<n)
   rw [analyticRelationLattice, ← cycleRelations_eq_allNormCycles (Binary.P n) Binary.secW Binary.sec_proj n]
   exact graph_joint_saturation hζ hn hgen F
 
+noncomputable def chartCycleHom (hζ : IsPrimitiveRoot ζ n) (i : Chart n) :
+    R →+ charCycleKernel (Binary.P n) (chartChar hζ.pow_eq_one i) where
+  toFun r := ⟨pairScale r (chartPath hζ i),
+    pairScale_kernel _ _ _ _ (charTrace_in_kernel _ _ _ ((chartChar_on_word hζ i i).2 rfl))⟩
+  map_zero' := by
+    apply Subtype.ext
+    exact pairScale_zero _
+  map_add' x y := by
+    apply Subtype.ext
+    apply Prod.ext <;> simp [pairScale,add_mul]
+
+theorem chartCycleHom_injective (hζ : IsPrimitiveRoot ζ n) (i : Chart n) :
+    Function.Injective (chartCycleHom hζ i) := by
+  intro x y he
+  have hv := congrArg Subtype.val he
+  rcases i with c|c
+  · have h := congrArg Prod.fst hv
+    change x*(chartPath hζ (Sum.inl c) : R×R).1 = y*(chartPath hζ (Sum.inl c) : R×R).1 at h
+    have hc : (chartPath hζ (Sum.inl c)).1 = 1 := charTrace_slope_fst_one _ _ _
+    simpa [hc] using h
+  · have h := congrArg Prod.snd hv
+    change x*(chartPath hζ (Sum.inr c) : R×R).2 = y*(chartPath hζ (Sum.inr c) : R×R).2 at h
+    have hc : (chartPath hζ (Sum.inr c)).2 = 1 := charTrace_vertical_snd_one _ _ _
+    simpa [hc] using h
+
+theorem chartCycleHom_surjective (hζ : IsPrimitiveRoot ζ n) (hn : 1<n) (i : Chart n) :
+    Function.Surjective (chartCycleHom hζ i) := by
+  intro v
+  obtain ⟨r,hr⟩ := chartPath_generates hζ hn i v.val v.property
+  exact ⟨r,Subtype.ext hr.symm⟩
+
+noncomputable def chartCycleEquiv (hζ : IsPrimitiveRoot ζ n) (hn : 1<n) (i : Chart n) :
+    R ≃+ charCycleKernel (Binary.P n) (chartChar hζ.pow_eq_one i) :=
+  AddEquiv.ofBijective (chartCycleHom hζ i) ⟨chartCycleHom_injective hζ i,chartCycleHom_surjective hζ hn i⟩
+
+#print axioms chartCycleEquiv
+
 #print axioms analytic_graph_joint_saturation
 
 end BurnsideRankTwo
