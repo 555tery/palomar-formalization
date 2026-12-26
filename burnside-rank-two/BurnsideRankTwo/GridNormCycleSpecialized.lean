@@ -8,7 +8,7 @@ public import BurnsideRankTwo.CoefficientArrayAlong
 
 namespace BurnsideRankTwo
 
-open OMA.S_mo_485088 GridContraction
+open OMA.S_mo_485088 GridContraction ChainCoordinates
 open scoped BigOperators
 
 local instance (p k : ℕ) [Fact p.Prime] : NeZero (p^k) :=
@@ -32,6 +32,7 @@ theorem embedded_scalar_norm_membership (p k : ℕ) [Fact p.Prime]
     constructor
     · rintro ⟨v,rfl⟩
       refine ⟨v.toAdd,?_⟩
+      symm
       change AddSubgroup.zmultiples (Binary.xy (binaryInducedEmbed p k v)) = _
       rw [binaryInducedEmbed_xy]
     · rintro ⟨v,rfl⟩
@@ -64,7 +65,7 @@ theorem embedded_grid_norm_cycle_lift (p k : ℕ) [Fact p.Prime]
     (Binary.coord (p^(k+1)) (binaryInducedEmbed p k g))
     (binaryEdgeArray (p^(k+1)) e) hf (embedded_scalar_norm_membership p k t g)
   rw [translatedNorm_apply_sum,map_sum]
-  simp_rw [binaryEdgeArray_shift,Binary.xy_mul,xy_pow]
+  simp_rw [binaryEdgeArray_shift,Binary.xy_mul,edge_array_xy_pow]
   change gridEdgePullback (reducePlane p (k+1))
     (∑ j ∈ Finset.range (p^k),
       shiftArrayPair (Binary.xy (binaryInducedEmbed p k t) +
