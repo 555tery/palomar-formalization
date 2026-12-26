@@ -94,25 +94,27 @@ theorem scalar_graph_indices_from_factors (p : ℕ) (hp : p.Prime)
   · intro k
     obtain ⟨t,g,ht,hg,hex,hgexp⟩ := hstep k
     have hnat : a (k+2) = t + a k*p^2 := by
-      dsimp [a] at *
-      rw [ht,ha k, ← pow_mul, ← pow_add, Nat.log_pow hp.one_lt]
+      change Nat.log p (A (k+2)) = _
+      rw [ht]
+      conv_lhs => rw [ha k]
+      rw [← pow_mul, ← pow_add, Nat.log_pow hp.one_lt]
     have htop := top_exponent_matches_primitiveLength p k t hp hex
-    rw [hnat]
-    push_cast
-    rw [htop]
-    ring
+    have hnatq := congrArg (fun x : ℕ => (x : ℚ)) hnat
+    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_pow] at hnatq
+    nlinarith [hnatq, htop]
   · intro k
     obtain ⟨t,g,ht,hg,hex,hgexp⟩ := hstep k
     have hnat : c (k+2) = g + c k + a k*(p^2-1) := by
-      dsimp [c] at *
-      rw [hg,hc k,ha k, ← pow_mul, ← pow_add, ← pow_add, Nat.log_pow hp.one_lt]
+      change Nat.log p (C (k+2)) = _
+      rw [hg]
+      conv_lhs => rw [hc k, ha k]
+      rw [← pow_mul, ← pow_add, ← pow_add, Nat.log_pow hp.one_lt]
     have htop := top_exponent_matches_primitiveLength p k t hp hex
     have hgq : (g : ℚ)+((p : ℚ)+1)*(p : ℚ)^(k+1) = (t : ℚ)+2 := by
       exact_mod_cast hgexp
-    rw [hnat]
-    push_cast [Nat.cast_sub hpsq]
-    rw [← htop]
-    nlinarith
+    have hnatq := congrArg (fun x : ℕ => (x : ℚ)) hnat
+    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_pow, Nat.cast_sub hpsq] at hnatq
+    nlinarith [hnatq, htop, hgq]
 
 theorem order_from_index_factors (p : ℕ) (hp : p.Prime)
     (A C : ℕ → ℕ) (a₁ c₁ : ℕ)
