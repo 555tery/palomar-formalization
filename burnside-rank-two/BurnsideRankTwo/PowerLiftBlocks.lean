@@ -31,6 +31,17 @@ theorem power_trace_period_blocks_mem (n : ℕ) [NeZero n]
     (Binary.P n) Binary.secW Binary.sec_proj n]
   exact all_power_rows_mem (Binary.P n) Binary.secW Binary.sec_proj n w t
 
+theorem power_trace_finite_orbits_mem (n : ℕ) [NeZero n]
+    (m q : ℕ) (hn : m*q=n) (w : Words 2) (T : Finset (Binary.A n)) :
+    (∑ t ∈ T, ∑ j ∈ Finset.range q,
+      (trace (Binary.P n) (w^m)).cost (t*((Binary.P n) w)^(m*j))) ∈
+        analyticRelationLattice n := by
+  apply AddSubgroup.sum_mem
+  intro t ht
+  exact power_trace_period_blocks_mem n m q hn w t
+
+#print axioms power_trace_finite_orbits_mem
+
 #print axioms power_trace_period_blocks
 #print axioms power_trace_period_blocks_mem
 
