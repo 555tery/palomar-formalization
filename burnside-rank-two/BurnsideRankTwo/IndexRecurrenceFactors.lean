@@ -8,6 +8,20 @@ namespace BurnsideRankTwo
 
 open OMA.S_mo_485088
 
+theorem top_exponent_matches_primitiveLength (p k t : ℕ) (hp : p.Prime)
+    (hex : 2*t + (p+1)*(p^(k+1))^2 =
+      (k+2)*((p^(k+1))^2*(p^2-1)) + 2*(p^(k+1))^2) :
+    (t : ℚ) = primitiveLength p ((k+2 : ℕ) : ℚ) ((p : ℚ)^(k+1)) := by
+  have hpsq : 1 ≤ p^2 := Nat.one_le_pow _ _ hp.one_lt.le
+  have he : (2 : ℚ)*t + ((p : ℚ)+1)*((p : ℚ)^(k+1))^2 =
+      ((k+2 : ℕ) : ℚ)*(((p : ℚ)^(k+1))^2*((p : ℚ)^2-1)) +
+      2*((p : ℚ)^(k+1))^2 := by
+    have hh := congrArg (fun x : ℕ => (x : ℚ)) hex
+    push_cast [Nat.cast_sub hpsq] at hh
+    exact hh
+  unfold primitiveLength
+  nlinarith
+
 /-- Arithmetic from the index factors of log 55, §5. Every index identity
 is a hypothesis: no scalar transfer, graph contraction, or top-index
 calculation is assumed to have been proved merely by this lemma. -/
@@ -82,15 +96,7 @@ theorem scalar_graph_indices_from_factors (p : ℕ) (hp : p.Prime)
     have hnat : a (k+2) = t + a k*p^2 := by
       dsimp [a] at *
       rw [ht,ha k, ← pow_mul, ← pow_add, Nat.log_pow hp.one_lt]
-    have htop : (t : ℚ) = primitiveLength p ((k+2 : ℕ) : ℚ) ((p : ℚ)^(k+1)) := by
-      have he : (2 : ℚ)*t + ((p : ℚ)+1)*((p : ℚ)^(k+1))^2 =
-          ((k+2 : ℕ) : ℚ)*(((p : ℚ)^(k+1))^2*((p : ℚ)^2-1)) +
-          2*((p : ℚ)^(k+1))^2 := by
-        have hh := congrArg (fun x : ℕ => (x : ℚ)) hex
-        push_cast [Nat.cast_sub hpsq] at hh
-        exact hh
-      unfold primitiveLength
-      nlinarith
+    have htop := top_exponent_matches_primitiveLength p k t hp hex
     rw [hnat]
     push_cast
     rw [htop]
@@ -100,15 +106,7 @@ theorem scalar_graph_indices_from_factors (p : ℕ) (hp : p.Prime)
     have hnat : c (k+2) = g + c k + a k*(p^2-1) := by
       dsimp [c] at *
       rw [hg,hc k,ha k, ← pow_mul, ← pow_add, ← pow_add, Nat.log_pow hp.one_lt]
-    have htop : (t : ℚ) = primitiveLength p ((k+2 : ℕ) : ℚ) ((p : ℚ)^(k+1)) := by
-      have he : (2 : ℚ)*t + ((p : ℚ)+1)*((p : ℚ)^(k+1))^2 =
-          ((k+2 : ℕ) : ℚ)*(((p : ℚ)^(k+1))^2*((p : ℚ)^2-1)) +
-          2*((p : ℚ)^(k+1))^2 := by
-        have hh := congrArg (fun x : ℕ => (x : ℚ)) hex
-        push_cast [Nat.cast_sub hpsq] at hh
-        exact hh
-      unfold primitiveLength
-      nlinarith
+    have htop := top_exponent_matches_primitiveLength p k t hp hex
     have hgq : (g : ℚ)+((p : ℚ)+1)*(p : ℚ)^(k+1) = (t : ℚ)+2 := by
       exact_mod_cast hgexp
     rw [hnat]
