@@ -16,7 +16,10 @@ theorem transposeIndexSquare {ι : Type*} [Fintype ι] [DecidableEq ι]
       n^Fintype.card ι * U.det.natAbs := by
   have hf : F.det.natAbs * J.det.natAbs = n^Fintype.card ι := by
     have hh := congrArg (fun M : Matrix ι ι ℤ => M.det.natAbs) hFJ
-    simpa [Matrix.det_mul, Matrix.det_smul, Int.natAbs_mul, Int.natAbs_pow] using hh
+    change (F * J).det.natAbs = (((n : ℤ) • (1 : Matrix ι ι ℤ))).det.natAbs at hh
+    rw [Matrix.det_mul, Matrix.det_smul, Matrix.det_one, mul_one, Int.natAbs_mul,
+      Int.natAbs_pow] at hh
+    simpa using hh
   have hj : J.det.natAbs * V.det.natAbs = U.det.natAbs * F.det.natAbs := by
     have hh := congrArg (fun M : Matrix ι ι ℤ => M.det.natAbs) hJV
     simpa [Matrix.det_mul, Matrix.det_transpose, Int.natAbs_mul] using hh
