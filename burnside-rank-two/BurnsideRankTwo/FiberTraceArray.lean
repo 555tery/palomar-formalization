@@ -11,7 +11,7 @@ open scoped BigOperators
 
 /-- Compatibility of the group covering with signed array coordinates. -/
 theorem coverTransfer_array_basis_x (n m : ℕ) [NeZero n] [NeZero m]
-    [DecidableEq (Binary.A m)] (φ : Binary.A n →* Binary.A m)
+    [Fintype (Binary.A n)] [DecidableEq (Binary.A m)] (φ : Binary.A n →* Binary.A m)
     (π : (ZMod n × ZMod n) → (ZMod m × ZMod m))
     (hπ : ∀ a, π (binaryNegGrid n a) = binaryNegGrid m (φ a))
     (b : Binary.A m) :
