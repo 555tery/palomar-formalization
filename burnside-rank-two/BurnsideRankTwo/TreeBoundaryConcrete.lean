@@ -37,16 +37,18 @@ theorem fineVertex_treeEndpoint (p l : ℕ) [NeZero p]
         fineVertex p l q v.val := by
   by_cases hv : v.val.1.val=0
   · have hy := nonroot_second_nonzero p v hv
-    simp only [treeEdge,hv,if_pos rfl,gridProjection_y,gridParent]
+    simp only [treeEdge,hv,if_pos rfl,ite_true,gridProjection_y,gridParent]
     change Multiplicative.ofAdd
       (((p*q.toAdd.1.val+(0 : Fin p).val : ℕ) : ZMod (p*l))+0,
        ((p*q.toAdd.2.val+(v.val.2.val-1) : ℕ) : ZMod (p*l))+1) =
       Multiplicative.ofAdd
       (((p*q.toAdd.1.val+v.val.1.val : ℕ) : ZMod (p*l)),
        ((p*q.toAdd.2.val+v.val.2.val : ℕ) : ZMod (p*l)))
-    rw [Fin.val_zero,hv,add_zero,← Nat.cast_one,← Nat.cast_add]
     have he : p*q.toAdd.2.val+(v.val.2.val-1)+1 = p*q.toAdd.2.val+v.val.2.val := by omega
-    rw [he]
+    have hc : ((p*q.toAdd.2.val+(v.val.2.val-1) : ℕ) : ZMod (p*l))+1 =
+        ((p*q.toAdd.2.val+v.val.2.val : ℕ) : ZMod (p*l)) := by
+      simpa only [Nat.cast_add,Nat.cast_one] using congrArg (fun x : ℕ => (x : ZMod (p*l))) he
+    simp only [Fin.val_zero,hv,add_zero,hc]
   · simp only [treeEdge,hv,if_false,gridProjection_x,gridParent]
     change Multiplicative.ofAdd
       (((p*q.toAdd.1.val+(v.val.1.val-1) : ℕ) : ZMod (p*l))+1,
@@ -54,9 +56,11 @@ theorem fineVertex_treeEndpoint (p l : ℕ) [NeZero p]
       Multiplicative.ofAdd
       (((p*q.toAdd.1.val+v.val.1.val : ℕ) : ZMod (p*l)),
        ((p*q.toAdd.2.val+v.val.2.val : ℕ) : ZMod (p*l)))
-    rw [add_zero,← Nat.cast_one,← Nat.cast_add]
     have he : p*q.toAdd.1.val+(v.val.1.val-1)+1 = p*q.toAdd.1.val+v.val.1.val := by omega
-    rw [he]
+    have hc : ((p*q.toAdd.1.val+(v.val.1.val-1) : ℕ) : ZMod (p*l))+1 =
+        ((p*q.toAdd.1.val+v.val.1.val : ℕ) : ZMod (p*l)) := by
+      simpa only [Nat.cast_add,Nat.cast_one] using congrArg (fun x : ℕ => (x : ZMod (p*l))) he
+    simp only [add_zero,hc]
 
 theorem fineVertex_treeLabel (p l : ℕ) [NeZero p]
     (q : Grid l) (v : TreeIndex p) :
@@ -64,7 +68,7 @@ theorem fineVertex_treeLabel (p l : ℕ) [NeZero p]
   have hr := fineVertex_residue p l q (treeEdge p v).1
   by_cases hv : v.val.1.val=0
   · have hy := nonroot_second_nonzero p v hv
-    simp only [treeEdge,hv,if_pos rfl,gridParent] at hr ⊢
+    simp only [treeEdge,hv,if_pos rfl,ite_true,gridParent] at hr ⊢
     rw [edgeLabel,if_neg (by decide : (1 : Fin 2) ≠ 0),hr.2]
     have hh : v.val.2.val-1+1 ≠ p := by
       have := v.val.2.isLt

@@ -85,7 +85,7 @@ theorem powerLattice_le_inducedNormEdges (p l : ℕ)
   apply Finset.sum_congr rfl
   intro j _
   unfold coarseShift
-  rw [one_mul,map_pow,scaleEmbed_projection,map_pow,← shiftEdges_mul_apply,mul_comm]
+  rw [one_mul,map_pow,map_pow,scaleEmbed_projection,← shiftEdges_mul_apply,mul_comm]
 
 end GridContraction
 end BurnsideRankTwo
