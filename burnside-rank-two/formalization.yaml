@@ -1,0 +1,101 @@
+version: "v0.4"
+project:
+  name: "Orders of rank-two free metabelian Burnside groups of prime-power exponent"
+  description: >-
+    For every prime p and integer k ≥ 1, the rank-two free metabelian Burnside group M(2,p^k)
+    is finite of order p^f, with f = k*p^(2k)/2 - (p^k-1)*(p^k+2*p)/(2*(p-1)) + 3*k.
+    The Lean theorem includes the exact cleared-denominator identity. The proof formalizes integral
+    scalar norm transfer, primitive graph saturation, and simultaneous two-step descent.
+    No arbitrary-rank formula is claimed.
+  authors: ["Danil Pokulevskii"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["555tery"]
+repository:
+  role: "substantive-development"
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20F50", "20D15", "03B35"]
+sources:
+  - title: "Rank-two prime-power order formula, research log 4 (2026-11-28)"
+    authors: ["Danil Pokulevskii"]
+    type: "web discussion"
+    id: "https://github.com/555tery/quandle-orbit-series/issues/80#issuecomment-7242120397"
+    relationship: "formalizes"
+    note: "Original AI-assisted formula and proof candidate; no independent referee review is claimed."
+  - title: "Rank-two scalar transfer, research log 18"
+    authors: ["Danil Pokulevskii"]
+    type: "web discussion"
+    id: "https://github.com/555tery/quandle-orbit-series/issues/80#issuecomment-7243056988"
+    relationship: "formalizes"
+  - title: "Integral power-transfer details, research log 33"
+    authors: ["Danil Pokulevskii"]
+    type: "web discussion"
+    id: "https://github.com/555tery/quandle-orbit-series/issues/80#issuecomment-7244580842"
+    relationship: "formalizes"
+  - title: "Simultaneous primitive saturation and two-step cycle descent, research log 55 (2026-11-29)"
+    authors: ["Danil Pokulevskii"]
+    type: "web discussion"
+    id: "https://github.com/555tery/quandle-orbit-series/issues/80#issuecomment-7252751304"
+    relationship: "formalizes"
+    location: "Sections 1–5"
+    note: "Principal proof source. Integral coefficient and cycle lattices, primitive projection, periodic descent, graph contraction, and exact index recurrences are checked universally, not inferred from finite checks."
+  - title: "Invariants for metabelian groups of prime power exponent, colorings, and stairs"
+    authors: ["Jonathan Ariel Barmak"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2003.04392"
+    relationship: "background"
+  - title: "Orders and derived subgroups of four free metabelian Burnside groups"
+    authors: ["Aldo Roberto Pessolano"]
+    type: "paper"
+    id: "https://hexagonmath.org/2612.02882v1"
+    relationship: "background"
+    note: "Independent four-case formal certificates, not the universal formula."
+  - title: "Reusable Schreier-index and torus formalization"
+    authors: ["Aldo Roberto Pessolano"]
+    type: "other"
+    id: "https://github.com/PianothShaveck/MetabelianBurnsideOrders/tree/5b796565d6fd57460197cf26dd07de9510eb94dc"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    location: "General.lean and Torus.lean"
+    note: "These two modules are vendored with attribution and adapted module paths. They supply the exact group-to-row-index presentation bridge, not the universal scalar/graph recurrence proof."
+  - title: "MathOverflow question 485088 on solvable Burnside groups"
+    authors: ["Will Chen"]
+    type: "web discussion"
+    id: "https://mathoverflow.net/questions/485088"
+    relationship: "background"
+related_formalizations:
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000017&version=1"
+    relationship: "background"
+    note: "Pessolano's independent four special cases; no priority or implication claim."
+status:
+  scope: "Full rank-two universal prime-power order theorem for p prime and k ≥ 1."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  notes: "Counts refer to the Solution target dependency closure; the standalone Challenge intentionally has a placeholder."
+automation:
+  methods:
+    - method: "agent"
+      models: ["ChatGPT"]
+      framework: "ChatGPT"
+      tool_setup: "AI-assisted mathematical development and concurrent Lean formalization; GitHub Actions for kernel checking and Comparator replay."
+      cost:
+        wall_time: "not tracked precisely"
+        spend_usd: "subscription-based; not tracked separately"
+        hardware: "hosted environment and GitHub Actions"
+  notes: "Original mathematical discussion and Lean formalization both used AI assistance. Exact model identifiers and per-agent resource accounting are not independently recorded."
+fidelity:
+  divergences: "The source's p-local index argument is realized on integral lattices, with exact prime-power indices. The final universal order and hypotheses are unchanged. The two vendored presentation modules are explicitly credited. Finite numerical certificates are not used in the universal proof."
+review:
+  status: "self-assessed"
+  reviewers: ["ChatGPT (independent internal statement and proof-structure audit)"]
+  notes: "No independent human review of the mathematical proof has been documented. The exact unconditional Solution has compiled in Lean with only the permitted axioms in the targeted build at https://github.com/555tery/palomar-formalization/actions/runs/51942330391; that job's later verification step stopped for missing metadata. Final Comparator/con-ron/NanoDa verification is pending. Official Palomar registration is not claimed."
+alignment:
+  namespace: "BurnsideRankTwo"
+  statements:
+    - source: "Research log 55, section 5 (rank-two closed formula)"
+      lean: "BurnsideRankTwo.order_prime_power"
+      module: "BurnsideRankTwo.Solution"
+      status: "proved"
+      note: "Exact universal group cardinality, finiteness, and cleared-denominator identity, checked by Lean."
+acknowledgements: "Mathlib and Lean developers; Aldo Roberto Pessolano for the reusable general presentation/torus proof; Jonathan Ariel Barmak and the MathOverflow discussion for background."
