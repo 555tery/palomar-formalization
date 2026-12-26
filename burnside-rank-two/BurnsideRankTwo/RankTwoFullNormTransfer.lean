@@ -31,7 +31,7 @@ theorem rank_two_full_norm_transfer (p k : ℕ) (hp : p.Prime)
         unfold weightedNorm
         have hc : Nat.card (directionLine i) = p^(k+2) :=
           normDirection_card p (k+1) hp i
-        rw [hc,Nat.div_self (pow_ne_zero _ hp.ne_zero)]
+        rw [hc,Nat.div_self (pow_pos hp.pos _)]
         simp
       rw [he]
       exact single_direction_mem directionLine i _ (subgroupIndicator_invariant _)
