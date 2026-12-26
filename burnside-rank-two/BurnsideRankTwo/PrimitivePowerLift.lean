@@ -27,7 +27,7 @@ theorem primitive_power_pullback (p k : ℕ) [Fact p.Prime]
           (binaryEdgeArray (p^(k+2))).toAddMonoidHom := by
   classical
   have hn : p^(k+1)*p = p^(k+2) := by
-    rw [show k+2=(k+1)+1 by omega, pow_succ]
+    simpa only [show k+2=(k+1)+1 by omega] using (pow_succ p (k+1)).symm
   have hp := binaryReducePlane_projection p (k+1)
   have he := DFunLike.congr_fun hp w
   change binaryReducePlane p (k+1) ((Binary.P (p^(k+2))) w) =
