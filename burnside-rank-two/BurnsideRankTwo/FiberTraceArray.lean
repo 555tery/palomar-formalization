@@ -29,7 +29,9 @@ theorem coverTransfer_array_basis_x (n m : ℕ) [NeZero n] [NeZero m]
     change (AddMonoidHom.fst _ _) (∑ a : Binary.A n,
       if φ a = b then (intPointDelta (binaryNegGrid n a),0) else 0) x = _
     rw [map_sum]
-    simp only [Finset.sum_apply, apply_ite, map_zero, gridEdgePullback]
+    simp only [Finset.sum_apply]
+    simp only [apply_ite, map_zero, gridEdgePullback]
+    simp only [AddMonoidHom.fst_apply, Prod.fst, Pi.zero_apply]
     change (∑ a : Binary.A n,
       if φ a = b then intPointDelta (binaryNegGrid n a) x else 0) =
         intPointDelta (binaryNegGrid m b) (π x)
@@ -51,7 +53,7 @@ theorem coverTransfer_array_basis_x (n m : ℕ) [NeZero n] [NeZero m]
       by_cases hb : φ a = b <;> simp [hb,intPointDelta,hne]
     · simp
   · funext x
-    change (AddMonoidHom.snd _ _) (∑ a : Binary.A n,
+    change (AddMonoidHom.snd (ZMod n × ZMod n → ℤ) (ZMod n × ZMod n → ℤ)) (∑ a : Binary.A n,
       if φ a = b then (intPointDelta (binaryNegGrid n a),0) else 0) x = 0
     rw [map_sum]
     simp

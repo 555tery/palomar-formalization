@@ -34,7 +34,8 @@ theorem nonprimitive_power_chain_reduction {D : Type} [Group D] {d : ℕ}
   constructor
   · have hh := power_trace_difference P w (u^r) h m b
     rw [repeated_word_power_chain P m r u b hexp] at hh
-    exact (sub_eq_iff_eq_add).mp hh
+    have hx := congrArg (fun z : Edges D d => z + r • (trace P (u^m)).cost b) hh
+    simpa [sub_add_cancel, add_comm] using hx
   · exact trace_difference_cycle P w (u^r) h
 
 #print axioms repeated_word_power_chain
