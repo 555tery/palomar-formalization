@@ -27,17 +27,17 @@ theorem subgroupIndicator_invariant (K : AddSubgroup A) :
   simp [subgroupIndicator, he]
 
 theorem indicator_average_at_zero (K L : AddSubgroup A) :
-    subgroupAverage L (subgroupIndicator K) 0 = (Nat.card (K ⊓ L) : ℤ) := by
+    subgroupAverage L (subgroupIndicator K) 0 = (Nat.card (K ⊓ L : AddSubgroup A) : ℤ) := by
   classical
   letI : Fintype L := Fintype.ofFinite L
-  letI : Fintype (K ⊓ L) := Fintype.ofFinite _
+  letI : Fintype (K ⊓ L : AddSubgroup A) := Fintype.ofFinite _
   let S : Finset L := Finset.univ.filter fun t => t.val ∈ K
-  let e : (K ⊓ L) ≃ S :=
+  let e : (K ⊓ L : AddSubgroup A) ≃ S :=
     { toFun := fun x => ⟨⟨x.val,x.property.2⟩, Finset.mem_filter.2 ⟨Finset.mem_univ _,x.property.1⟩⟩
       invFun := fun x => ⟨x.val.val, (Finset.mem_filter.1 x.property).2,x.val.property⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
-  have hc : S.card = Nat.card (K ⊓ L) := by
+  have hc : S.card = Nat.card (K ⊓ L : AddSubgroup A) := by
     rw [Nat.card_eq_fintype_card, Fintype.card_congr e, Fintype.card_coe]
   unfold subgroupAverage
   simp only [zero_add, subgroupIndicator]
@@ -46,7 +46,7 @@ theorem indicator_average_at_zero (K L : AddSubgroup A) :
 
 theorem indicator_average (K L : AddSubgroup A) (a : A) :
     subgroupAverage L (subgroupIndicator K) a =
-      (Nat.card (K ⊓ L) : ℤ) * subgroupIndicator (K ⊔ L) a := by
+      (Nat.card (K ⊓ L : AddSubgroup A) : ℤ) * subgroupIndicator (K ⊔ L) a := by
   classical
   by_cases ha : a ∈ K ⊔ L
   · obtain ⟨x,hx,y,hy,rfl⟩ := AddSubgroup.mem_sup.mp ha
@@ -67,7 +67,7 @@ noncomputable def weightedNorm (n : ℕ) (K : AddSubgroup A) : A → ℤ :=
 
 theorem weightedNorm_average (n : ℕ) (K L : AddSubgroup A) (a : A) :
     subgroupAverage L (weightedNorm n K) a =
-      ((n / Nat.card K : ℕ) : ℤ) * (Nat.card (K ⊓ L) : ℤ) * subgroupIndicator (K ⊔ L) a := by
+      ((n / Nat.card K : ℕ) : ℤ) * (Nat.card (K ⊓ L : AddSubgroup A) : ℤ) * subgroupIndicator (K ⊔ L) a := by
   classical
   have hc : subgroupAverage L (weightedNorm n K) a =
       ((n / Nat.card K : ℕ) : ℤ) * subgroupAverage L (subgroupIndicator K) a := by
