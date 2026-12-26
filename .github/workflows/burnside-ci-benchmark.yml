@@ -1,0 +1,41 @@
+name: Burnside CI setup benchmark
+on:
+  push:
+    branches: [burnside-rank-two]
+    paths: ['.github/workflows/burnside-ci-benchmark.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    name: ${{ matrix.label }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - label: GitHub cache plus Mathlib
+            github_cache: 'true'
+          - label: Mathlib cache only
+            github_cache: 'false'
+    defaults:
+      run:
+        working-directory: burnside-rank-two
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Lean and optionally restore GitHub cache
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: burnside-rank-two
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: ${{ matrix.github_cache }}
+          use-mathlib-cache: false
+      - name: Fetch Mathlib oleans
+        run: time lake exe cache get
+      - name: Build the same verified targets
+        run: time lake build BurnsideRankTwo.ScalarTrace BurnsideRankTwo.GraphSaturation BurnsideRankTwo.PrimeIndex
