@@ -95,7 +95,7 @@ theorem pushAlong_average (q : A →+ C) (f : A → ℤ) (a : A) :
     have ht : x-a ∈ q.ker := by
       change q (x-a) = 0
       rw [map_sub,hh,sub_self]
-    exact ⟨⟨x-a,ht⟩, Finset.mem_univ _, by abel⟩
+    exact ⟨⟨x-a,ht⟩, Finset.mem_univ _, by change a + (x-a) = x; abel⟩
   · intros
     rfl
 
@@ -161,7 +161,7 @@ theorem pushAll_pullAll_periodic_component {ι : Type*} [Fintype ι]
   apply Finset.sum_congr rfl
   intro j hj
   exact pushAlong_cross_periodic r s (q i) (q j) (hq i) (hlift i)
-    (hcross i j (Finset.mem_erase.1 hj).1.symm) _ c v hv
+    (hcross i j (Finset.mem_erase.1 hj).1.symm) (fun c => g (j,c)) c v hv
 
 theorem pullAll_pushAll_trace {ι : Type*} [Fintype ι]
     (r : A →+ A₀) (q : ι → A →+ C) (n : ℤ)
