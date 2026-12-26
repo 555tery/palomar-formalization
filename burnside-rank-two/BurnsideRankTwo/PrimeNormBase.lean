@@ -1,0 +1,53 @@
+module
+
+public import BurnsideRankTwo.InflatedNormLattice
+public import BurnsideRankTwo.ScalarTrace
+
+@[expose] public section
+
+namespace BurnsideRankTwo
+
+open scoped BigOperators
+
+theorem prime_full_norm_eq_directionSum (p : ℕ) [Fact p.Prime] :
+    weightedNormLattice (p^(0+1)) (cyclicNormFamily (NormPlane p (0+1))) =
+      directionSum (directionLine (p:=p) (k:=0)) := by
+  classical
+  have hp : p.Prime := Fact.out
+  letI : NeZero (p^(0+1)) := ⟨pow_ne_zero _ hp.ne_zero⟩
+  apply le_antisymm _ (primitive_le_full_norms p 0 hp)
+  rw [weightedNormLattice,AddSubgroup.closure_le]
+  rintro _ ⟨K,⟨v,rfl⟩,a,rfl⟩
+  apply directionSum_translate
+  rcases cyclic_pair_primitive_or_inflated p 0 hp v with ⟨i,hi⟩ | ⟨w,hw⟩
+  · rw [hi]
+    have hcard := normDirection_card p 0 hp i
+    have hn : p^(0+1) ≠ 0 := pow_ne_zero _ hp.ne_zero
+    have he : weightedNorm (p^(0+1)) (directionLine i) = subgroupIndicator (directionLine i) := by
+      simp [weightedNorm,hcard,hn]
+    rw [he,directionSum_eq_span]
+    exact AddSubgroup.subset_closure ⟨i,subgroupIndicator_invariant _⟩
+  · have hw0 : w = 0 := by
+      change (w : ZMod 1 × ZMod 1) = 0
+      exact Subsingleton.elim _ _
+    have hv : v = 0 := by rw [hw,hw0,map_zero]
+    rw [hv,AddSubgroup.zmultiples_zero]
+    have hcard : Nat.card (⊥ : AddSubgroup (NormPlane p (0+1))) = 1 := by simp
+    rw [weightedNorm,hcard,Nat.div_one]
+    have hsum : (∑ i : Direction p 0, subgroupIndicator (directionLine i)) ∈
+        directionSum (directionLine (p:=p) (k:=0)) := by
+      have hh := selectedPrimitive_sum_mem (directionLine (p:=p) (k:=0)) ⊥
+      simpa [selectedPrimitive] using hh
+    have hc : traceResidual p 0 = 1 := by
+      funext v
+      exact traceResidual_base p v
+    have hconst : (1 : NormPlane p (0+1) → ℤ) ∈ directionSum (directionLine (p:=p) (k:=0)) := by
+      rw [directionSum_eq_span]
+      exact AddSubgroup.subset_closure ⟨(Sum.inl 0 : Direction p 0),by intro x t ht; rfl⟩
+    rw [rank_two_trace_identity,hc] at hsum
+    have hmem := (directionSum (directionLine (p:=p) (k:=0))).sub_mem hsum hconst
+    simpa using hmem
+
+#print axioms prime_full_norm_eq_directionSum
+
+end BurnsideRankTwo
