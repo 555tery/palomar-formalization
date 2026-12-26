@@ -11,7 +11,7 @@ open scoped BigOperators
 
 theorem prime_full_norm_eq_directionSum (p : ℕ) [Fact p.Prime] :
     weightedNormLattice (p^(0+1)) (cyclicNormFamily (NormPlane p (0+1))) =
-      directionSum (directionLine (p:=p) (k:=0)) := by
+      directionSum (directionLine (R := ZMod (p^(0+1)))) := by
   classical
   have hp : p.Prime := Fact.out
   letI : NeZero (p^(0+1)) := ⟨pow_ne_zero _ hp.ne_zero⟩
@@ -35,17 +35,17 @@ theorem prime_full_norm_eq_directionSum (p : ℕ) [Fact p.Prime] :
     have hcard : Nat.card (⊥ : AddSubgroup (NormPlane p (0+1))) = 1 := by simp
     rw [weightedNorm,hcard,Nat.div_one]
     have hsum : (∑ i : Direction p 0, subgroupIndicator (directionLine i)) ∈
-        directionSum (directionLine (p:=p) (k:=0)) := by
-      have hh := selectedPrimitive_sum_mem (directionLine (p:=p) (k:=0)) ⊥
+        directionSum (directionLine (R := ZMod (p^(0+1)))) := by
+      have hh := selectedPrimitive_sum_mem (directionLine (R := ZMod (p^(0+1)))) ⊥
       simpa [selectedPrimitive] using hh
     have hc : traceResidual p 0 = 1 := by
       funext v
       exact traceResidual_base p v
-    have hconst : (1 : NormPlane p (0+1) → ℤ) ∈ directionSum (directionLine (p:=p) (k:=0)) := by
+    have hconst : (1 : NormPlane p (0+1) → ℤ) ∈ directionSum (directionLine (R := ZMod (p^(0+1)))) := by
       rw [directionSum_eq_span]
       exact AddSubgroup.subset_closure ⟨(Sum.inl 0 : Direction p 0),by intro x t ht; rfl⟩
     rw [rank_two_trace_identity,hc] at hsum
-    have hmem := (directionSum (directionLine (p:=p) (k:=0))).sub_mem hsum hconst
+    have hmem := (directionSum (directionLine (R := ZMod (p^(0+1))))).sub_mem hsum hconst
     simpa using hmem
 
 #print axioms prime_full_norm_eq_directionSum
