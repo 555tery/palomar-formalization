@@ -87,8 +87,15 @@ theorem scaledSubgroup_relIndex_equiv (n : ℕ) (H : AddSubgroup A) (e : H ≃+ 
     · rintro ⟨y,hy,rfl⟩
       exact ⟨timesHom (A:=H) n ⟨y,hy⟩,⟨⟨y,hy⟩,rfl⟩,rfl⟩
   have ht : (⊤ : AddSubgroup H).map H.subtype=H := by rw [AddSubgroup.map_top,H.range_subtype]
-  rw [← hm,← ht,AddSubgroup.relIndex_map_map_of_injective _ _ H.subtype_injective,
-    AddSubgroup.relIndex_top_right]
+  have hrel : (scaledSubgroup n H).relIndex H=(timesHom (A:=H) n).range.index := by
+    calc
+      _ = ((timesHom (A:=H) n).range.map H.subtype).relIndex
+          ((⊤ : AddSubgroup H).map H.subtype) :=
+        congrArg₂ AddSubgroup.relIndex hm.symm ht.symm
+      _ = (timesHom (A:=H) n).range.relIndex ⊤ :=
+        AddSubgroup.relIndex_map_map_of_injective _ _ H.subtype_injective
+      _ = _ := AddSubgroup.relIndex_top_right _
+  rw [hrel]
   have hmap : ((timesHom (A:=H) n).range).map e.toAddMonoidHom =
       (timesHom (A:=B) n).range := by
     ext x
