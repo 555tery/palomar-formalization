@@ -107,14 +107,14 @@ theorem edgePushforward_reverse_neg {D : Type} [Group D] {n : ℕ}
   | neg a ha =>
     have hx := congrArg Prod.fst ha
     have hy := congrArg Prod.snd ha
-    simp only [Prod.fst_mk,Prod.snd_mk] at hx hy
+    dsimp only at hx hy
     apply Prod.ext <;> simp [hx,hy]
   | add a b ha hb =>
     have hax := congrArg Prod.fst ha
     have hay := congrArg Prod.snd ha
     have hbx := congrArg Prod.fst hb
     have hby := congrArg Prod.snd hb
-    simp only [Prod.fst_mk,Prod.snd_mk] at hax hay hbx hby
+    dsimp only at hax hay hbx hby
     apply Prod.ext <;> simp [hax,hay,hbx,hby]
 
 noncomputable def signedChartQProjection (p k : ℕ) :
