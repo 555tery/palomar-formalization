@@ -49,7 +49,7 @@ theorem signedScalarQProjection_scalarPull (p k : ℕ) [Fact p.Prime]
     convert scalarPushPull_periodic p k g i using 1
     funext c
     simp [Pi.sub_apply,Pi.smul_apply,nsmul_eq_mul,scalarPush,pushAll]
-  rw [← QuotientAddGroup.ker_mk'] at hper
+  rw [← QuotientAddGroup.ker_mk' (periodicFunctions (reduceRing p k).toAddMonoidHom)] at hper
   exact hper
 
 theorem signedScalarQ_saturation (p k : ℕ) [Fact p.Prime]

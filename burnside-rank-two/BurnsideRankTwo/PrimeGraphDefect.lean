@@ -72,9 +72,7 @@ theorem prime_graph_defect_vanishes (p : ℕ) [Fact p.Prime]
     e ∈ analyticRelationLattice (p^(0+1)) := by
   classical
   rw [prime_full_norm_eq_directionSum] at hx hy
-  let ζ : ℂ := Complex.exp (2 * Real.pi * Complex.I / (p^(0+1) : ℕ))
-  have hζ : IsPrimitiveRoot ζ (p^(0+1)) :=
-    Complex.isPrimitiveRoot_exp _ (pow_ne_zero _ (Fact.out : p.Prime).ne_zero)
+  have hζ := Complex.isPrimitiveRoot_exp (p^(0+1)) (pow_ne_zero _ (Fact.out : p.Prime).ne_zero)
   obtain ⟨r,hr,hproj⟩ := signed_graph_cycle_projection_of_primitive_norm p 0 hζ e he hx hy
   have hker : e-r ∈ (signedChartQProjection p 0).ker := by
     change signedChartQProjection p 0 (e-r)=0

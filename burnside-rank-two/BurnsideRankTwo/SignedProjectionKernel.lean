@@ -47,7 +47,7 @@ theorem signedScalarQProjection_ker (p k : ℕ) [Fact p.Prime] :
     change QuotientAddGroup.mk' (periodicFunctions (reduceRing p k).toAddMonoidHom)
       (cyclicFiberPush (chartLinear i) f)=0 at hi
     have hper : cyclicFiberPush (chartLinear i) f ∈ periodicFunctions (reduceRing p k).toAddMonoidHom := by
-      rw [← QuotientAddGroup.ker_mk']
+      rw [← QuotientAddGroup.ker_mk' (periodicFunctions (reduceRing p k).toAddMonoidHom)]
       exact hi
     change QuotientAddGroup.mk' (periodicFunctions (reducePlane p k))
       (subgroupAverage (directionLine i) f)=0
@@ -58,7 +58,7 @@ theorem signedScalarQProjection_ker (p k : ℕ) [Fact p.Prime] :
       have hz : reduceRing p k (directionCoord i t)=0 := by
         rw [directionCoord_commutes,show reducePlane p k t=0 from ht,map_zero]
       exact hper (directionCoord i a) (directionCoord i t) hz
-    rw [← QuotientAddGroup.ker_mk'] at hAvg
+    rw [← QuotientAddGroup.ker_mk' (periodicFunctions (reducePlane p k))] at hAvg
     exact hAvg
   · intro hf
     change signedScalarQProjection p k f=0
@@ -72,7 +72,7 @@ theorem signedScalarQProjection_ker (p k : ℕ) [Fact p.Prime] :
       obtain ⟨u,hu,rfl⟩ := directionCoord_lift_kernel p k i t ht
       rw [← map_add,pushAlong_average,pushAlong_average]
       exact average_invariant_other (directionCoord i).ker (reducePlane p k).ker f hf a u hu
-    rw [← QuotientAddGroup.ker_mk'] at hi
+    rw [← QuotientAddGroup.ker_mk' (periodicFunctions (reduceRing p k).toAddMonoidHom)] at hi
     exact hi
 
 #print axioms signedScalarQProjection_ker
