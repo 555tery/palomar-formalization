@@ -14,7 +14,7 @@ theorem power_trace_period_blocks {D : Type} [Group D] {d : ℕ}
     (P : Words d →* D) (w : Words d) (m q : ℕ) (t : D) :
     (trace P (w^(m*q))).cost t =
       ∑ j ∈ Finset.range q, (trace P (w^m)).cost (t*(P w)^(m*j)) := by
-  rw [← pow_mul]
+  rw [pow_mul]
   change C P (AddMonoidHom.id (Edges D d)) t ((w^m)^q) = _
   rw [cpow]
   apply Finset.sum_congr rfl
