@@ -31,78 +31,64 @@ theorem edgeCoordinates_inv_tree_shift (p l : ℕ) (hp : 0<p)
     (t : Grid l) (z : TreeChains (Grid l) ((0,0) : Vertices p)) :
     (edgeChainCoordinates p l hp).symm (cellShift t z,0,0) =
       coarseShift p l t ((edgeChainCoordinates p l hp).symm (z,0,0)) := by
+  let f : TreeChains (Grid l) ((0,0) : Vertices p) →+ Edges (Grid (p*l)) 2 :=
+    (edgeChainCoordinates p l hp).symm.toAddMonoidHom.comp ContractionAssembly.treeInsert
+  change f (cellShift t z) = coarseShift p l t (f z)
   induction z using FreeAbelianGroup.induction_on with
-  | zero => change (edgeChainCoordinates p l hp).symm (cellShift t 0,0,0) =
-      coarseShift p l t ((edgeChainCoordinates p l hp).symm 0)
-    rw [map_zero]; change (edgeChainCoordinates p l hp).symm 0 = _
-    simp
+  | zero => simp
   | of z =>
     obtain ⟨q,v⟩ := z
+    change (edgeChainCoordinates p l hp).symm ((cellShift t) (FreeAbelianGroup.of (q,v)),0,0) = coarseShift p l t ((edgeChainCoordinates p l hp).symm (FreeAbelianGroup.of (q,v),0,0))
     rw [cellShift,FreeAbelianGroup.map_of_apply,edgeChainCoordinates_inv_tree,
       edgeChainCoordinates_inv_tree]
     change FreeAbelianGroup.of (fineVertex p l (t*q) (treeEdge p v).1,(treeEdge p v).2) =
       shiftEdges (scaleEmbed p l t) (FreeAbelianGroup.of (fineVertex p l q (treeEdge p v).1,(treeEdge p v).2))
     rw [shiftEdges,FreeAbelianGroup.lift_apply_of,fineVertex_shift]
-  | neg z hz =>
-    rw [map_neg]
-    have he (x : TreeChains (Grid l) ((0,0) : Vertices p)) :
-        (-x,0,0) = -(x,0,0) := by rfl
-    rw [he,he,map_neg,map_neg,map_neg,hz]
-  | add z w hz hw =>
-    rw [map_add]
-    have he (x y : TreeChains (Grid l) ((0,0) : Vertices p)) :
-        (x+y,0,0) = (x,0,0)+(y,0,0) := by simp
-    rw [he,he,map_add,map_add,map_add,hz,hw]
+  | neg z hz => rw [map_neg,map_neg,map_neg,map_neg,hz]
+  | add z w hz hw => rw [map_add,map_add,map_add,map_add,hz,hw]
 
 theorem edgeCoordinates_inv_wrap_shift (p l : ℕ) (hp : 0<p)
     [NeZero p] [NeZero l] [NeZero (p*l)]
     (t : Grid l) (z : Edges (Grid l) 2) :
     (edgeChainCoordinates p l hp).symm (0,shiftEdges t z,0) =
       coarseShift p l t ((edgeChainCoordinates p l hp).symm (0,z,0)) := by
+  let f : Edges (Grid l) 2 →+ Edges (Grid (p*l)) 2 :=
+    (edgeChainCoordinates p l hp).symm.toAddMonoidHom.comp ContractionAssembly.coarseInsert
+  change f (shiftEdges t z) = coarseShift p l t (f z)
   induction z using FreeAbelianGroup.induction_on with
-  | zero => rw [map_zero]; change (edgeChainCoordinates p l hp).symm 0 = _
-    simp
+  | zero => simp
   | of z =>
     obtain ⟨q,i⟩ := z
+    change (edgeChainCoordinates p l hp).symm (0,(shiftEdges t) (FreeAbelianGroup.of (q,i)),0) = coarseShift p l t ((edgeChainCoordinates p l hp).symm (0,FreeAbelianGroup.of (q,i),0))
     rw [shiftEdges,FreeAbelianGroup.lift_apply_of,edgeChainCoordinates_inv_wrap,
       edgeChainCoordinates_inv_wrap]
     change FreeAbelianGroup.of (fineVertex p l (t*q) (distinguishedWrap p i).1,i) =
       shiftEdges (scaleEmbed p l t) (FreeAbelianGroup.of (fineVertex p l q (distinguishedWrap p i).1,i))
     rw [shiftEdges,FreeAbelianGroup.lift_apply_of,fineVertex_shift]
-  | neg z hz =>
-    rw [map_neg]
-    have he (x : Edges (Grid l) 2) : (0,-x,0) = -(0,x,0) := by rfl
-    rw [he,he,map_neg,map_neg,map_neg,hz]
-  | add z w hz hw =>
-    rw [map_add]
-    have he (x y : Edges (Grid l) 2) : (0,x+y,0) = (0,x,0)+(0,y,0) := by simp
-    rw [he,he,map_add,map_add,map_add,hz,hw]
+  | neg z hz => rw [map_neg,map_neg,map_neg,map_neg,hz]
+  | add z w hz hw => rw [map_add,map_add,map_add,map_add,hz,hw]
 
 theorem edgeCoordinates_inv_extra_shift (p l : ℕ) (hp : 0<p)
     [NeZero p] [NeZero l] [NeZero (p*l)]
     (t : Grid l) (z : FreeAbelianGroup (Grid l × ExtraEdge p)) :
     (edgeChainCoordinates p l hp).symm (0,0,cellShift t z) =
       coarseShift p l t ((edgeChainCoordinates p l hp).symm (0,0,z)) := by
+  let f : FreeAbelianGroup (Grid l × ExtraEdge p) →+ Edges (Grid (p*l)) 2 :=
+    (edgeChainCoordinates p l hp).symm.toAddMonoidHom.comp ContractionAssembly.extraInsert
+  change f (cellShift t z) = coarseShift p l t (f z)
   induction z using FreeAbelianGroup.induction_on with
-  | zero => rw [map_zero]; change (edgeChainCoordinates p l hp).symm 0 = _
-    simp
+  | zero => simp
   | of z =>
     obtain ⟨q,v⟩ := z
+    change (edgeChainCoordinates p l hp).symm (0,0,(cellShift t) (FreeAbelianGroup.of (q,v))) = coarseShift p l t ((edgeChainCoordinates p l hp).symm (0,0,FreeAbelianGroup.of (q,v)))
     rw [cellShift,FreeAbelianGroup.map_of_apply,edgeChainCoordinates_inv_extra,
       edgeChainCoordinates_inv_extra]
     change FreeAbelianGroup.of (fineVertex p l (t*q) v.val.1,v.val.2) =
       shiftEdges (scaleEmbed p l t) (FreeAbelianGroup.of (fineVertex p l q v.val.1,v.val.2))
     rw [shiftEdges,FreeAbelianGroup.lift_apply_of,fineVertex_shift]
-  | neg z hz =>
-    rw [map_neg]
-    have he (x : FreeAbelianGroup (Grid l × ExtraEdge p)) :
-        (0,0,-x) = -(0,0,x) := by rfl
-    rw [he,he,map_neg,map_neg,map_neg,hz]
-  | add z w hz hw =>
-    rw [map_add]
-    have he (x y : FreeAbelianGroup (Grid l × ExtraEdge p)) :
-        (0,0,x+y) = (0,0,x)+(0,0,y) := by simp
-    rw [he,he,map_add,map_add,map_add,hz,hw]
+  | neg z hz => rw [map_neg,map_neg,map_neg,map_neg,hz]
+  | add z w hz hw => rw [map_add,map_add,map_add,map_add,hz,hw]
+
 
 /-- Every variable of the residue-grid edge coordinate change carries the
 ordinary coarse translation action, including the p²−1 extra variables. -/
