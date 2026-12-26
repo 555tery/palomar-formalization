@@ -1,0 +1,22 @@
+name: Burnside cyclic quotient lemmas
+on:
+  push:
+    branches: [burnside-cyclic-quotient]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cyclic-quotient:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: burnside-rank-two
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: burnside-rank-two
+          auto-config: false
+          build: false
+      - run: lake exe cache get
+      - run: lake build BurnsideRankTwo.CyclicQuotient
