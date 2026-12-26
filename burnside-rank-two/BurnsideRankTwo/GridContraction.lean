@@ -109,7 +109,14 @@ theorem edgeLabel_endpoint (p l : ℕ) (hp : 1<p) [NeZero (p*l)]
     (a : Grid (p*l)) (i : Fin 2) :
     coarseVertex p l (a*gridProjection (p*l) (FreeGroup.of i)) =
       coarseVertex p l a*gridProjection l (edgeLabel p l a i) := by
-  fin_cases i
+  have hi : i=0 ∨ i=1 := by
+    by_cases h : i=0
+    · exact Or.inl h
+    · right
+      have hv : i.val ≠ 0 := fun hv => h (Fin.ext hv)
+      apply Fin.ext
+      omega
+  rcases hi with rfl|rfl
   · rw [gridProjection_x]
     simp only [edgeLabel, if_pos rfl]
     have he := coarseCoord_succ p l hp a.toAdd.1
@@ -145,7 +152,14 @@ theorem edgeLabel_block_shift (p l : ℕ) [NeZero (p*l)] (r s : ℕ)
     (a : Grid (p*l)) (i : Fin 2) :
     edgeLabel p l (Multiplicative.ofAdd (((p*r : ℕ) : ZMod (p*l)),((p*s : ℕ) : ZMod (p*l)))*a) i =
       edgeLabel p l a i := by
-  fin_cases i
+  have hi : i=0 ∨ i=1 := by
+    by_cases h : i=0
+    · exact Or.inl h
+    · right
+      have hv : i.val ≠ 0 := fun hv => h (Fin.ext hv)
+      apply Fin.ext
+      omega
+  rcases hi with rfl|rfl
   · simp only [edgeLabel, if_pos rfl]
     change (if residueVal p l ((p*r : ℕ)+a.toAdd.1)+1=p then _ else _) = _
     rw [residue_shift]

@@ -60,7 +60,14 @@ theorem treeEdge_ne_distinguishedWrap (p : ℕ) [NeZero p] (v : TreeIndex p) (i 
   have h1 := congrArg (fun e : ResidueEdges p => e.1.1.val) he
   have h2 := congrArg (fun e : ResidueEdges p => e.1.2.val) he
   have h3 := congrArg Prod.snd he
-  fin_cases i
+  have hi : i=0 ∨ i=1 := by
+    by_cases h : i=0
+    · exact Or.inl h
+    · right
+      have hv : i.val ≠ 0 := fun hv => h (Fin.ext hv)
+      apply Fin.ext
+      omega
+  rcases hi with rfl|rfl
   · by_cases hv : v.val.1.val=0
     · simp [treeEdge,hv,distinguishedWrap] at h3
     · simp [treeEdge,gridParent,distinguishedWrap,lastResidue,hv] at h1
@@ -103,8 +110,7 @@ theorem card_treeIndex (p : ℕ) [NeZero p] : Nat.card (TreeIndex p) = p*p-1 := 
 and the two distinguished coarse wrap edges are selected. -/
 theorem card_extraEdge (p : ℕ) [NeZero p] : Nat.card (ExtraEdge p) = p*p-1 := by
   have he := Nat.card_congr (edgePartition p)
-  rw [Nat.card_sum, Nat.card_sum, card_treeIndex, Nat.card_prod, Nat.card_prod,
-    Nat.card_fin, Nat.card_fin, Nat.card_fin, Nat.card_fin] at he
+  simp only [Nat.card_sum,card_treeIndex,Nat.card_prod,Nat.card_fin] at he
   have hp := NeZero.pos p
   have hpos : 0 < p*p := Nat.mul_pos hp hp
   omega
