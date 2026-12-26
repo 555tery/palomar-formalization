@@ -30,7 +30,11 @@ theorem full_grid_norm_cycle_lift (p k : ℕ) [Fact p.Prime]
         (Binary.coord (p^(k+1)) t) (Binary.coord (p^(k+1)) g) h ∈
           weightedNormLattice (p^k) (inflatedCyclicFamily p k Fact.out) := by
     have hexp (v : NormPlane p (k+1)) : (p^(k+1)) • v=0 := by
-      apply Prod.ext <;> simp [nsmul_eq_mul]
+      apply Prod.ext
+      · change (p^(k+1)) • v.1 = 0
+        rw [nsmul_eq_mul,ZMod.natCast_self,zero_mul]
+      · change (p^(k+1)) • v.2 = 0
+        rw [nsmul_eq_mul,ZMod.natCast_self,zero_mul]
     have hm : CoefficientNorm.cyclicNorm coefficientShift (p^(k+1))
         (Binary.coord (p^(k+1)) t) (Binary.coord (p^(k+1)) g) h ∈
           CoefficientNorm.normLattice coefficientShift (p^(k+1)) :=
