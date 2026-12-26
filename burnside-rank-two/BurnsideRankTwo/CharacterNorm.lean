@@ -40,7 +40,7 @@ theorem weighted_character_norm_eval {G K : Type*} [Group G] [Field K] [Decidabl
       if χ g = 1 then (n : K) else 0 := by
   rw [character_norm_eval χ g d hg]
   split_ifs
-  · exact_mod_cast (Nat.div_mul_cancel hdn)
+  · rw [← Nat.cast_mul, Nat.div_mul_cancel hdn]
   · simp
 
 end BurnsideRankTwo
