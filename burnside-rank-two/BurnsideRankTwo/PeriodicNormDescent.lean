@@ -58,7 +58,7 @@ theorem selected_primitive_sum_descends {ι κ : Type*} [Fintype ι] [Fintype κ
   classical
   rw [average_sum]
   simp_rw [selected_primitive_average_descends q H H' π K S p hmap hker hsel]
-  rw [← Finset.mul_sum, uniform_fiber_sum_int π p hfiber]
+  rw [← Finset.mul_sum, uniform_fiber_sum_int π p hfiber (fun j => lowerSelected H' S j (q a))]
   ring
 
 theorem periodic_weighted_correction_descends {ι κ : Type*} [Fintype ι] [Fintype κ]
