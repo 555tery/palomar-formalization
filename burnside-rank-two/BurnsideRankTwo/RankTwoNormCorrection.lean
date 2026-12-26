@@ -32,6 +32,7 @@ theorem deepestPlane_le_direction_sup (p k : ℕ) (hp : p.Prime)
     (hm : ¬ K ≤ directionLine i) :
     deepestPlane p k ≤ directionLine i ⊔ K := by
   classical
+  change ¬ ∀ v, v ∈ K → v ∈ directionLine i at hm
   push_neg at hm
   obtain ⟨v,hv,hn⟩ := hm
   rcases i with c | c
@@ -59,14 +60,10 @@ theorem rank_two_weighted_correction_of_trace (p k : ℕ) (hp : p.Prime)
     (htrace : (∑ i : Direction p k, subgroupIndicator (directionLine i)) =
       ((p^(k+1) : ℕ) : ℤ) • subgroupIndicator ⊥ + correction) :
     InvariantUnder (deepestPlane p k) (normCorrection (p^(k+1)) directionLine K) := by
-  apply weighted_correction_periodic (p^(k+1)) directionLine K (deepestPlane p k)
-    (pow_ne_zero _ hp.ne_zero) hdiv
-  · intro i
-    rw [direction_card, Nat.card_eq_fintype_card, ZMod.card]
-  · exact deepestPlane_le_two_directions p k hp
-  · exact deepestPlane_le_direction_sup p k hp · K
-  · exact correction
-  · exact hc
-  · exact htrace
+  refine weighted_correction_periodic (p^(k+1)) directionLine K (deepestPlane p k)
+    (pow_ne_zero _ hp.ne_zero) hdiv ?_ (deepestPlane_le_two_directions p k hp)
+    (fun i => deepestPlane_le_direction_sup p k hp i K) correction hc htrace
+  intro i
+  rw [direction_card, Nat.card_eq_fintype_card, ZMod.card]
 
 end BurnsideRankTwo
