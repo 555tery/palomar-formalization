@@ -32,7 +32,7 @@ theorem cyclotomic_factor_degree_lt (p k : ℕ) (hp : p.Prime) (P Q : ℤ[X])
     simpa using pow_pos hp.pos k
   · rw [hfactor, natDegree_mul (cyclotomic_ne_zero _ ℤ) hQ, cyclotomic_prime_power_degree p k hp] at hdeg
     have he : p^k*(p-1) + p^k = p^(k+1) := by
-      have h : (p-1).succ = p := by omega
+      have h : (p-1).succ = p := Nat.sub_add_cancel hp.one_le
       rw [← Nat.mul_succ, h, pow_succ]
     omega
 
@@ -41,7 +41,9 @@ theorem coeff_geom_shift_product (m p r j : ℕ) (hm : 0 < m) (hr : r < m) (hj :
     ((∑ i ∈ Finset.range p, X^(m*i)) * Q).coeff (r+m*j) = Q.coeff r := by
   classical
   rw [Finset.sum_mul]
-  simp only [finset_sum_coeff, coeff_X_pow_mul']
+  change (Polynomial.lcoeff ℤ (r+m*j)) (∑ i ∈ Finset.range p, X^(m*i)*Q) = Q.coeff r
+  rw [map_sum]
+  simp only [Polynomial.lcoeff_apply, coeff_X_pow_mul']
   rw [Finset.sum_eq_single j]
   · have hle : m*j ≤ r+m*j := by omega
     rw [if_pos hle]
@@ -93,7 +95,9 @@ theorem arrayPolynomial_natDegree_lt {m : ℕ} (hm : 0 < m) (f : Fin m → ℤ) 
   have he : (∑ i : Fin m, C (f i)*X^i.val).natDegree ≤ m-1 := by
     apply natDegree_sum_le_of_forall_le
     intro i _
-    exact natDegree_C_mul_X_pow_le.trans (by omega)
+    have he := (natDegree_mul_le (p := (C (f i) : ℤ[X])) (q := X^i.val))
+    simp only [natDegree_C,natDegree_X_pow,zero_add] at he
+    exact he.trans (by have hi := i.isLt; omega)
   omega
 
 theorem primePower_coeff_periodic_eval_zero {K : Type*} [Field K] [CharZero K]
@@ -119,7 +123,7 @@ theorem primePower_coeff_periodic_eval_zero {K : Type*} [Field K] [CharZero K]
         apply lt_of_le_of_lt natDegree_mul_le
         rw [cyclotomic_prime_power_degree p k hp]
         have he : p^k*(p-1)+p^k = p^(k+1) := by
-          have h : (p-1).succ = p := by omega
+          have h : (p-1).succ = p := Nat.sub_add_cancel hp.one_le
           rw [← Nat.mul_succ, h, pow_succ]
         omega
       exact (coeff_eq_zero_of_natDegree_lt (hdeg.trans_le (Nat.le_of_not_gt ht))).trans
