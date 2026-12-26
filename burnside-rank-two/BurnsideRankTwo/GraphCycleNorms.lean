@@ -49,7 +49,8 @@ theorem normCycleLattice_as_edges (p : Words d →* D) (n : ℕ) :
   apply le_antisymm
   · rw [AddSubgroup.map_le_iff_le_comap,CoefficientNorm.normLattice,AddSubgroup.closure_le]
     rintro _ ⟨t,g,x,rfl⟩
-    change (CoefficientNorm.cyclicNorm (shiftCycle p) n t g x).val ∈ _
+    change (CoefficientNorm.cyclicNorm (shiftCycle p) n t g x).val ∈
+      AddSubgroup.closure (allNormCycles p n)
     rw [subtype_cyclicNorm]
     exact AddSubgroup.subset_closure ⟨t,g,x.val,x.property,rfl⟩
   · rw [AddSubgroup.closure_le]
@@ -72,13 +73,13 @@ theorem powerCycleLattice_as_edges (p : Words d →* D) (n : ℕ)
     (hexp : ∀ g : D, g^n=1) :
     (powerCycleLattice p n hexp).map (edgeBoundary p).ker.subtype =
       AddSubgroup.closure (Set.range fun z : D × Words d => (trace p (z.2^n)).cost z.1) := by
-  rw [powerCycleLattice,AddSubgroup.map_closure]
-  congr 1
-  ext x
-  constructor
-  · rintro ⟨_,⟨z,rfl⟩,rfl⟩
-    exact ⟨z,rfl⟩
-  · rintro ⟨z,rfl⟩
-    exact ⟨_,⟨z,rfl⟩,rfl⟩
+  apply le_antisymm
+  · rw [AddSubgroup.map_le_iff_le_comap,powerCycleLattice,AddSubgroup.closure_le]
+    rintro _ ⟨z,rfl⟩
+    exact AddSubgroup.subset_closure ⟨z,rfl⟩
+  · rw [AddSubgroup.closure_le]
+    rintro _ ⟨z,rfl⟩
+    refine ⟨⟨(trace p (z.2^n)).cost z.1,power_boundary p n hexp z.1 z.2⟩,?_,rfl⟩
+    exact AddSubgroup.subset_closure ⟨z,rfl⟩
 
 end BurnsideRankTwo

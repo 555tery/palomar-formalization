@@ -23,7 +23,7 @@ theorem vertexChainCoordinates_fst (p l : ℕ) (hp : 0<p)
       deletedFine,FreeAbelianGroup.lift_apply_of]
   | neg z hz =>
     rw [map_neg,map_neg]
-    change -(vertexChainCoordinates p l hp z).1 = _
+    change -(vertexChainCoordinates p l hp (FreeAbelianGroup.of z)).1 = _
     rw [hz]
   | add z t hz ht =>
     rw [map_add,map_add]
@@ -41,9 +41,10 @@ theorem vertexChainCoordinates_snd (p l : ℕ) (hp : 0<p)
       (FreeAbelianGroup.of a))).2 = _
     rw [FreeAbelianGroup.map_of_apply,vertexCoordinates_basis,
       contractVertices,FreeAbelianGroup.lift_apply_of]
+    rfl
   | neg z hz =>
     rw [map_neg,map_neg]
-    change -(vertexChainCoordinates p l hp z).2 = _
+    change -(vertexChainCoordinates p l hp (FreeAbelianGroup.of z)).2 = _
     rw [hz]
   | add z t hz ht =>
     rw [map_add,map_add]
@@ -54,18 +55,19 @@ theorem edgeChainCoordinates_symm_tree (p l : ℕ) (hp : 0<p)
     [NeZero p] [NeZero l] [NeZero (p*l)]
     (z : TreeChains (Grid l) ((0,0) : Vertices p)) :
     (edgeChainCoordinates p l hp).symm (z,0,0) = treeEmbed p l z := by
+  let f : TreeChains (Grid l) ((0,0) : Vertices p) →+ Edges (Grid (p*l)) 2 :=
+    (edgeChainCoordinates p l hp).symm.toAddMonoidHom.comp ContractionAssembly.treeInsert
+  change f z = treeEmbed p l z
   induction z using FreeAbelianGroup.induction_on with
-  | zero => change (edgeChainCoordinates p l hp).symm 0 = treeEmbed p l 0; simp
+  | zero => simp
   | of z =>
     obtain ⟨q,v⟩ := z
+    change (edgeChainCoordinates p l hp).symm (FreeAbelianGroup.of (q,v),0,0) =
+      treeEmbed p l (FreeAbelianGroup.of (q,v))
     rw [edgeChainCoordinates_inv_tree,treeEmbed,FreeAbelianGroup.lift_apply_of]
     rfl
-  | neg z hz =>
-    have he : (-z,0,0) = -(z,0,0) := by rfl
-    rw [he,map_neg,map_neg,hz]
-  | add z t hz ht =>
-    have he : (z+t,0,0)=(z,0,0)+(t,0,0) := by simp
-    rw [he,map_add,map_add,hz,ht]
+  | neg z hz => rw [map_neg,map_neg,hz]
+  | add z t hz ht => rw [map_add,map_add,hz,ht]
 
 def wrapEmbed (p l : ℕ) [NeZero p] : Edges (Grid l) 2 →+ Edges (Grid (p*l)) 2 :=
   FreeAbelianGroup.lift fun z => FreeAbelianGroup.of
@@ -74,18 +76,19 @@ def wrapEmbed (p l : ℕ) [NeZero p] : Edges (Grid l) 2 →+ Edges (Grid (p*l)) 
 theorem edgeChainCoordinates_symm_wrap (p l : ℕ) (hp : 0<p)
     [NeZero p] [NeZero l] [NeZero (p*l)] (z : Edges (Grid l) 2) :
     (edgeChainCoordinates p l hp).symm (0,z,0) = wrapEmbed p l z := by
+  let f : Edges (Grid l) 2 →+ Edges (Grid (p*l)) 2 :=
+    (edgeChainCoordinates p l hp).symm.toAddMonoidHom.comp ContractionAssembly.coarseInsert
+  change f z = wrapEmbed p l z
   induction z using FreeAbelianGroup.induction_on with
-  | zero => change (edgeChainCoordinates p l hp).symm 0 = wrapEmbed p l 0; simp
+  | zero => simp
   | of z =>
     obtain ⟨q,i⟩ := z
+    change (edgeChainCoordinates p l hp).symm (0,FreeAbelianGroup.of (q,i),0) =
+      wrapEmbed p l (FreeAbelianGroup.of (q,i))
     rw [edgeChainCoordinates_inv_wrap,wrapEmbed,FreeAbelianGroup.lift_apply_of]
     rfl
-  | neg z hz =>
-    have he : (0,-z,0) = -(0,z,0) := by rfl
-    rw [he,map_neg,map_neg,hz]
-  | add z t hz ht =>
-    have he : (0,z+t,0)=(0,z,0)+(0,t,0) := by simp
-    rw [he,map_add,map_add,hz,ht]
+  | neg z hz => rw [map_neg,map_neg,hz]
+  | add z t hz ht => rw [map_add,map_add,hz,ht]
 
 theorem fineVertex_wrapLabel (p l : ℕ) [NeZero p] (q : Grid l) (i : Fin 2) :
     edgeLabel p l (fineVertex p l q (distinguishedWrap p i).1) i = FreeGroup.of i := by
@@ -143,7 +146,8 @@ noncomputable def actualCycleEquiv (p l : ℕ) (hp : 1<p)
   · intro t
     rw [edgeChainCoordinates_symm_tree,gridContract,treeEmbed_contract_zero]
   · intro c
-    rw [edgeChainCoordinates_symm_wrap,wrapEmbed_contract]
+    rw [edgeChainCoordinates_symm_wrap]
+    exact wrapEmbed_contract p l hp0 c
   · intro z
     rw [vertexChainCoordinates_snd,← contract_boundary (gridProjection (p*l))
       (gridProjection l) (coarseVertex p l) (edgeLabel p l) (edgeLabel_endpoint p l hp)]
