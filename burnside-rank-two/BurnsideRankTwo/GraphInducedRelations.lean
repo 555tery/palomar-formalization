@@ -32,7 +32,7 @@ theorem gridNormCycles_as_edges (n : ℕ) :
       (edgeBoundary (gridProjection n)).ker.subtype = normLattice n :=
   normCycleLattice_as_edges (gridProjection n) n
 
-def transportedPowers (p l : ℕ) (hp : 1<p)
+noncomputable def transportedPowers (p l : ℕ) (hp : 1<p)
     [NeZero p] [NeZero l] [NeZero (p*l)] :
     AddSubgroup ((edgeBoundary (gridProjection l)).ker × FreeAbelianGroup (Grid l × ExtraEdge p)) :=
   (gridPowerCycles (p*l)).map (actualCycleEquiv p l hp).toAddMonoidHom
@@ -60,9 +60,9 @@ theorem transportedPowers_extra (p l : ℕ) (hp : 1<p)
     change (edgeChainCoordinates p l (by omega) (coarseShift p l t y)).2.2 =
       cellShift t (edgeChainCoordinates p l (by omega) y).2.2
     rw [edgeCoordinates_shift]
-    rfl
   have hm := CoefficientNorm.normLattice_map_le (coarseShift p l) cellShift f hf l
     ⟨x.val,hn,rfl⟩
+  change (actualCycleEquiv p l hp x).2 ∈ extraNorm p l
   rw [actualCycleEquiv_extra]
   exact hm
 
@@ -130,8 +130,10 @@ theorem fineInducedRelations_index (p l : ℕ) (hp : 1<p)
     [NeZero p] [NeZero l] [NeZero (p*l)] :
     (fineInducedRelations p l).index =
       (gridLowerRelations l).index * (extraNorm p l).index := by
-  rw [← AddSubgroup.index_map_equiv (fineInducedRelations p l) (actualCycleEquiv p l hp),
-    fineInducedRelations_split p l hp,AddSubgroup.index_prod]
+  calc
+    _ = ((fineInducedRelations p l).map (actualCycleEquiv p l hp).toAddMonoidHom).index :=
+      (AddSubgroup.index_map_equiv _ _).symm
+    _ = _ := by rw [fineInducedRelations_split p l hp,AddSubgroup.index_prod]
 
 #print axioms fineInducedRelations_split
 end ChainCoordinates
