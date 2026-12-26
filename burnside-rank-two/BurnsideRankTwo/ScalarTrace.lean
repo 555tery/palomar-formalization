@@ -2,6 +2,7 @@ module
 
 public import BurnsideRankTwo.IncidenceTrace
 public import BurnsideRankTwo.RankTwoNormCorrection
+public import BurnsideRankTwo.AverageTopMap
 
 @[expose] public section
 
@@ -40,5 +41,19 @@ theorem rank_two_weighted_correction_periodic (p k : ℕ) [Fact p.Prime]
     (traceResidual_periodic p k) (rank_two_trace_identity p k)
 
 #print axioms rank_two_weighted_correction_periodic
+
+theorem rank_two_projectedAverages_ker (p k : ℕ) [Fact p.Prime] :
+    (projectedAverages (reducePlane p k) (directionLine (R := ZMod (p^(k+1))))).ker =
+      periodicFunctions (reducePlane p k) := by
+  classical
+  have hc : InvariantUnder (reducePlane p k).ker (traceResidual p k) := by
+    rw [← deepestPlane_eq_ker p k Fact.out]
+    exact traceResidual_periodic p k
+  exact projectedAverages_ker (reducePlane p k) directionLine
+    ((p^(k+1) : ℕ) : ℤ)
+    (by exact_mod_cast pow_ne_zero (k+1) (Fact.out : p.Prime).ne_zero)
+    (traceResidual p k) hc (rank_two_trace_identity p k)
+
+#print axioms rank_two_projectedAverages_ker
 
 end BurnsideRankTwo
