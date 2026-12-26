@@ -17,6 +17,19 @@ noncomputable def chartIndex (i : Chart n) (g : Binary.A n) : ZMod n :=
   | Sum.inl c => -c*(Binary.xy g).1+(Binary.xy g).2
   | Sum.inr c => (Binary.xy g).1-c.val*(Binary.xy g).2
 
+def chartLinear (i : Chart n) (v : ZMod n × ZMod n) : ZMod n :=
+  match i with
+  | Sum.inl c => -c*v.1+v.2
+  | Sum.inr c => v.1-c.val*v.2
+
+theorem chartIndex_via_coordinates (i : Chart n) (g : Binary.A n) :
+    chartIndex i g = chartLinear i (Binary.xy g) := by
+  rcases i with c|c <;> rfl
+
+theorem chartIndex_via_negative_coords (i : Chart n) (g : Binary.A n) :
+    chartIndex i g = -chartLinear i (-Binary.xy g) := by
+  rcases i with c|c <;> simp [chartIndex,chartLinear] <;> ring
+
 theorem chartIndex_mul (i : Chart n) (g h : Binary.A n) :
     chartIndex i (g*h) = chartIndex i g + chartIndex i h := by
   rcases i with c|c <;> simp [chartIndex, Binary.xy_mul, mul_add] <;> ring
