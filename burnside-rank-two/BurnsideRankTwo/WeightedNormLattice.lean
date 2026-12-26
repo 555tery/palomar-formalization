@@ -54,12 +54,12 @@ theorem cosetNorm_as_translate (K : AddSubgroup A) (a : A) :
     cosetNorm K (QuotientAddGroup.mk' K a) = translateArray (-a) (subgroupIndicator K) := by
   classical
   funext x
+  have hk : x + -a ∈ K ↔ QuotientAddGroup.mk' K (x + -a) = 0 := by
+    change x + -a ∈ K ↔ x + -a ∈ (QuotientAddGroup.mk' K).ker
+    rw [QuotientAddGroup.ker_mk' K]
   have he : QuotientAddGroup.mk' K x = QuotientAddGroup.mk' K a ↔ x + -a ∈ K := by
-    rw [← QuotientAddGroup.ker_mk' K]
-    change QuotientAddGroup.mk' K x = QuotientAddGroup.mk' K a ↔
-      QuotientAddGroup.mk' K (x + -a) = 0
-    rw [map_add,map_neg,← sub_eq_add_neg,sub_eq_zero]
-  simp [cosetNorm,fiberIndicator,subgroupIndicator,translateArray,he]
+    rw [hk,map_add,map_neg,← sub_eq_add_neg,sub_eq_zero]
+  simp only [cosetNorm,fiberIndicator,subgroupIndicator,translateArray,he]
 
 theorem primitiveLattice_le_weightedNormLattice {ι : Type*} [Fintype ι]
     (H : ι → AddSubgroup A) (n : ℕ) (S : Set (AddSubgroup A))
