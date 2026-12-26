@@ -142,7 +142,8 @@ theorem analyticRelationLattice_le_coefficient_norm (n : ℕ) [NeZero n] :
       CoefficientNorm.normLattice (shiftEdges (D:=Binary.A n) (d:=2)) n := by
   rw [analyticRelationLattice,AddSubgroup.closure_le]
   rintro _ (⟨⟨t,g⟩,rfl⟩ | ⟨t,g,c,hc,rfl⟩)
-  · rw [power_trace_as_norm]
+  · change (trace (Binary.P n) ((Binary.secW g)^n)).cost t ∈ _
+    rw [power_trace_as_norm]
     exact AddSubgroup.subset_closure ⟨t,Binary.P n (Binary.secW g),
       (trace (Binary.P n) (Binary.secW g)).cost 1,rfl⟩
   · exact AddSubgroup.subset_closure ⟨t,g,c,rfl⟩
@@ -171,7 +172,10 @@ theorem coarseIntersection_le_gridLowerRelations_of_binary_defect (n : ℕ) [NeZ
       (analyticCycleLattice n).map (edgeRelabel (binaryGridMulEquiv n) 2).toAddMonoidHom from
         by rw [binary_analyticCycleLattice_map_grid]; exact hc)
   have hnorm := (grid_signedEdge_norm_mem_iff n z.val).mp hz
-  rw [← hzval,gridSignedEdgeArray_relabel] at hnorm
+  rw [← hzval] at hnorm
+  change (gridSignedEdgeArray n (edgeRelabel (binaryGridMulEquiv n) 2 e)).1 ∈ _ ∧
+    (gridSignedEdgeArray n (edgeRelabel (binaryGridMulEquiv n) 2 e)).2 ∈ _ at hnorm
+  rw [gridSignedEdgeArray_relabel] at hnorm
   have hr := hdefect e he hnorm.1 hnorm.2
   have hh : z.val ∈ (analyticRelationLattice n).map
       (edgeRelabel (binaryGridMulEquiv n) 2).toAddMonoidHom := ⟨e,hr,hzval⟩
