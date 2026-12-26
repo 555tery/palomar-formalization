@@ -75,9 +75,11 @@ theorem treeEdge_ne_distinguishedWrap (p : ℕ) [NeZero p] (v : TreeIndex p) (i 
       have := NeZero.pos p
       omega
   · by_cases hv : v.val.1.val=0
-    · simp [treeEdge,gridParent,distinguishedWrap,lastResidue,hv] at h2
-      have := v.val.2.isLt
-      have := NeZero.pos p
+    · change (gridParent p v.val).2.val = (distinguishedWrap p 1).1.2.val at h2
+      rw [gridParent,if_pos hv,distinguishedWrap,if_neg (by decide : (1 : Fin 2) ≠ 0)] at h2
+      change v.val.2.val-1 = p-1 at h2
+      have hv2 := v.val.2.isLt
+      have hp := NeZero.pos p
       omega
     · simp [treeEdge,hv,distinguishedWrap] at h3
 

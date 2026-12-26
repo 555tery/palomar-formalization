@@ -118,7 +118,7 @@ theorem edgeLabel_endpoint (p l : ℕ) (hp : 1<p) [NeZero (p*l)]
       omega
   rcases hi with rfl|rfl
   · rw [gridProjection_x]
-    simp only [edgeLabel, if_pos rfl]
+    simp only [edgeLabel, if_pos rfl, ite_true]
     have he := coarseCoord_succ p l hp a.toAdd.1
     by_cases h : residueVal p l a.toAdd.1+1=p
     · rw [if_pos h, gridProjection_x]
@@ -160,7 +160,7 @@ theorem edgeLabel_block_shift (p l : ℕ) [NeZero (p*l)] (r s : ℕ)
       apply Fin.ext
       omega
   rcases hi with rfl|rfl
-  · simp only [edgeLabel, if_pos rfl]
+  · simp only [edgeLabel, if_pos rfl, ite_true]
     change (if residueVal p l ((p*r : ℕ)+a.toAdd.1)+1=p then _ else _) = _
     rw [residue_shift]
   · simp only [edgeLabel, if_neg (by decide : (1 : Fin 2) ≠ 0)]
