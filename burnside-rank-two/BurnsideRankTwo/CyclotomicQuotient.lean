@@ -52,11 +52,14 @@ theorem cyclic_period_iff_periodicFunctions (p k : ℕ) (hp : p.Prime)
   constructor
   · intro h x t ht
     obtain ⟨a,ha⟩ := reduceRing_zero_multiple p k hp t ht
+    have hiter : ∀ b : ℕ, f (x + (b : ZMod (p^(k+1))) * ((p^k : ℕ) : ZMod (p^(k+1)))) = f x := by
+      intro b
+      induction b with
+      | zero => simp
+      | succ b ih =>
+        rw [Nat.cast_succ,add_mul,one_mul,← add_assoc,h,ih]
     rw [ha]
-    induction a with
-    | zero => simp
-    | succ a ih =>
-      rw [Nat.cast_succ,add_mul,one_mul,← add_assoc,h,ih]
+    exact hiter a
   · intro h x
     exact h x _ (reduceRing_power p k)
 
