@@ -60,11 +60,16 @@ theorem scalar_index_zero (p : ℕ) : scalarIndex p 0 = 1 := by
 
 theorem scalar_index_one (p : ℕ) [Fact p.Prime] :
   scalarIndex p 1 = p^(p*(p-1)/2) := by
-  have he : weightedNormLattice p (cyclicNormFamily (ZMod p × ZMod p)) =
-      directionSum (directionLine (R := ZMod p)) := by
-    simpa only [NormPlane,zero_add,pow_one] using prime_full_norm_eq_directionSum p
-  simp only [scalarIndex,NormPlane,pow_one]
-  rw [he, ← primeLineLattice_eq_directionSum p, primeLineLattice_index]
+  let n := p^(0+1)
+  have hn : n = p := by simp [n]
+  have hnprime : n.Prime := by rw [hn]; exact Fact.out
+  letI : Fact n.Prime := ⟨hnprime⟩
+  have he : weightedNormLattice n (cyclicNormFamily (ZMod n × ZMod n)) =
+      directionSum (directionLine (R := ZMod n)) := by
+    exact prime_full_norm_eq_directionSum p
+  change (weightedNormLattice n (cyclicNormFamily (ZMod n × ZMod n))).index =
+    p^(p*(p-1)/2)
+  rw [he, ← primeLineLattice_eq_directionSum n, primeLineLattice_index n,hn]
 
 #print axioms scalar_index_factor
 #print axioms scalar_index_one
