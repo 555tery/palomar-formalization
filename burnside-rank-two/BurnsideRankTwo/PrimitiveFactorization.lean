@@ -36,13 +36,11 @@ theorem primitive_factorization (p k : ℕ) [Fact p.Prime] (h : NormPlane p (k+1
         exact @Subsingleton.elim (ZMod 1) inferInstance x 0
       have hy0 : y=0 := by
         change (y : ZMod 1)=0
-        exact Subsingleton.elim _ _
+        exact @Subsingleton.elim (ZMod 1) inferInstance y 0
       have h0 : h=0 := by
-        apply Prod.ext
-        · rw [← hx,hx0]
-          simpa using inflate_natCast p 0 0
-        · rw [← hy,hy0]
-          simpa using inflate_natCast p 0 0
+        have hh : h=inflateNormPlane p 0 hp (x,y) := Prod.ext hx.symm hy.symm
+        have hz : ((x,y) : NormPlane p 0)=0 := Prod.ext hx0 hy0
+        rw [hh,hz,map_zero]
       exact ⟨(1,0),0,Or.inl isUnit_one,by simpa using h0⟩
   | succ k ih =>
     by_cases hu : IsUnit h.1 ∨ IsUnit h.2
