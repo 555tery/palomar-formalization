@@ -20,6 +20,9 @@ def charVertexEval (χ : D →* R) : FreeAbelianGroup D →+ R :=
 
 def pairScale (a : R) (v : R × R) : R × R := (a*v.1,a*v.2)
 
+theorem pairScale_zero (v : R×R) : pairScale 0 v = 0 := by
+  apply Prod.ext <;> simp [pairScale]
+
 theorem char_boundary_eval (p : Words 2 →* D) (χ : D →* R) (e : Edges D 2) :
     charVertexEval χ (edgeBoundary p e) =
       (χ (p (FreeGroup.of 0)) - 1) * (charEdgeEval χ e).1 +

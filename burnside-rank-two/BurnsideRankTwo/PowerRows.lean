@@ -25,6 +25,20 @@ theorem power_trace_as_norm (p : Words d →* D) (w : Words d) (n : ℕ) (t : D)
   rw [cpow]
   simp [C, translatedNorm_sum_apply, shift_trace]
 
+theorem power_trace_difference (p : Words d →* D) (u w : Words d)
+    (h : p u = p w) (n : ℕ) (t : D) :
+    (trace p (u^n)).cost t - (trace p (w^n)).cost t =
+      translatedNorm t (p u) n ((trace p u).cost 1 - (trace p w).cost 1) := by
+  rw [power_trace_as_norm, power_trace_as_norm, ← h, map_sub]
+
+theorem trace_difference_cycle (p : Words d →* D) (u w : Words d)
+    (h : p u = p w) :
+    (trace p u).cost 1 - (trace p w).cost 1 ∈ (edgeBoundary p).ker := by
+  change edgeBoundary p ((trace p u).cost 1 - (trace p w).cost 1) = 0
+  rw [map_sub]
+  change C p (edgeBoundary p) 1 u - C p (edgeBoundary p) 1 w = 0
+  rw [trace_boundary, trace_boundary, h, sub_self]
+
 theorem all_power_rows_mem (p : Words d →* D) (s : D → Words d)
     (hs : ∀ a, p (s a) = a) (n : ℕ) (w : Words d) (t : D) :
     (trace p (w^n)).cost t ∈ cycleRelations p s n := by

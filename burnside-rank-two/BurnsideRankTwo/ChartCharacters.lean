@@ -56,7 +56,7 @@ noncomputable def chartChar {ζ : R} (hζ : ζ^n=1) (i : Chart n) : Binary.A n �
 def chartWord (i : Chart n) : Words 2 :=
   match i with
   | Sum.inl c => FreeGroup.of 0 * (FreeGroup.of 1)^c.val
-  | Sum.inr c => FreeGroup.of 1 * (FreeGroup.of 0)^c.val
+  | Sum.inr c => FreeGroup.of 1 * (FreeGroup.of 0)^c.val.val
 
 def chartVector (i : Chart n) : ZMod n × ZMod n :=
   match i with

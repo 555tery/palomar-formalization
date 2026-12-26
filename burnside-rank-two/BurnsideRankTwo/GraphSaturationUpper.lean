@@ -59,7 +59,8 @@ theorem charPower_in_scaledKernel (p : Words 2 →* D) (χ : D →* R) (n : ℕ)
     change pairScale (n : R) (pairScale (χ t) (C p (charEdgeEval χ) 1 w)) = _
     apply Prod.ext <;> simp [pairScale] <;> ring
   · rw [if_neg hw, mul_zero]
-    simpa [pairScale] using (scaledCharKernel p χ n).zero_mem
+    rw [pairScale_zero]
+    exact (scaledCharKernel p χ n).zero_mem
 
 theorem charNorm_in_scaledKernel (p : Words 2 →* D) (χ : D →* R) (n : ℕ)
     (hexp : ∀ g : D, g^n=1) (t g : D) (e : Edges D 2) (he : e ∈ (edgeBoundary p).ker) :
@@ -74,7 +75,8 @@ theorem charNorm_in_scaledKernel (p : Words 2 →* D) (χ : D →* R) (n : ℕ)
     change pairScale (n : R) (pairScale (χ t) (charEdgeEval χ e)) = _
     apply Prod.ext <;> simp [pairScale] <;> ring
   · rw [if_neg hw,mul_zero]
-    simpa [pairScale] using (scaledCharKernel p χ n).zero_mem
+    rw [pairScale_zero]
+    exact (scaledCharKernel p χ n).zero_mem
 
 theorem charRelation_in_scaledKernel (p : Words 2 →* D) (s : D → Words 2)
     (hs : ∀ a, p (s a)=a) (χ : D →* R) (n : ℕ) (hexp : ∀ g : D, g^n=1)
