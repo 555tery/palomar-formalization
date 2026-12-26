@@ -74,10 +74,20 @@ def cyclicQuotientDifference {B : Type*} [AddCommGroup B]
 theorem cyclicQuotientDifference_injective {B : Type*} [AddCommGroup B]
     (n : ℕ) [NeZero n] (q : ZMod n →+ B) :
     Function.Injective (cyclicQuotientDifference n q) := by
-  unfold cyclicQuotientDifference
-  rw [QuotientAddGroup.map_injective_iff]
-  intro f hf
-  exact cyclicDifference_detects n q f hf
+  intro x y he
+  obtain ⟨f,rfl⟩ := QuotientAddGroup.mk'_surjective (periodicFunctions q) x
+  obtain ⟨g,rfl⟩ := QuotientAddGroup.mk'_surjective (periodicFunctions q) y
+  change QuotientAddGroup.mk' (periodicFunctions q) (cyclicDifference n f)=
+    QuotientAddGroup.mk' (periodicFunctions q) (cyclicDifference n g) at he
+  have hc : cyclicDifference n (f-g) ∈ periodicFunctions q := by
+    rw [← QuotientAddGroup.ker_mk']
+    change QuotientAddGroup.mk' (periodicFunctions q) (cyclicDifference n (f-g))=0
+    rw [map_sub,map_sub,he,sub_self]
+  have hg := cyclicDifference_detects n q (f-g) hc
+  rw [← QuotientAddGroup.ker_mk'] at hg
+  change QuotientAddGroup.mk' (periodicFunctions q) (f-g)=0 at hg
+  rw [map_sub] at hg
+  exact sub_eq_zero.mp hg
 
 def cyclicAugmentation (n : ℕ) [NeZero n] : (ZMod n → ℤ) →+ ℤ where
   toFun f := ∑ x : ZMod n, f x
