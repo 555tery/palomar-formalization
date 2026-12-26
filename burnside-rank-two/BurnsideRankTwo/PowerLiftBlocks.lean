@@ -1,7 +1,7 @@
 module
 
 public import BurnsideRankTwo.PowerRows
-public import BurnsideRankTwo.AnalyticPresentation
+public import BurnsideRankTwo.PeriodicLiftNorm
 
 @[expose] public section
 
@@ -40,6 +40,28 @@ theorem power_trace_finite_orbits_mem (n : ℕ) [NeZero n]
   apply AddSubgroup.sum_mem
   intro t ht
   exact power_trace_period_blocks_mem n m q hn w t
+
+/-- If the pullback of a lower power chain is partitioned into complete
+upper displacement orbits, each orbit is an actual upper power relation.
+The separate geometric fibre-partition identity is not assumed elsewhere. -/
+theorem power_pullback_mem_of_orbit_partition (n m q : ℕ)
+    [NeZero n] [NeZero m] (hn : m*q=n) (w : Words 2) (b : Binary.A m)
+    (π : (ZMod n × ZMod n) → (ZMod m × ZMod m))
+    (T : Finset (Binary.A n))
+    (hpartition :
+      gridEdgePullback π (binaryEdgeArray m ((trace (Binary.P m) (w^m)).cost b)) =
+        ∑ t ∈ T, ∑ j ∈ Finset.range q,
+          binaryEdgeArray n ((trace (Binary.P n) (w^m)).cost
+            (t*((Binary.P n) w)^(m*j)))) :
+    gridEdgePullback π (binaryEdgeArray m ((trace (Binary.P m) (w^m)).cost b)) ∈
+      (analyticRelationLattice n).map (binaryEdgeArray n).toAddMonoidHom := by
+  rw [hpartition]
+  refine ⟨∑ t ∈ T, ∑ j ∈ Finset.range q,
+    (trace (Binary.P n) (w^m)).cost (t*((Binary.P n) w)^(m*j)),
+      power_trace_finite_orbits_mem n m q hn w T, ?_⟩
+  simp
+
+#print axioms power_pullback_mem_of_orbit_partition
 
 #print axioms power_trace_finite_orbits_mem
 
