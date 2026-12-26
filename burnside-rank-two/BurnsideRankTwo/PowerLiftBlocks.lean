@@ -67,6 +67,27 @@ theorem gridEdgePullback_shift_norm {A B : Type*}
 #print axioms gridEdgePullback_shift_pair
 #print axioms gridEdgePullback_shift_norm
 
+/-- On actual x/y edge generators, pullback is the sum of edge deltas
+over the covering fibre. -/
+theorem gridEdgePullback_basis_x (n m : ℕ) [NeZero n] [NeZero m]
+    (π : (ZMod n × ZMod n) → (ZMod m × ZMod m))
+    (b : Binary.A m) :
+    (gridEdgePullback π (binaryEdgeArray m (FreeAbelianGroup.of (b,(0 : Fin 2))))).1 =
+      ∑ a : ZMod n × ZMod n, if π a = binaryNegGrid m b then intPointDelta a else 0 := by
+  rw [binaryEdgeArray_basis_x]
+  exact grid_delta_pullback π (binaryNegGrid m b)
+
+theorem gridEdgePullback_basis_y (n m : ℕ) [NeZero n] [NeZero m]
+    (π : (ZMod n × ZMod n) → (ZMod m × ZMod m))
+    (b : Binary.A m) :
+    (gridEdgePullback π (binaryEdgeArray m (FreeAbelianGroup.of (b,(1 : Fin 2))))).2 =
+      ∑ a : ZMod n × ZMod n, if π a = binaryNegGrid m b then intPointDelta a else 0 := by
+  rw [binaryEdgeArray_basis_y]
+  exact grid_delta_pullback π (binaryNegGrid m b)
+
+#print axioms gridEdgePullback_basis_x
+#print axioms gridEdgePullback_basis_y
+
 /-- Exact power-chain pullback, reduced to the pullback of its one-word
 path. The compatibility equations are the two torus reduction identities. -/
 theorem lower_power_pullback_as_norm (n m : ℕ) [NeZero n] [NeZero m]
