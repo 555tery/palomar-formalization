@@ -1,0 +1,22 @@
+name: Norm index CI
+on:
+  push:
+    branches: [burnside-rank-two-norm-index]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: burnside-rank-two
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: burnside-rank-two
+          auto-config: false
+          build: false
+      - run: lake exe cache get
+      - run: lake build BurnsideRankTwo.CosetBlockNormIndex
