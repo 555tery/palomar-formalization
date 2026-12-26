@@ -51,9 +51,10 @@ theorem scalarPull_constant (p k : ℕ) [Fact p.Prime] (g : ScalarDirectionArray
   apply Finset.sum_congr rfl
   intro i _
   apply hg
-  apply Prod.ext rfl
-  change reduceRing p k (directionCoord i x) = reduceRing p k (directionCoord i y)
-  rw [directionCoord_commutes,directionCoord_commutes,he]
+  change (i,reduceRing p k (directionCoord i x)) = (i,reduceRing p k (directionCoord i y))
+  apply Prod.ext
+  · rfl
+  · rw [directionCoord_commutes,directionCoord_commutes,he]
 
 theorem scalarPush_constant (p k : ℕ) [Fact p.Prime] (f : ScalarPlane p k → ℤ)
     (hf : ∀ x y, reducePlane p k x=reducePlane p k y → f x=f y) :
@@ -110,9 +111,10 @@ theorem scalarTop_index (p k : ℕ) [Fact p.Prime] :
   let m := p^k
   have hp : p.Prime := Fact.out
   have hp2 := hp.two_le
-  have hd : 0 < d := by dsimp [d]; nlinarith
-  have he : 0 < e := by dsimp [e]; omega
-  have hdp : d+1 = p^2 := Nat.sub_add_cancel (by positivity)
+  have hpSq : 1 < p^2 := by nlinarith
+  have hd : 0 < d := Nat.sub_pos_of_lt hpSq
+  have he : 0 < e := Nat.sub_pos_of_lt hp.one_lt
+  have hdp : d+1 = p^2 := Nat.sub_add_cancel hpSq.le
   have hep : e+1 = p := Nat.sub_add_cancel hp.pos
   have hB : Fintype.card B = m^2 := by simp [B,m,Fintype.card_prod,ZMod.card,pow_two]
   have hC : Fintype.card C = (p+1)*m^2 := by
@@ -127,8 +129,11 @@ theorem scalarTop_index (p k : ℕ) [Fact p.Prime] :
     rw [Nat.mul_sub_left_distrib]
     simp only [Nat.mul_one, pow_two, Nat.add_mul, Nat.one_mul]
     omega
-  have same : B × Fin d ≃ C × Fin e :=
-    Fintype.equivOfCardEq (by rw [Fintype.card_prod,Fintype.card_prod,Fintype.card_fin,Fintype.card_fin,hB,hC,hde]; ring)
+  have same : B × Fin d ≃ C × Fin e := Fintype.equivOfCardEq (by
+    calc
+      Fintype.card (B × Fin d) = Fintype.card B*d := by rw [Fintype.card_prod,Fintype.card_fin]
+      _ = Fintype.card C*e := by rw [hB,hC,hde]; ring
+      _ = Fintype.card (C × Fin e) := by rw [Fintype.card_prod,Fintype.card_fin])
   have hr (b : B) : Nat.card {a // reducePlane p k a=b} = d+1 := by
     rw [scalarPlane_fiber_card p k hp,hdp]
   have hs (c : C) : Nat.card {a // reduceDirectionArray p k a=c} = e+1 := by
@@ -151,9 +156,9 @@ theorem scalarTop_index (p k : ℕ) [Fact p.Prime] :
     (fiberDiff_surjective B d).comp R.symm.surjective
   have hker : proj.ker = periodicFunctions (reducePlane p k) := by
     ext f
-    change fiberDiff B d (R.symm f) = 0 ↔ _
-    rw [uniformFiber_diff_iff (reducePlane p k) d hr, ← invariant_iff_constant_fiber]
-    rfl
+    change fiberDiff B d (R.symm f) = 0 ↔ InvariantUnder (reducePlane p k).ker f
+    exact (uniformFiber_diff_iff (reducePlane p k) d hr f).trans
+      (invariant_iff_constant_fiber (reducePlane p k) f).symm
   have hJr : ∀ z, fiberDiff C e z = 0 → fiberDiff B d (Jr z) = 0 := by
     intro z hz
     have hh := (uniformFiber_diff_iff (reduceDirectionArray p k) e hs (S z)).mp
