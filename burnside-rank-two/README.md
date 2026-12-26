@@ -20,13 +20,13 @@ Challenge uses the standard free group quotient presentation and explicitly stat
 
 ## Proof work
 
-See PROOF_PLAN.md. The proof target is the full group, not only its commutator, a finite list of cases, or a conditional formula.
+See PROOF_PLAN.md. At commit a8877be680e95f087adea7b608df94c5da5518c6, [CI 51922508555](https://github.com/555tery/palomar-formalization/actions/runs/51922508555) checked the exact group-to-analytic-cycle-index bridge (`order_eq_analytic_index`, standard three axioms), the exact rational recurrence solution, the conditional final assembly, the cyclic character kernel classification and count, and periodic pullback. The central analytic calculation of the relative index remains unproved; the target theorem in Challenge is not certified. The proof target is the full group, not only its commutator, a finite list of cases, or a conditional formula.
 
 ## Reproduction
 
 Pin Lean v4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
 
     lake exe cache get
-    lake build BurnsideRankTwo.Challenge BurnsideRankTwo.ArithmeticChecks BurnsideRankTwo.Recurrence
+    lake build BurnsideRankTwo
 
 This checks Challenge elaboration, arithmetic specializations, and purely rational polynomial identities for the proposed two-step recurrences. Those identities do not prove that the group orders satisfy the recurrences. Do not run official Palomar submission until the verified Solution and final metadata are present. The Comparator configuration is preparatory.
