@@ -20,7 +20,7 @@ theorem signedChartQProjection_zero_iff (p k : ℕ) [Fact p.Prime]
     signedChartQProjection p k e=0 ↔
       (binaryEdgeArray (p^(k+1)) e).1 ∈ periodicFunctions (reducePlane p k) ∧
       (binaryEdgeArray (p^(k+1)) e).2 ∈ periodicFunctions (reducePlane p k) := by
-  rw [← signedScalarQProjection_ker p k,← signedScalarQProjection_ker p k]
+  simp only [← signedScalarQProjection_ker p k]
   constructor
   · intro h
     constructor
