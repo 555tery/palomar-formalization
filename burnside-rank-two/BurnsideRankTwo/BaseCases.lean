@@ -13,7 +13,8 @@ theorem exponent_one_group_card : Nat.card (H 2 1 2) = 1 := by
   have hall (x : H 2 1 2) : x = 1 := by
     obtain ⟨y,rfl⟩ := QuotientGroup.mk'_surjective (Subgroup.derivedSeries (B 2 1) 2) x
     have hy : y = 1 := by simpa using (nth y)
-    simp [hy]
+    rw [hy]
+    exact map_one _
   letI : Subsingleton (H 2 1 2) := ⟨fun x y => (hall x).trans (hall y).symm⟩
   exact Nat.card_unique
 
