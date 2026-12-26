@@ -4,6 +4,7 @@ public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.GroupTheory.Solvable
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.GroupTheory.Index
 
 @[expose] public section
 
