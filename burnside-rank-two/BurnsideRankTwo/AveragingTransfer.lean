@@ -105,7 +105,7 @@ theorem invariant_sup_iff (H K : AddSubgroup A) (f : A → ℤ) :
     InvariantUnder (H ⊔ K) f ↔ InvariantUnder H f ∧ InvariantUnder K f := by
   constructor
   · intro h
-    exact ⟨fun a t ht => h a t (le_sup_left ht), fun a t ht => h a t (le_sup_right ht)⟩
+    exact ⟨fun a t ht => h a t ((show H ≤ H ⊔ K from le_sup_left) ht), fun a t ht => h a t ((show K ≤ H ⊔ K from le_sup_right) ht)⟩
   · rintro ⟨hH, hK⟩ a t ht
     obtain ⟨u, hu, v, hv, rfl⟩ := AddSubgroup.mem_sup.mp ht
     rw [← add_assoc, hK _ _ hv, hH _ _ hu]

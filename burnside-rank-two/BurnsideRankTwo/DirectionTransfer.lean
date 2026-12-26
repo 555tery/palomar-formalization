@@ -86,25 +86,25 @@ theorem deepestPlane_le_two_directions (p k : ℕ) (hp : p.Prime)
     (hne : x ≠ y) : deepestPlane p k ≤ directionLine x ⊔ directionLine y := by
   rcases x with a | a <;> rcases y with b | b
   · apply deepestPlane_le_of_slope p k hp _ a 1 b
-    · exact le_sup_left ((mem_slope a _).2 (by simp))
-    · exact le_sup_right ((mem_slope b _).2 (by simp))
+    · exact (show _ ≤ _ ⊔ _ from le_sup_left) ((mem_slope a _).2 (by simp))
+    · exact (show _ ≤ _ ⊔ _ from le_sup_right) ((mem_slope b _).2 (by simp))
     · intro h
       apply hne
       congr
       simpa using (sub_eq_zero.mp h).symm
   · apply deepestPlane_le_of_slope p k hp _ a b.val 1
-    · exact le_sup_left ((mem_slope a _).2 (by simp))
-    · exact le_sup_right ((mem_vertical b.val _).2 (by simp))
+    · exact (show _ ≤ _ ⊔ _ from le_sup_left) ((mem_slope a _).2 (by simp))
+    · exact (show _ ≤ _ ⊔ _ from le_sup_right) ((mem_vertical b.val _).2 (by simp))
     · intro h
       exact b.property (isUnit_iff_exists_inv.2 ⟨a, (sub_eq_zero.mp h).symm⟩)
   · apply deepestPlane_le_of_slope p k hp _ b a.val 1
-    · exact le_sup_right ((mem_slope b _).2 (by simp))
-    · exact le_sup_left ((mem_vertical a.val _).2 (by simp))
+    · exact (show _ ≤ _ ⊔ _ from le_sup_right) ((mem_slope b _).2 (by simp))
+    · exact (show _ ≤ _ ⊔ _ from le_sup_left) ((mem_vertical a.val _).2 (by simp))
     · intro h
       exact a.property (isUnit_iff_exists_inv.2 ⟨b, (sub_eq_zero.mp h).symm⟩)
   · apply deepestPlane_le_of_vertical p k hp _ a.val b.val 1
-    · exact le_sup_left ((mem_vertical a.val _).2 (by simp))
-    · exact le_sup_right ((mem_vertical b.val _).2 (by simp))
+    · exact (show _ ≤ _ ⊔ _ from le_sup_left) ((mem_vertical a.val _).2 (by simp))
+    · exact (show _ ≤ _ ⊔ _ from le_sup_right) ((mem_vertical b.val _).2 (by simp))
     · intro h
       apply hne
       exact congrArg Sum.inr (Subtype.ext (by simpa using (sub_eq_zero.mp h).symm))
