@@ -72,7 +72,7 @@ def gridScalarPullback {A B : Type*} (π : A → B) : (B → ℤ) →+ (A → �
   map_add' _ _ := rfl
 
 theorem grid_delta_pullback
-    {A B : Type*} [Fintype A] [DecidableEq B] (π : A → B) (a : B) :
+    {A B : Type} [Fintype A] [DecidableEq B] (π : A → B) (a : B) :
     gridScalarPullback π (intPointDelta a) =
       ∑ b : A, if π b = a then intPointDelta b else 0 := by
   classical
@@ -130,7 +130,7 @@ def gridYAxis (n : ℕ) : (ZMod n → ℤ) →+
   map_zero' := rfl
   map_add' _ _ := rfl
 
-theorem grid_xaxis_pullback (n m : ℕ) (ρ : ZMod n → ZMod m) (a : ZMod m) :
+theorem grid_xaxis_pullback (n m : ℕ) [NeZero n] (ρ : ZMod n → ZMod m) (a : ZMod m) :
     gridEdgePullback (fun v => (ρ v.1, ρ v.2)) (gridXAxis m (intPointDelta a)) =
       ∑ b : ZMod n, if ρ b = a then gridXAxis n (intPointDelta b) else 0 := by
   classical
@@ -142,7 +142,7 @@ theorem grid_xaxis_pullback (n m : ℕ) (ρ : ZMod n → ZMod m) (a : ZMod m) :
   intro b _
   by_cases hb : ρ b = a <;> simp [hb]
 
-theorem grid_yaxis_pullback (n m : ℕ) (ρ : ZMod n → ZMod m) (a : ZMod m) :
+theorem grid_yaxis_pullback (n m : ℕ) [NeZero n] (ρ : ZMod n → ZMod m) (a : ZMod m) :
     gridEdgePullback (fun v => (ρ v.1, ρ v.2)) (gridYAxis m (intPointDelta a)) =
       ∑ b : ZMod n, if ρ b = a then gridYAxis n (intPointDelta b) else 0 := by
   classical
