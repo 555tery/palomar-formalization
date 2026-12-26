@@ -113,7 +113,7 @@ theorem scalar_graph_indices_from_factors (p : ℕ) (hp : p.Prime)
     have hgq : (g : ℚ)+((p : ℚ)+1)*(p : ℚ)^(k+1) = (t : ℚ)+2 := by
       exact_mod_cast hgexp
     have hnatq := congrArg (fun x : ℕ => (x : ℚ)) hnat
-    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_pow, Nat.cast_sub hpsq] at hnatq
+    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_pow, Nat.cast_sub hpsq, Nat.cast_one] at hnatq
     nlinarith [hnatq, htop, hgq]
 
 theorem order_from_index_factors (p : ℕ) (hp : p.Prime)
