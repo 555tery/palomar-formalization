@@ -47,6 +47,7 @@ theorem signed_periodic_cycle_descends_to_induced_relation (p k : ℕ) [Fact p.P
     rw [grid_cycleLattice_transport]
     exact hker
   obtain ⟨d,hd,hda⟩ := hm
+  change binaryEdgeArray (p^(k+1)) d = (x,y) at hda
   have hdx : (binaryEdgeArray (p^(k+1)) d).1 ∈
       weightedNormLattice (p^k) (inflatedCyclicFamily p k Fact.out) := by
     rw [hda]
