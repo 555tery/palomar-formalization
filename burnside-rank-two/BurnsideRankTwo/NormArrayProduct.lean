@@ -120,17 +120,25 @@ set_option maxHeartbeats 1000000 in
 theorem blockArray_normIndex [Fintype X] (n : ℕ) :
     (CoefficientNorm.normLattice (cellShift (Q := Q) (X := X)) n).index =
       (CoefficientNorm.normLattice (arrayShift (Q := Q)) n).index ^ Nat.card X := by
+  let I : AddSubgroup (FreeAbelianGroup (Q × X)) :=
+    CoefficientNorm.normLattice (cellShift (Q := Q) (X := X)) n
+  let J : AddSubgroup (X → Q → ℤ) :=
+    CoefficientNorm.normLattice (CoefficientNorm.piAction (I := X) (arrayShift (Q := Q))) n
+  let e : FreeAbelianGroup (Q × X) ≃+ (X → Q → ℤ) := blockArray
   have he (t : Q) (z : FreeAbelianGroup (Q × X)) :
-      blockArray (cellShift t z) =
-        CoefficientNorm.piAction arrayShift t (blockArray z) := by
+      e (cellShift t z) = CoefficientNorm.piAction arrayShift t (e z) := by
     funext i x
     exact blockArray_shift t z i x
-  have hm := CoefficientNorm.normLattice_map_eq (cellShift (Q := Q) (X := X))
-    (CoefficientNorm.piAction (I := X) (arrayShift (Q := Q))) (blockArray (Q := Q) (X := X)) he n
-  calc
-    _ = ((CoefficientNorm.normLattice (cellShift (Q := Q) (X := X)) n).map
-      (blockArray (Q := Q) (X := X)).toAddMonoidHom).index := (AddSubgroup.index_map_equiv _ _).symm
-    _ = _ := by rw [hm,CoefficientNorm.normLattice_pi_index]
+  have hm : I.map e.toAddMonoidHom = J :=
+    CoefficientNorm.normLattice_map_eq (cellShift (Q := Q) (X := X))
+      (CoefficientNorm.piAction (I := X) (arrayShift (Q := Q))) e he n
+  have hi : (I.map e.toAddMonoidHom).index = I.index :=
+    AddSubgroup.index_map_equiv I e
+  have hj : J.index =
+      (CoefficientNorm.normLattice (arrayShift (Q := Q)) n).index ^ Nat.card X :=
+    CoefficientNorm.normLattice_pi_index (I := X) (arrayShift (Q := Q)) n
+  change I.index = _
+  rw [← hi,hm,hj]
 
 end ExtraBlocks
 
