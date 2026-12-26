@@ -106,7 +106,9 @@ theorem blockArray_shift (t : Q) (z : FreeAbelianGroup (Q × X)) (i : X) (x : Q)
         exact ⟨by rw [← h,inv_mul_cancel_left],hj⟩
       · rintro ⟨h,hj⟩
         exact ⟨by rw [h,mul_inv_cancel_left],hj⟩
-    rw [he]
+    by_cases h : (t*q,j)=(x,i)
+    · rw [if_pos h,if_pos (he.mp h)]
+    · rw [if_neg h,if_neg (fun h' => h (he.mpr h'))]
   | neg z hz =>
     simp only [map_neg,Pi.neg_apply]
     rw [hz]
@@ -114,6 +116,7 @@ theorem blockArray_shift (t : Q) (z : FreeAbelianGroup (Q × X)) (i : X) (x : Q)
     simp only [map_add,Pi.add_apply]
     rw [hz,ht]
 
+set_option maxHeartbeats 1000000 in
 theorem blockArray_normIndex [Fintype X] (n : ℕ) :
     (CoefficientNorm.normLattice (cellShift (Q := Q) (X := X)) n).index =
       (CoefficientNorm.normLattice (arrayShift (Q := Q)) n).index ^ Nat.card X := by
