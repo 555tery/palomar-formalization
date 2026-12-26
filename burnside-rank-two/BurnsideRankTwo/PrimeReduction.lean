@@ -158,9 +158,13 @@ theorem reducedSlope_in_degreeSpan (cb : ZMod p × ZMod p) :
       constructor <;> intro h <;> linear_combination h
     by_cases h : v.2-cb.1*v.1 = cb.2
     · have hz := hiff.mp h
-      simpa [h,hz] using primeDeltaField p (-cb.1*v.1+1*v.2-cb.2)
+      have hd := primeDeltaField p (-cb.1*v.1+1*v.2-cb.2)
+      rw [if_pos hz] at hd
+      simpa [h] using hd
     · have hz : -cb.1*v.1+1*v.2-cb.2 ≠ 0 := fun h0 => h (hiff.mpr h0)
-      simpa [h,hz] using primeDeltaField p (-cb.1*v.1+1*v.2-cb.2)
+      have hd := primeDeltaField p (-cb.1*v.1+1*v.2-cb.2)
+      rw [if_neg hz] at hd
+      simpa [h] using hd
   rw [he]
   exact (degreeSpan p _).sub_mem (degreeSpan_one_mem p _)
     (degreeSpan_pow_mem p (affineFunction_mem p _ _ _) _)
