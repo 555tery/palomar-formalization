@@ -56,8 +56,7 @@ noncomputable def chartBasis (hζ : IsPrimitiveRoot ζ n) (i : Chart n) :
     { toFun := fun r j => if j=i then pairScale ((n : R)*r) (chartPath hζ i) else 0
       map_zero' := by
         funext j
-        by_cases he : j=i <;> simp [he,pairScale] 
-        rfl
+        by_cases he : j=i <;> simp [he,pairScale]
       map_add' := by
         intro x y
         funext j
@@ -85,8 +84,8 @@ theorem isolated_power_projection (hζ : IsPrimitiveRoot ζ n) (i : Chart n)
     by_cases he : j=i
     · subst j
       rw [if_pos rfl, if_pos ((chartChar_on_word hζ i i).2 rfl), chartTranslate_eval]
-      congr 1
-      ring
+      change pairScale (ζ^k*(n : R)) (chartPath hζ i) = pairScale ((n : R)*ζ^k) (chartPath hζ i)
+      rw [mul_comm (ζ^k) (n : R)]
     · have hne : chartChar hζ.pow_eq_one j (Binary.P n (chartWord i)) ≠ 1 :=
         fun e => he ((chartChar_on_word hζ i j).mp e).symm
       rw [if_neg hne, if_neg he, mul_zero]
@@ -132,7 +131,9 @@ theorem graph_joint_saturation (hζ : IsPrimitiveRoot ζ n) (hn : 1<n)
     have he : F = ∑ i : Chart n, chartBasis hζ i (r i) := by
       funext j
       rw [Finset.sum_apply, Finset.sum_eq_single j]
-      · simpa [chartBasis] using hr j
+      · change F j = if j=j then pairScale ((n : R)*r j) (chartPath hζ j) else 0
+        rw [if_pos rfl]
+        exact hr j
       · intro i _ hne
         change (if j=i then pairScale ((n : R)*r i) (chartPath hζ i) else 0) = 0
         simp [Ne.symm hne]
