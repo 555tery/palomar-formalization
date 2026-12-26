@@ -86,15 +86,18 @@ theorem actualCycleEquiv_shift (p l : ℕ) (hp : 1<p)
     change (edgeChainCoordinates p l (by omega) (coarseShift p l t z.val)).2.2 =
       cellShift t (actualCycleEquiv p l hp z).2
     rw [actualCycleEquiv_extra,edgeCoordinates_shift]
-    rfl
 
 theorem inducedCycleNorms_split (p l : ℕ) (hp : 1<p)
     [NeZero p] [NeZero l] [NeZero (p*l)] :
     (CoefficientNorm.normLattice (fineCycleAction p l) l).map (actualCycleEquiv p l hp).toAddMonoidHom =
       (CoefficientNorm.normLattice (shiftCycle (gridProjection l)) l).prod
         (CoefficientNorm.normLattice (cellShift (Q := Grid l) (X := ExtraEdge p)) l) := by
-  rw [CoefficientNorm.normLattice_map_eq _ _ _ (actualCycleEquiv_shift p l hp),
-    lowerCycleProductAction,CoefficientNorm.normLattice_prod]
+  have he := CoefficientNorm.normLattice_map_eq (fineCycleAction p l)
+    (lowerCycleProductAction p l) (actualCycleEquiv p l hp) (actualCycleEquiv_shift p l hp) l
+  rw [he]
+  change CoefficientNorm.normLattice (CoefficientNorm.prodAction
+    (shiftCycle (gridProjection l)) (cellShift (Q := Grid l) (X := ExtraEdge p))) l = _
+  exact CoefficientNorm.normLattice_prod _ _ _
 
 end ChainCoordinates
 end BurnsideRankTwo
