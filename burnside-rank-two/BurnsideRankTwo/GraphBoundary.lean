@@ -115,4 +115,91 @@ theorem rows_index_eq_cycle_index (p : Words d →* D) (s : D → Words d)
         (edgeBoundary p).ker := by
   rw [split_index, rows_sup_cycles p s hs n hexp, AddSubgroup.index_top, one_mul]
 
+def sectionLattice (p : Words d →* D) (s : D → Words d) : AddSubgroup (Edges D d) :=
+  AddSubgroup.closure (Set.range fun a => (trace p (s a)).cost 1)
+
+def cycleRelations (p : Words d →* D) (s : D → Words d) (n : ℕ) :
+    AddSubgroup (Edges D d) :=
+  AddSubgroup.closure
+    (Set.range (fun z : D × D => (trace p (s z.2 ^ n)).cost z.1) ∪
+     Set.range (fun z : D × D × D × Fin d =>
+      ∑ j ∈ Finset.range n,
+        (trace p (loop p s z.2.2.1 z.2.2.2)).cost (z.1 * z.2.1 ^ j)))
+
+def sectionLift (p : Words d →* D) (s : D → Words d) :
+    FreeAbelianGroup D →+ Edges D d :=
+  FreeAbelianGroup.lift fun a => (trace p (s a)).cost 1
+
+theorem sectionLift_boundary (p : Words d →* D) (s : D → Words d)
+    (hs : ∀ a, p (s a) = a) (h1 : s 1 = 1) (a : D) :
+    sectionLift p s (edgeBoundary p ((trace p (s a)).cost 1)) =
+      (trace p (s a)).cost 1 := by
+  rw [section_boundary p s hs, map_sub]
+  simp only [sectionLift, FreeAbelianGroup.lift_apply_of, h1, map_one]
+  rfl
+
+theorem sectionLattice_inter_cycles (p : Words d →* D) (s : D → Words d)
+    (hs : ∀ a, p (s a) = a) (h1 : s 1 = 1) :
+    sectionLattice p s ⊓ (edgeBoundary p).ker = ⊥ := by
+  let f : Edges D d →+ Edges D d :=
+    (sectionLift p s).comp (edgeBoundary p) - AddMonoidHom.id _
+  have hsec : sectionLattice p s ≤ f.ker := by
+    rw [sectionLattice, AddSubgroup.closure_le]
+    rintro _ ⟨a, rfl⟩
+    rw [AddMonoidHom.mem_ker]
+    change sectionLift p s (edgeBoundary p ((trace p (s a)).cost 1)) -
+      (trace p (s a)).cost 1 = 0
+    rw [sectionLift_boundary p s hs h1, sub_self]
+  apply le_antisymm _ bot_le
+  intro x hx
+  have hp := hsec hx.1
+  rw [AddMonoidHom.mem_ker] at hp
+  change sectionLift p s (edgeBoundary p x) - x = 0 at hp
+  have hk : edgeBoundary p x = 0 := hx.2
+  rw [hk, map_zero, zero_sub, neg_eq_zero] at hp
+  simpa [hp]
+
+theorem cycleRelations_le_cycles (p : Words d →* D) (s : D → Words d)
+    (hs : ∀ a, p (s a) = a) (n : ℕ) (hexp : ∀ g : D, g ^ n = 1) :
+    cycleRelations p s n ≤ (edgeBoundary p).ker := by
+  rw [cycleRelations, AddSubgroup.closure_le]
+  rintro _ (⟨⟨t, g⟩, rfl⟩ | ⟨⟨t, g, b, i⟩, rfl⟩)
+  · rw [SetLike.mem_coe, AddMonoidHom.mem_ker, power_boundary p n hexp]
+  · rw [SetLike.mem_coe, AddMonoidHom.mem_ker, map_sum]
+    apply Finset.sum_eq_zero
+    intro j _
+    exact loop_boundary p s hs _ b i
+
+theorem actual_cycle_relations (p : Words d →* D) (s : D → Words d)
+    (hs : ∀ a, p (s a) = a) (h1 : s 1 = 1)
+    (n : ℕ) (hexp : ∀ g : D, g ^ n = 1) :
+    AddSubgroup.closure (rows p s n) ⊓ (edgeBoundary p).ker =
+      cycleRelations p s n := by
+  have hrow : AddSubgroup.closure (rows p s n) =
+      sectionLattice p s ⊔ cycleRelations p s n := by
+    rw [rows, Set.union_assoc, AddSubgroup.closure_union, sectionLattice, cycleRelations]
+  have hc := cycleRelations_le_cycles p s hs n hexp
+  rw [hrow]
+  apply le_antisymm
+  · intro z hz
+    obtain ⟨x, hx, y, hy, hxy⟩ := AddSubgroup.mem_sup.mp hz.1
+    have hxyk : x + y ∈ (edgeBoundary p).ker := hxy.symm ▸ hz.2
+    have hxk : x ∈ (edgeBoundary p).ker := by
+      simpa using (edgeBoundary p).ker.sub_mem hxyk (hc hy)
+    have hx0 : x = 0 := by
+      have h : x ∈ sectionLattice p s ⊓ (edgeBoundary p).ker := ⟨hx, hxk⟩
+      rw [sectionLattice_inter_cycles p s hs h1] at h
+      simpa using h
+    rw [hx0, zero_add] at hxy
+    exact hxy ▸ hy
+  · exact le_inf le_sup_right hc
+
+theorem rows_index_eq_relations (p : Words d →* D) (s : D → Words d)
+    (hs : ∀ a, p (s a) = a) (h1 : s 1 = 1)
+    (n : ℕ) (hexp : ∀ g : D, g ^ n = 1) :
+    (AddSubgroup.closure (rows p s n)).index =
+      (cycleRelations p s n).relIndex (edgeBoundary p).ker := by
+  rw [rows_index_eq_cycle_index p s hs n hexp,
+    actual_cycle_relations p s hs h1 n hexp]
+
 end BurnsideRankTwo
