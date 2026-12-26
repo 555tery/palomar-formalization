@@ -101,6 +101,50 @@ noncomputable def cyclic_periodic_quotient_equiv_rootInteger (p k : ℕ) (hp : p
   rw [← cyclicEvaluation_ker_eq_periodic p k hp hζ]
   exact QuotientAddGroup.quotientKerEquivOfSurjective _ (cyclicEvaluation_surjective hζ)
 
+noncomputable def cyclicQuotientEval (p k : ℕ) (hp : p.Prime) {ζ : K}
+    [NeZero (p^(k+1))] (hζ : IsPrimitiveRoot ζ (p^(k+1))) :
+    ((ZMod (p^(k+1)) → ℤ) ⧸ periodicFunctions (reduceRing p k).toAddMonoidHom) →+
+       RootIntegerRing ζ :=
+  QuotientAddGroup.lift _ (cyclicEvaluation (p^(k+1)) ζ)
+    (le_of_eq (cyclicEvaluation_ker_eq_periodic p k hp hζ).symm)
+
+theorem cyclicQuotientEval_mk (p k : ℕ) (hp : p.Prime) {ζ : K}
+    [NeZero (p^(k+1))] (hζ : IsPrimitiveRoot ζ (p^(k+1)))
+    (f : ZMod (p^(k+1)) → ℤ) :
+    cyclicQuotientEval p k hp hζ (QuotientAddGroup.mk' _ f) =
+      cyclicEvaluation (p^(k+1)) ζ f := rfl
+
+theorem cyclicQuotientEval_injective (p k : ℕ) (hp : p.Prime) {ζ : K}
+    [NeZero (p^(k+1))] (hζ : IsPrimitiveRoot ζ (p^(k+1))) :
+    Function.Injective (cyclicQuotientEval p k hp hζ) := by
+  intro x y he
+  obtain ⟨f,rfl⟩ := QuotientAddGroup.mk'_surjective (periodicFunctions (reduceRing p k).toAddMonoidHom) x
+  obtain ⟨g,rfl⟩ := QuotientAddGroup.mk'_surjective (periodicFunctions (reduceRing p k).toAddMonoidHom) y
+  rw [cyclicQuotientEval_mk, cyclicQuotientEval_mk] at he
+  have hh : f-g ∈ (cyclicEvaluation (p^(k+1)) ζ).ker := by
+    change cyclicEvaluation (p^(k+1)) ζ (f-g) = 0
+    rw [map_sub,he,sub_self]
+  rw [cyclicEvaluation_ker_eq_periodic p k hp hζ,← QuotientAddGroup.ker_mk'] at hh
+  change QuotientAddGroup.mk' (periodicFunctions (reduceRing p k).toAddMonoidHom) (f-g) = 0 at hh
+  rw [map_sub] at hh
+  exact sub_eq_zero.mp hh
+
+theorem cyclicQuotientEval_surjective (p k : ℕ) (hp : p.Prime) {ζ : K}
+    [NeZero (p^(k+1))] (hζ : IsPrimitiveRoot ζ (p^(k+1))) :
+    Function.Surjective (cyclicQuotientEval p k hp hζ) := by
+  intro x
+  obtain ⟨f,hf⟩ := cyclicEvaluation_surjective hζ x
+  exact ⟨QuotientAddGroup.mk' _ f,hf⟩
+
+noncomputable def cyclicQuotientEvalEquiv (p k : ℕ) (hp : p.Prime) {ζ : K}
+    [NeZero (p^(k+1))] (hζ : IsPrimitiveRoot ζ (p^(k+1))) :
+    ((ZMod (p^(k+1)) → ℤ) ⧸ periodicFunctions (reduceRing p k).toAddMonoidHom) ≃+
+       RootIntegerRing ζ :=
+  AddEquiv.ofBijective (cyclicQuotientEval p k hp hζ)
+    ⟨cyclicQuotientEval_injective p k hp hζ,cyclicQuotientEval_surjective p k hp hζ⟩
+
+#print axioms cyclicQuotientEvalEquiv
+
 #print axioms cyclic_periodic_quotient_equiv_rootInteger
 
 end BurnsideRankTwo
