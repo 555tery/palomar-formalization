@@ -50,7 +50,8 @@ theorem coverFiberTrace_mul (P : Words d →* A) (φ : A →* B)
       apply Finset.sum_congr rfl
       intro a _
       split_ifs <;> simp
-    _ = _ := by rw [fiber_sum_shift]
+    _ = _ := by
+      rw [fiber_sum_shift φ b (P u) (fun a => C P (AddMonoidHom.id _) a v)]
 
 /-- Pulling back a path along a finite group cover gives exactly the
 sum of all lifted paths, with no choice of representative. -/
@@ -65,7 +66,10 @@ theorem coverTransfer_trace (P : Words d →* A) (φ : A →* B) (b : B) (w : Wo
     simp only [T,cmul,coverFiberTrace_mul, Q, MonoidHom.comp_apply]
     abel
   · intro a i
-    simp [T, Q, cgen, coverTransfer, coverFiberTrace, C, FreeAbelianGroup.lift_apply_of]
+    change C Q (coverTransfer φ) a (FreeGroup.of i) -
+      (∑ x : A, if φ x = a then C P (AddMonoidHom.id _) x (FreeGroup.of i) else 0) = 0
+    simp only [cgen, AddMonoidHom.id_apply]
+    simp [coverTransfer, FreeAbelianGroup.lift_apply_of]
 
 #print axioms fiber_sum_shift
 #print axioms coverTransfer_trace
