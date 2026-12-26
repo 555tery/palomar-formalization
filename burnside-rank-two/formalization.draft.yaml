@@ -24,8 +24,8 @@ sources:
     authors: ["Aldo Roberto Pessolano"]
     type: "paper"
     id: "https://hexagonmath.org/2612.02882v1"
-    relationship: "background"
-    note: "Independent formal certificates for four prime-power exponents; not the general order theorem."
+    relationship: "adapts"
+    note: "Independent formal certificates for four prime-power exponents; not the general order theorem. Reuse the general Schreier-index and torus proof modules at the pinned commit with attribution."
 automation:
   methods:
     - method: "agent"

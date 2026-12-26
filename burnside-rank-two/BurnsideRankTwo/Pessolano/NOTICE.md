@@ -1,0 +1,3 @@
+# Third-party source attribution
+
+Aldo Roberto Pessolano (@PianothShaveck), [MetabelianBurnsideOrders](https://github.com/PianothShaveck/MetabelianBurnsideOrders/tree/5b796565d6fd57460197cf26dd07de9510eb94dc), Apache-2.0. Original files [General.lean](https://github.com/PianothShaveck/MetabelianBurnsideOrders/blob/5b796565d6fd57460197cf26dd07de9510eb94dc/General.lean) and [Torus.lean](https://github.com/PianothShaveck/MetabelianBurnsideOrders/blob/5b796565d6fd57460197cf26dd07de9510eb94dc/Torus.lean). Adaptations: attribution header and qualified import path in Torus.lean. The repository root contains the full Apache-2.0 license. The formal identification is a distinct contribution of Pessolano; it does not evaluate the general order formula.
