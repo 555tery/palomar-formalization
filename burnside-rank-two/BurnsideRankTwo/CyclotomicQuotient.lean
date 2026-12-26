@@ -124,7 +124,7 @@ theorem cyclicQuotientEval_injective (p k : ℕ) (hp : p.Prime) {ζ : K}
   have hh : f-g ∈ (cyclicEvaluation (p^(k+1)) ζ).ker := by
     change cyclicEvaluation (p^(k+1)) ζ (f-g) = 0
     rw [map_sub,he,sub_self]
-  rw [cyclicEvaluation_ker_eq_periodic p k hp hζ,← QuotientAddGroup.ker_mk'] at hh
+  rw [cyclicEvaluation_ker_eq_periodic p k hp hζ,← QuotientAddGroup.ker_mk' (periodicFunctions (reduceRing p k).toAddMonoidHom)] at hh
   change QuotientAddGroup.mk' (periodicFunctions (reduceRing p k).toAddMonoidHom) (f-g) = 0 at hh
   rw [map_sub] at hh
   exact sub_eq_zero.mp hh
