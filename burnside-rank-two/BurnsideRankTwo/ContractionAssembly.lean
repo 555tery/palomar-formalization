@@ -98,5 +98,25 @@ noncomputable def cycleEquiv
   exact kerCoord.trans (TreeElimination.cycleEquiv A (restBoundary eCoord vCoord d)
     (extraContract eCoord f) delta)
 
+theorem cycleEquiv_fst
+    (eCoord : E ≃+ T × C × F) (vCoord : V ≃+ U × W)
+    (d : E →+ V) (delta : C →+ W) (f : E →+ C) (A : T ≃+ U)
+    (hTree : ∀ t, (vCoord (d (eCoord.symm (t,0,0)))).1 = A t)
+    (ht : ∀ t : T, f (eCoord.symm (t,0,0)) = 0)
+    (hc : ∀ c : C, f (eCoord.symm (0,c,0)) = c)
+    (hCoarse : ∀ x, (vCoord (d x)).2 = delta (f x)) (z : d.ker) :
+    ((cycleEquiv eCoord vCoord d delta f A hTree ht hc hCoarse z).1).val = f z.val := by
+  change (eCoord z.val).2.1+extraContract eCoord f (eCoord z.val).2.2 = _
+  rw [← contract_coordinates eCoord f ht hc,eCoord.symm_apply_apply]
+
+theorem cycleEquiv_snd
+    (eCoord : E ≃+ T × C × F) (vCoord : V ≃+ U × W)
+    (d : E →+ V) (delta : C →+ W) (f : E →+ C) (A : T ≃+ U)
+    (hTree : ∀ t, (vCoord (d (eCoord.symm (t,0,0)))).1 = A t)
+    (ht : ∀ t : T, f (eCoord.symm (t,0,0)) = 0)
+    (hc : ∀ c : C, f (eCoord.symm (0,c,0)) = c)
+    (hCoarse : ∀ x, (vCoord (d x)).2 = delta (f x)) (z : d.ker) :
+    (cycleEquiv eCoord vCoord d delta f A hTree ht hc hCoarse z).2 = (eCoord z.val).2.2 := rfl
+
 end ContractionAssembly
 end BurnsideRankTwo

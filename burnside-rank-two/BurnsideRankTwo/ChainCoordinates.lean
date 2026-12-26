@@ -194,5 +194,21 @@ theorem edgeChainCoordinates_inv_wrap (p l : ℕ) (hp : 0<p)
     ((splitTriple _ _ _).symm (0,FreeAbelianGroup.of (q,i),0)) = _
   rw [splitTriple_inv_middle,FreeAbelianGroup.map_of_apply,edgeIndexEquiv_inv_wrap]
 
+theorem edgeIndexEquiv_inv_extra (p l : ℕ) (hp : 0<p)
+    [NeZero p] [NeZero l] [NeZero (p*l)]
+    (q : GridContraction.Grid l) (v : ResidueTree.ExtraEdge p) :
+    (edgeIndexEquiv p l hp).symm (Sum.inr (q,v)) =
+      ((blockVertexEquiv p l hp).symm (q,v.val.1),v.val.2) := by
+  rfl
+
+theorem edgeChainCoordinates_inv_extra (p l : ℕ) (hp : 0<p)
+    [NeZero p] [NeZero l] [NeZero (p*l)]
+    (q : GridContraction.Grid l) (v : ResidueTree.ExtraEdge p) :
+    (edgeChainCoordinates p l hp).symm (0,0,FreeAbelianGroup.of (q,v)) =
+      FreeAbelianGroup.of ((blockVertexEquiv p l hp).symm (q,v.val.1),v.val.2) := by
+  change FreeAbelianGroup.map (edgeIndexEquiv p l hp).symm
+    ((splitTriple _ _ _).symm (0,0,FreeAbelianGroup.of (q,v))) = _
+  rw [splitTriple_inv_right,FreeAbelianGroup.map_of_apply,edgeIndexEquiv_inv_extra]
+
 end ChainCoordinates
 end BurnsideRankTwo
