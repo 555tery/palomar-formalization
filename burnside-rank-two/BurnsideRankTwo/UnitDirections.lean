@@ -22,7 +22,7 @@ theorem unique_direction_of_unit (x y : R) (hu : IsUnit x ∨ IsUnit y) :
       have he : a = c := by
         calc
           a = (a*(u : R)) * (↑(u⁻¹) : R) := by simp [mul_assoc]
-          _ = c := by rw [← ha]; rfl
+          _ = c := by rw [← ha]
       exact congrArg Sum.inl he
     · have ha := (mem_vertical a.val _).1 hi
       exact False.elim (a.property (isUnit_iff_exists_inv.2
@@ -41,7 +41,7 @@ theorem unique_direction_of_unit (x y : R) (hu : IsUnit x ∨ IsUnit y) :
       have he : a.val = c := by
         calc
           a.val = (a.val*(u : R)) * (↑(u⁻¹) : R) := by simp [mul_assoc]
-          _ = c := by rw [← ha]; rfl
+          _ = c := by rw [← ha]
       exact congrArg Sum.inr (Subtype.ext he)
 
 end BurnsideRankTwo
