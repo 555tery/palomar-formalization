@@ -1,6 +1,7 @@
 module
 
 public import BurnsideRankTwo.SignedProductBoundaryIndex
+public import BurnsideRankTwo.GridArrayBoundary
 public import BurnsideRankTwo.SignedProjectionBoundary
 public import BurnsideRankTwo.SignedOmegaIndex
 public import BurnsideRankTwo.PrimeSignedScalarIndex
@@ -65,9 +66,10 @@ theorem signedActualGraphTopExponent (p k T : ℕ) [Fact p.Prime]
   classical
   have hp : p.Prime := Fact.out
   have hP : 2≤(p+1)*p^k := by
-    have hh := Nat.mul_le_mul_left (p+1) (Nat.succ_le_of_lt (pow_pos hp.pos k))
-    simp only [Nat.mul_one] at hh
-    omega
+    calc
+      2 ≤ p+1 := hp.two_le.trans (Nat.le_succ p)
+      _ = (p+1)*1 := by simp
+      _ ≤ (p+1)*p^k := Nat.mul_le_mul_left _ (Nat.succ_le_of_lt (pow_pos hp.pos k))
   have hS : ((analyticRelationLattice (p^(k+1))).map (signedPairGraphProjection p k)) ≤
       (signedScalarQProjection p k).range.prod (signedScalarQProjection p k).range ⊓
         (signedProductBoundary p k).ker := by
