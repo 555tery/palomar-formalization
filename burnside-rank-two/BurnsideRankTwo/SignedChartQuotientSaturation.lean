@@ -16,7 +16,7 @@ noncomputable def rootQuotientPairEval (p k : ℕ) (hp : p.Prime) {ζ : K}
     [NeZero (p^(k+1))] (hζ : IsPrimitiveRoot ζ (p^(k+1))) :
     (RootCyclicQ p k × RootCyclicQ p k) →+ (RootIntegerRing ζ × RootIntegerRing ζ) where
   toFun v := (cyclicQuotientEvalReverse p k hp hζ v.1,cyclicQuotientEvalReverse p k hp hζ v.2)
-  map_zero' := by simp
+  map_zero' := by simp <;> rfl
   map_add' x y := by simp
 
 theorem rootQuotientPairEval_injective (p k : ℕ) (hp : p.Prime) {ζ : K}
@@ -66,16 +66,17 @@ theorem signedChartQBoundary_zero_iff_characterCycle (p k : ℕ) (hp : p.Prime) 
   rcases i with c|c
   · change E (cyclicQuotientStepDifference (p^(k+1)) (-c).val (reduceRing p k).toAddMonoidHom v.1 +
        cyclicQuotientDifference (p^(k+1)) (reduceRing p k).toAddMonoidHom v.2)=0 ↔ _
-    rw [map_add,cyclicQuotientEvalReverse_step p k hp hζ,cyclicQuotientEvalReverse_difference p k hp hζ]
+    rw [map_add,cyclicQuotientEvalReverse_step p k _ hp hζ,cyclicQuotientEvalReverse_difference p k hp hζ]
     change _ ↔ (chartChar (integerRoot_primitive hζ).pow_eq_one (Sum.inl c)
         (Binary.X (p^(k+1)))-1)*E v.1 +
       (chartChar (integerRoot_primitive hζ).pow_eq_one (Sum.inl c)
         (Binary.Y (p^(k+1)))-1)*E v.2=0
     rw [ZMod.natCast_zmod_val,chartChar_slope_Y]
-    rfl
+    rw [show chartChar (integerRoot_primitive hζ).pow_eq_one (Sum.inl c) (Binary.X (p^(k+1))) =
+      (integerRoot ζ)^(-c).val from torusChar_X _ _ _]
   · change E (cyclicQuotientStepDifference (p^(k+1)) (-c.val).val (reduceRing p k).toAddMonoidHom v.2 +
        cyclicQuotientDifference (p^(k+1)) (reduceRing p k).toAddMonoidHom v.1)=0 ↔ _
-    rw [map_add,cyclicQuotientEvalReverse_step p k hp hζ,cyclicQuotientEvalReverse_difference p k hp hζ]
+    rw [map_add,cyclicQuotientEvalReverse_step p k _ hp hζ,cyclicQuotientEvalReverse_difference p k hp hζ]
     change _ ↔ (chartChar (integerRoot_primitive hζ).pow_eq_one (Sum.inr c)
         (Binary.X (p^(k+1)))-1)*E v.1 +
       (chartChar (integerRoot_primitive hζ).pow_eq_one (Sum.inr c)
@@ -110,7 +111,7 @@ noncomputable def signedChartQProjection (p k : ℕ) :
     Edges (Binary.A (p^(k+1))) 2 →+ (Chart (p^(k+1)) → RootCyclicQ p k × RootCyclicQ p k) where
   toFun e i := (QuotientAddGroup.mk' _ (edgePushforward (fun g => -chartIndex i g) e).1,
       QuotientAddGroup.mk' _ (edgePushforward (fun g => -chartIndex i g) e).2)
-  map_zero' := by funext i; simp
+  map_zero' := by funext i; simp <;> rfl
   map_add' x y := by funext i; simp
 
 theorem signedChartQProjection_eval (p k : ℕ) (hp : p.Prime) {ζ : K}
@@ -134,7 +135,11 @@ theorem signedChartQ_saturation (p k : ℕ) (hp : p.Prime) {ζ : K}
       ∀ i, ∃ v : RootCyclicQ p k × RootCyclicQ p k,
         signedChartQBoundary p k i v=0 ∧ p^(k+1) • v = F i := by
   let E := rootQuotientPairEval p k hp hζ
-  have hn : 1<p^(k+1) := one_lt_pow₀ hp.one_lt (by omega)
+  have hn : 1<p^(k+1) := by
+    rw [pow_succ]
+    exact hp.one_lt.trans_le (by
+      have he := Nat.mul_le_mul_right p (Nat.succ_le_of_lt (pow_pos hp.pos k))
+      simpa using he)
   constructor
   · rintro ⟨e,he,rfl⟩ i
     have hg := (cyclotomic_integer_graph_saturation hζ hn (chartProjection (integerRoot_primitive hζ) e)).1 ⟨e,he,rfl⟩ i

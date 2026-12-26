@@ -113,8 +113,8 @@ theorem cyclicQuotientEvalReverse_difference (p k : ℕ) (hp : p.Prime) {ζ : K}
     cyclicQuotientEvalReverse p k hp hζ
         (cyclicQuotientDifference (p^(k+1)) (reduceRing p k).toAddMonoidHom u) =
       (integerRoot ζ-1)*cyclicQuotientEvalReverse p k hp hζ u := by
-  rw [← cyclicQuotientStepDifference_one]
-  rw [cyclicQuotientEvalReverse_step, Nat.cast_one, root_pow_val_one (integerRoot_primitive hζ).pow_eq_one]
+  rw [← cyclicQuotientStepDifference_one (p^(k+1)) (reduceRing p k).toAddMonoidHom]
+  rw [cyclicQuotientEvalReverse_step p k 1 hp hζ, Nat.cast_one, root_pow_val_one (integerRoot_primitive hζ).pow_eq_one]
 
 #print axioms cyclicQuotientEvalReverse_step
 #print axioms cyclicQuotientEvalReverse_difference
