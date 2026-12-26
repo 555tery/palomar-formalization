@@ -1,0 +1,37 @@
+module
+
+public import BurnsideRankTwo.PowerRows
+public import BurnsideRankTwo.AnalyticPresentation
+
+@[expose] public section
+
+namespace BurnsideRankTwo
+
+open OMA.S_mo_485088
+open scoped BigOperators
+
+theorem power_trace_period_blocks {D : Type} [Group D] {d : ℕ}
+    (P : Words d →* D) (w : Words d) (m q : ℕ) (t : D) :
+    (trace P (w^(m*q))).cost t =
+      ∑ j ∈ Finset.range q, (trace P (w^m)).cost (t*(P w)^(m*j)) := by
+  rw [← pow_mul]
+  change C P (AddMonoidHom.id (Edges D d)) t ((w^m)^q) = _
+  rw [cpow]
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [map_pow, ← pow_mul]
+
+theorem power_trace_period_blocks_mem (n : ℕ) [NeZero n]
+    (m q : ℕ) (hn : m*q=n) (w : Words 2) (t : Binary.A n) :
+    (∑ j ∈ Finset.range q,
+      (trace (Binary.P n) (w^m)).cost (t*((Binary.P n) w)^(m*j))) ∈
+        analyticRelationLattice n := by
+  rw [← power_trace_period_blocks, hn]
+  rw [analyticRelationLattice, ← cycleRelations_eq_allNormCycles
+    (Binary.P n) Binary.secW Binary.sec_proj n]
+  exact all_power_rows_mem (Binary.P n) Binary.secW Binary.sec_proj n w t
+
+#print axioms power_trace_period_blocks
+#print axioms power_trace_period_blocks_mem
+
+end BurnsideRankTwo
