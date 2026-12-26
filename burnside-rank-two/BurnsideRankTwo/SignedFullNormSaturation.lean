@@ -22,12 +22,15 @@ theorem weightedNormLattice_le_primitive_periodic (p k : ℕ) [Fact p.Prime] :
   let K := AddSubgroup.zmultiples v
   let C := normCorrection (p^(k+1)) directionLine K
   let P := ∑ i : Direction p k, selectedPrimitive directionLine K i
-  have hc : C ∈ periodicFunctions (reducePlane p k) := by
+  have hc : InvariantUnder (reducePlane p k).ker C := by
+    rw [← deepestPlane_eq_ker p k Fact.out]
     exact rank_two_weighted_correction_periodic p k K (cyclic_pair_divides_exponent _ v)
   have hp : P ∈ directionSum (directionLine (R := ZMod (p^(k+1)))) :=
     selectedPrimitive_sum_mem directionLine K
-  have hC : translateArray a C ∈ periodicFunctions (reducePlane p k) :=
-    translate_invariant _ _ hc _
+  have hc' := translate_invariant (reducePlane p k).ker C hc a
+  have hC : translateArray a C ∈ periodicFunctions (reducePlane p k) := by
+    intro x t ht
+    exact hc' x t (show t ∈ (reducePlane p k).ker from ht)
   have hP : translateArray a P ∈ directionSum (directionLine (R := ZMod (p^(k+1)))) :=
     directionSum_translate _ _ _ hp
   apply AddSubgroup.mem_sup.mpr
@@ -46,7 +49,10 @@ theorem signedScalarQProjection_full_norm_map (p k : ℕ) [Fact p.Prime] :
   rintro _ ⟨f,hf,rfl⟩
   obtain ⟨x,hx,y,hy,rfl⟩ := AddSubgroup.mem_sup.mp (weightedNormLattice_le_primitive_periodic p k hf)
   refine ⟨x,hx,?_⟩
-  rw [map_add,show signedScalarQProjection p k y=0 from (signedScalarQProjection_ker p k).symm ▸ hy,add_zero]
+  have hz : y ∈ (signedScalarQProjection p k).ker := by
+    rw [signedScalarQProjection_ker p k]
+    exact hy
+  rw [map_add,show signedScalarQProjection p k y=0 from hz,add_zero]
 
 #print axioms signedScalarQProjection_full_norm_map
 

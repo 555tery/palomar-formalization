@@ -3,6 +3,7 @@ module
 public import BurnsideRankTwo.SignedScalarSaturation
 public import BurnsideRankTwo.MixedProductBoundary
 public import BurnsideRankTwo.UniformFiber
+public import BurnsideRankTwo.EdgeArrayEquiv
 
 @[expose] public section
 
@@ -41,7 +42,9 @@ noncomputable def signedOmegaArrayEquiv (p k : ℕ) [Fact p.Prime] :
       ((Chart (p^(k+1)) × (ZMod (p^k) × Fin (p-1))) → ℤ) where
   toFun f x := rootCyclicQ_arrayEquiv p k (f x.1) x.2
   invFun g i := (rootCyclicQ_arrayEquiv p k).symm (fun x => g (i,x))
-  left_inv f := by funext i; exact AddEquiv.symm_apply_apply _ _
+  left_inv f := by
+    funext i
+    exact (rootCyclicQ_arrayEquiv p k).symm_apply_apply (f i)
   right_inv g := by
     funext x
     change (rootCyclicQ_arrayEquiv p k ((rootCyclicQ_arrayEquiv p k).symm
@@ -57,6 +60,7 @@ theorem timesHom_integerArray_index {ι : Type*} [Fintype ι] (n : ℕ) :
     ext f
     constructor
     · rintro ⟨g,rfl⟩ i _
+      change (timesHom n g) i ∈ AddSubgroup.zmultiples (n : ℤ)
       rw [Int.mem_zmultiples_iff]
       exact ⟨g i,by simp [timesHom,Pi.smul_apply,nsmul_eq_mul]⟩
     · intro hf
