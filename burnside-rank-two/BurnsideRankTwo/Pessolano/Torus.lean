@@ -1,6 +1,6 @@
 module
 
-/-! Source: Aldo Roberto Pessolano (@PianothShaveck), https://github.com/PianothShaveck/MetabelianBurnsideOrders/blob/5b796565d6fd57460197cf26dd07de9510eb94dc/Torus.lean.
+/- Source: Aldo Roberto Pessolano (@PianothShaveck), https://github.com/PianothShaveck/MetabelianBurnsideOrders/blob/5b796565d6fd57460197cf26dd07de9510eb94dc/Torus.lean.
 Apache-2.0. The proof is reused with attribution; the module import path is adapted where required. -/
 public import BurnsideRankTwo.Pessolano.General
 public import Mathlib.Data.ZMod.Basic
