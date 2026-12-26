@@ -8,6 +8,7 @@ public import Mathlib
 
 namespace BurnsideRankTwo
 namespace GridContraction
+open OMA.S_mo_485088
 
 def coarseCoord (p l : ℕ) (x : ZMod (p*l)) : ZMod l :=
   (x.val / p : ℕ)
@@ -26,7 +27,7 @@ theorem coarseCoord_natCast (p l a : ℕ) (hp : 0 < p) :
 
 theorem residue_natCast (p l a : ℕ) :
     residueVal p l (a : ZMod (p*l)) = a%p := by
-  rw [residueVal, ZMod.val_natCast, Nat.mod_mod_of_dvd' (dvd_mul_right p l)]
+  rw [residueVal, ZMod.val_natCast, Nat.mod_mod_of_dvd a (dvd_mul_right p l)]
 
 theorem coarseCoord_shift (p l : ℕ) (hp : 0 < p) [NeZero (p*l)]
     (a : ℕ) (x : ZMod (p*l)) :
@@ -85,7 +86,7 @@ def coordinateEquiv (p l : ℕ) (hp : 0<p)
 abbrev Grid (n : ℕ) := Multiplicative (ZMod n × ZMod n)
 
 def gridProjection (n : ℕ) : Words 2 →* Grid n :=
-  FreeGroup.lift fun i => Multiplicative.ofAdd (if i=0 then (1,0) else (0,1))
+  FreeGroup.lift fun i => Multiplicative.ofAdd (if i=0 then ((1,0) : ZMod n × ZMod n) else (0,1))
 
 @[simp] theorem gridProjection_x (n : ℕ) :
     gridProjection n (FreeGroup.of (0 : Fin 2)) = Multiplicative.ofAdd (1,0) := by
@@ -142,7 +143,7 @@ theorem edgeLabel_endpoint (p l : ℕ) (hp : 1<p) [NeZero (p*l)]
 
 theorem edgeLabel_block_shift (p l : ℕ) [NeZero (p*l)] (r s : ℕ)
     (a : Grid (p*l)) (i : Fin 2) :
-    edgeLabel p l (Multiplicative.ofAdd ((p*r : ℕ),(p*s : ℕ))*a) i =
+    edgeLabel p l (Multiplicative.ofAdd (((p*r : ℕ) : ZMod (p*l)),((p*s : ℕ) : ZMod (p*l)))*a) i =
       edgeLabel p l a i := by
   fin_cases i
   · simp only [edgeLabel, if_pos rfl]

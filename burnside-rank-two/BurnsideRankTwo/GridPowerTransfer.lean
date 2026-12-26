@@ -10,8 +10,8 @@ open OMA.S_mo_485088
 
 theorem power_displacement_block (p l : ℕ) [NeZero (p*l)] (w : Words 2) :
     (gridProjection (p*l) w)^p = Multiplicative.ofAdd
-      ((p*(gridProjection (p*l) w).toAdd.1.val : ℕ),
-       (p*(gridProjection (p*l) w).toAdd.2.val : ℕ)) := by
+      (((p*(gridProjection (p*l) w).toAdd.1.val : ℕ) : ZMod (p*l)),
+       ((p*(gridProjection (p*l) w).toAdd.2.val : ℕ) : ZMod (p*l))) := by
   change p • (gridProjection (p*l) w).toAdd = _
   apply Prod.ext
   · simp [nsmul_eq_mul,Nat.cast_mul,ZMod.natCast_zmod_val]

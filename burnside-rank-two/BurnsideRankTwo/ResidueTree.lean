@@ -47,7 +47,8 @@ theorem treeBoundary_path (root : V) (parent : V → V) (rank : V → ℕ)
   · rw [treePath, dif_neg hv, map_add,
       treeBoundary_path root parent rank hrank q (parent v),
       treeBoundary, FreeAbelianGroup.lift_apply_of]
-    rw [deletedVertex, dif_neg hv]
+    change deletedVertex root q (parent v) +
+      (deletedVertex root q v - deletedVertex root q (parent v)) = deletedVertex root q v
     abel
 termination_by rank v
 decreasing_by exact hrank v hv
