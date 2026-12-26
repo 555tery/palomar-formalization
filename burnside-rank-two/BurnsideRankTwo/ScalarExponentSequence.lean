@@ -66,8 +66,8 @@ theorem scalarIndex_exact_sequence (p : ℕ) [Fact p.Prime] :
       (a 1 : ℚ) = (p : ℚ)*((p : ℚ)-1)/2 ∧
       (∀ k : ℕ, (a (k+2) : ℚ) = (p : ℚ)^2*(a k : ℚ) +
         primitiveLength p ((k+2 : ℕ) : ℚ) ((p : ℚ)^(k+1))) :=
-  ⟨scalarExponent p,scalarIndex_eq_power p,scalarExponent_zero p,
-    scalarExponent_one p,scalarExponent_step p⟩
+  ⟨scalarExponent p,(fun k => scalarIndex_eq_power p k),scalarExponent_zero p,
+    scalarExponent_one p,(fun k => scalarExponent_step p k)⟩
 
 #print axioms scalarIndex_exact_sequence
 
