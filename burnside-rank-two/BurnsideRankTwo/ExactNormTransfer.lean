@@ -57,14 +57,14 @@ theorem exact_norm_lattice_decomposition {ι κ : Type*} [Fintype ι] [Fintype �
       unfold normCorrection
       apply (weightedNormLattice n S).sub_mem
       · have hh := weightedNormLattice_gen n S K hK 0
-        simpa [translateArray] using hh
+        simpa only [translateArray_zero] using hh
       · exact hP (selectedPrimitive_sum_mem H K)
     have htr : periodicPullback q (weightedNorm l K') ∈ weightedNormLattice n S := by
       have hh := (weightedNormLattice n S).add_mem hcor (hP (hpullprim v hv))
       rw [he,map_sub,sub_add_cancel] at hh
       exact hh
     obtain ⟨a,rfl⟩ := hq b
-    change periodicPullback q (translateArray (q a) (weightedNorm l K')) ∈ _
+    change periodicPullback q (translateArray (q a) (weightedNorm l K')) ∈ weightedNormLattice n S
     rw [pullback_translate]
     exact weightedNormLattice_translate n S a _ htr
 

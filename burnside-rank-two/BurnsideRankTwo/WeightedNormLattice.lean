@@ -12,6 +12,10 @@ variable {A B : Type*} [AddCommGroup A] [AddCommGroup B] [Finite A] [Finite B]
 
 def translateArray (a : A) (f : A → ℤ) : A → ℤ := fun x => f (x+a)
 
+@[simp] theorem translateArray_zero (f : A → ℤ) : translateArray 0 f = f := by
+  funext a
+  simp [translateArray]
+
 theorem translate_invariant (H : AddSubgroup A) (f : A → ℤ)
     (hf : InvariantUnder H f) (a : A) : InvariantUnder H (translateArray a f) := by
   intro x t ht
