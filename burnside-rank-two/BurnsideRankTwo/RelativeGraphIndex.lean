@@ -31,7 +31,7 @@ theorem relative_projection_index (f : E →+ F) (S L : AddSubgroup E) (hSL : S 
   have hST : S ≤ T := le_sup_left
   have hTL : T ≤ L := sup_le hSL inf_le_left
   have htop : (S.map f).relIndex (L.map f) = T.relIndex L := by
-    rw [← AddSubgroup.relIndex_comap f L, AddSubgroup.comap_map_eq]
+    rw [← AddSubgroup.relIndex_comap (S.map f) f L, AddSubgroup.comap_map_eq]
     rw [← AddSubgroup.inf_relIndex_right, sup_inf_of_le S L f.ker hSL]
   have hker : S.relIndex T = (S ⊓ f.ker).relIndex (L ⊓ f.ker) := by
     rw [show T = S ⊔ (L ⊓ f.ker) from rfl, AddSubgroup.relIndex_sup_left,
