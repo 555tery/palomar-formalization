@@ -143,6 +143,43 @@ noncomputable def cyclicQuotientEvalEquiv (p k : ℕ) (hp : p.Prime) {ζ : K}
   AddEquiv.ofBijective (cyclicQuotientEval p k hp hζ)
     ⟨cyclicQuotientEval_injective p k hp hζ,cyclicQuotientEval_surjective p k hp hζ⟩
 
+theorem integerRoot_pow_zmod_add {n : ℕ} [NeZero n] {ζ : K}
+    (hζ : IsPrimitiveRoot ζ n) (u v : ZMod n) :
+    (integerRoot ζ)^(u+v).val =
+      (integerRoot ζ)^u.val * (integerRoot ζ)^v.val := by
+  rw [ZMod.val_add, modpow_monoid (integerRoot_primitive hζ).pow_eq_one,pow_add]
+
+theorem cyclicCharacter_shift_eval {n : ℕ} [NeZero n] {ζ : K}
+    (hζ : IsPrimitiveRoot ζ n) (t : ZMod n) (f : ZMod n → ℤ) :
+    cyclicEvaluation n ζ (fun x => f (x+t)) =
+      (integerRoot ζ)^(-t).val * cyclicEvaluation n ζ f := by
+  classical
+  change (∑ x : ZMod n, (f (x+t) : RootIntegerRing ζ)*(integerRoot ζ)^x.val) =
+    (integerRoot ζ)^(-t).val * (∑ x : ZMod n, (f x : RootIntegerRing ζ)*(integerRoot ζ)^x.val)
+  calc
+    _ = ∑ x : ZMod n, (integerRoot ζ)^(-t).val *
+        ((f (x+t) : RootIntegerRing ζ)*(integerRoot ζ)^(x+t).val) := by
+      apply Finset.sum_congr rfl
+      intro x _
+      have h := integerRoot_pow_zmod_add hζ (-t) (x+t)
+      rw [show -t+(x+t)=x by abel] at h
+      rw [h]
+      ring
+    _ = _ := by
+      rw [← Finset.mul_sum]
+      congr 1
+      exact Fintype.sum_equiv (Equiv.addRight t) _ _ (by intro x; rfl)
+
+theorem cyclicCharacter_step_difference_eval {n : ℕ} [NeZero n] {ζ : K}
+    (hζ : IsPrimitiveRoot ζ n) (t : ZMod n) (f : ZMod n → ℤ) :
+    cyclicEvaluation n ζ (fun x => f (x+t)-f x) =
+      ((integerRoot ζ)^(-t).val-1)*cyclicEvaluation n ζ f := by
+  change cyclicEvaluation n ζ ((fun x => f (x+t)) - f) = _
+  rw [map_sub,cyclicCharacter_shift_eval hζ]
+  ring
+
+#print axioms cyclicCharacter_step_difference_eval
+
 #print axioms cyclicQuotientEvalEquiv
 
 #print axioms cyclic_periodic_quotient_equiv_rootInteger
