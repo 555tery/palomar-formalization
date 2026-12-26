@@ -284,9 +284,45 @@ theorem grid_norm_cycle_relation (n : ℕ) [NeZero n] (t g : Binary.A n)
   · change translatedNorm t g n e ∈ AddSubgroup.closure _
     rw [← cycleRelations_eq_allNormCycles (Binary.P n) Binary.secW Binary.sec_proj n]
     exact norm_mem_cycleRelations (Binary.P n) Binary.secW Binary.sec_proj n t g e he
-  · rw [binaryEdgeArray_translatedNorm, heq]
+  · change binaryEdgeArray n (translatedNorm t g n e) = _
+    have heq' : binaryEdgeArray n e = f := heq
+    rw [binaryEdgeArray_translatedNorm, heq']
 
 #print axioms grid_norm_cycle_relation
+
+
+/-- Surjectivity reflects the cycle equation as well as preserving it. -/
+theorem grid_cycle_pullback_iff
+    (n m : ℕ) [NeZero n] [NeZero m]
+    (π : (ZMod n × ZMod n) →+ (ZMod m × ZMod m))
+    (hx : π (1,0) = (1,0)) (hy : π (0,1) = (0,1))
+    (hπ : Function.Surjective π)
+    (f : ((ZMod m × ZMod m) → ℤ) × ((ZMod m × ZMod m) → ℤ)) :
+    gridEdgePullback π f ∈ (gridIntBoundary n).ker ↔ f ∈ (gridIntBoundary m).ker := by
+  constructor
+  · intro hf
+    change gridIntBoundary m f = 0
+    funext y
+    obtain ⟨x,rfl⟩ := hπ y
+    have hz : gridIntBoundary n (gridEdgePullback π f) = 0 := hf
+    rw [grid_boundary_pullback n m π hx hy] at hz
+    simpa using congrFun hz x
+  · exact grid_cycle_pullback n m π hx hy f
+
+local instance (p k : ℕ) [Fact p.Prime] : NeZero (p^k) :=
+  ⟨pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
+
+theorem reducePlane_cycle_pullback_iff (p k : ℕ) [Fact p.Prime]
+    (f : ((ZMod (p^k) × ZMod (p^k)) → ℤ) × ((ZMod (p^k) × ZMod (p^k)) → ℤ)) :
+    gridEdgePullback (reducePlane p k) f ∈ (gridIntBoundary (p^(k+1))).ker ↔
+      f ∈ (gridIntBoundary (p^k)).ker := by
+  apply grid_cycle_pullback_iff
+  · simp [reducePlane]
+  · simp [reducePlane]
+  · exact reducePlane_surjective p k
+
+#print axioms grid_cycle_pullback_iff
+#print axioms reducePlane_cycle_pullback_iff
 
 #print axioms grid_square_pullback
 
