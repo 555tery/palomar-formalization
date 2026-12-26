@@ -1,6 +1,7 @@
 module
 
 public import BurnsideRankTwo.CoefficientArrayNorm
+public import BurnsideRankTwo.GridArrayBoundary
 
 @[expose] public section
 
@@ -30,6 +31,41 @@ theorem norm_sum_multiple_of_order
   intro j
   rw [add_nsmul, hd, zero_add]
 
+/-- Coordinatewise pullback of the two signed edge arrays. -/
+def gridEdgePullback {A B : Type*} (π : A → B) :
+    ((B → ℤ) × (B → ℤ)) →+ ((A → ℤ) × (A → ℤ)) where
+  toFun f := (fun x => f.1 (π x), fun x => f.2 (π x))
+  map_zero' := rfl
+  map_add' _ _ := rfl
+
+/-- A grid cover whose coordinate shifts descend to the corresponding shifts
+commutes with the signed edge boundary. -/
+theorem grid_boundary_pullback
+    (n m : ℕ) [NeZero n] [NeZero m]
+    (π : (ZMod n × ZMod n) →+ (ZMod m × ZMod m))
+    (hx : π (1,0) = (1,0)) (hy : π (0,1) = (0,1))
+    (f : ((ZMod m × ZMod m) → ℤ) × ((ZMod m × ZMod m) → ℤ)) :
+    gridIntBoundary n (gridEdgePullback π f) =
+      fun x => gridIntBoundary m f (π x) := by
+  funext x
+  simp [gridIntBoundary, gridIntShiftDiff, gridEdgePullback, map_add, hx, hy]
+
+/-- A pulled-back lower cycle is an upper cycle. This does not by itself
+assert that the upper cycle is a Burnside relation. -/
+theorem grid_cycle_pullback
+    (n m : ℕ) [NeZero n] [NeZero m]
+    (π : (ZMod n × ZMod n) →+ (ZMod m × ZMod m))
+    (hx : π (1,0) = (1,0)) (hy : π (0,1) = (0,1))
+    (f : ((ZMod m × ZMod m) → ℤ) × ((ZMod m × ZMod m) → ℤ))
+    (hf : f ∈ (gridIntBoundary m).ker) :
+    gridEdgePullback π f ∈ (gridIntBoundary n).ker := by
+  change gridIntBoundary n (gridEdgePullback π f) = 0
+  rw [grid_boundary_pullback n m π hx hy]
+  have h : gridIntBoundary m f = 0 := hf
+  rw [h]
+  rfl
+
+#print axioms grid_cycle_pullback
 #print axioms periodic_pullback_norm_sum
 #print axioms norm_sum_multiple_of_order
 
