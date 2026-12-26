@@ -101,4 +101,40 @@ theorem separate_periodic_components {ι : Type*} [Fintype ι] (L : AddSubgroup 
       ← Finset.sum_erase_add _ _ (Finset.mem_univ i), hrest] at h
   exact add_left_cancel h
 
+theorem invariant_sup_iff (H K : AddSubgroup A) (f : A → ℤ) :
+    InvariantUnder (H ⊔ K) f ↔ InvariantUnder H f ∧ InvariantUnder K f := by
+  constructor
+  · intro h
+    exact ⟨fun a t ht => h a t (le_sup_left ht), fun a t ht => h a t (le_sup_right ht)⟩
+  · rintro ⟨hH, hK⟩ a t ht
+    obtain ⟨u, hu, v, hv, rfl⟩ := AddSubgroup.mem_sup.mp ht
+    rw [← add_assoc, hK _ _ hv, hH _ _ hu]
+
+theorem sum_invariant {ι : Type*} [Fintype ι] (H : AddSubgroup A)
+    (f : ι → A → ℤ) (hf : ∀ i, InvariantUnder H (f i)) :
+    InvariantUnder H (∑ i : ι, f i) := by
+  classical
+  intro a t ht
+  simp only [Finset.sum_apply]
+  apply Finset.sum_congr rfl
+  intro i _
+  exact hf i a t ht
+
+theorem periodic_sum_intersection {ι : Type*} [Fintype ι] (L : AddSubgroup A)
+    (H : ι → AddSubgroup A)
+    (hcross : ∀ i j, i ≠ j → L ≤ H i ⊔ H j)
+    (g : A → ℤ) :
+    ((∃ f : ι → A → ℤ, (∀ i, InvariantUnder (H i) (f i)) ∧ g = ∑ i : ι, f i) ∧
+        InvariantUnder L g) ↔
+      ∃ f : ι → A → ℤ, (∀ i, InvariantUnder (H i ⊔ L) (f i)) ∧ g = ∑ i : ι, f i := by
+  constructor
+  · rintro ⟨⟨f, hf, rfl⟩, hsum⟩
+    refine ⟨f, ?_, rfl⟩
+    intro i
+    exact (invariant_sup_iff (H i) L (f i)).2
+      ⟨hf i, separate_periodic_components L H f hf hcross hsum i⟩
+  · rintro ⟨f, hf, rfl⟩
+    refine ⟨⟨f, fun i => ((invariant_sup_iff (H i) L (f i)).1 (hf i)).1, rfl⟩, ?_⟩
+    exact sum_invariant L f fun i => ((invariant_sup_iff (H i) L (f i)).1 (hf i)).2
+
 end BurnsideRankTwo
