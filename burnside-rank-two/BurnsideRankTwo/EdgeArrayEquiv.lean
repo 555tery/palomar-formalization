@@ -92,7 +92,7 @@ theorem binaryEdgeArray_basis_x (a : Binary.A n) :
   apply Prod.ext
   · funext v
     change (FreeAbelianGroup.toFinsupp (FreeAbelianGroup.of (a,(0 : Fin 2))))
-        ((binaryNegGrid n).symm v,0) = _
+        ((binaryNegGrid n).symm v,0) = intPointDelta (binaryNegGrid n a) v
     rw [FreeAbelianGroup.toFinsupp_of,Finsupp.single_apply,intPointDelta]
     have he : a = (binaryNegGrid n).symm v ↔ v = binaryNegGrid n a := by
       constructor
@@ -117,7 +117,7 @@ theorem binaryEdgeArray_basis_y (a : Binary.A n) :
     simp
   · funext v
     change (FreeAbelianGroup.toFinsupp (FreeAbelianGroup.of (a,(1 : Fin 2))))
-        ((binaryNegGrid n).symm v,1) = _
+        ((binaryNegGrid n).symm v,1) = intPointDelta (binaryNegGrid n a) v
     rw [FreeAbelianGroup.toFinsupp_of,Finsupp.single_apply,intPointDelta]
     have he : a = (binaryNegGrid n).symm v ↔ v = binaryNegGrid n a := by
       constructor
