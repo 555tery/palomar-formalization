@@ -1,8 +1,6 @@
 module
 
 public import BurnsideRankTwo.SignedScalarSaturation
-public import BurnsideRankTwo.PrimePeriodicGraph
-public import BurnsideRankTwo.PrimeIndex
 
 @[expose] public section
 
@@ -15,18 +13,16 @@ theorem prime_signedScalarQ_index (p : ℕ) [Fact p.Prime] :
     ((directionSum (directionLine (R := ZMod (p^(0+1))))).map (signedScalarQProjection p 0)).relIndex
       (signedScalarQProjection p 0).range = p^(p*(p-1)/2) := by
   rw [signedScalarQ_directionSum_relIndex]
-  have hp : periodicFunctions (reducePlane p 0) ≤
-      directionSum (directionLine (R := ZMod (p^(0+1)))) := by
-    intro f hf
-    rw [prime_periodic_array_constant p f hf]
-    apply AddSubgroup.zsmul_mem
-    exact single_direction_mem directionLine (Sum.inl 0) 1 (by intro a t ht; rfl)
-  rw [sup_eq_left.mpr hp]
-  have hh : (directionSum (directionLine (R := ZMod p))).index = p^(p*(p-1)/2) := by
-    rw [← primeLineLattice_eq_directionSum p]
-    exact primeLineLattice_index p
-  simpa only [Nat.zero_add,pow_one] using hh
-
+  obtain ⟨t,ht,hex⟩ := scalarTop_index p 0
+  rw [ht]
+  have hp : p.Prime := Fact.out
+  have hp2 : 1 ≤ p^2 := by nlinarith [hp.two_le]
+  have hsub : p^2-1+1=p^2 := Nat.sub_add_cancel hp2
+  have hmul : p*(p-1)=p^2-p := by
+    rw [Nat.mul_sub_left_distrib,mul_one,pow_two]
+  simp only [pow_zero,mul_one,one_mul,Nat.zero_add] at hex
+  have ht' : t=p*(p-1)/2 := by omega
+  rw [ht']
 
 #print axioms prime_signedScalarQ_index
 

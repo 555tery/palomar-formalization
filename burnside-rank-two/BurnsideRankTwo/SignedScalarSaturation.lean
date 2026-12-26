@@ -15,8 +15,15 @@ local instance (p k : ℕ) [Fact p.Prime] : NeZero (p^k) :=
 noncomputable def signedDirectionQuotient (p k : ℕ) [Fact p.Prime] :
     ScalarDirectionArrays p k →+ (Chart (p^(k+1)) → RootCyclicQ p k) where
   toFun g i := QuotientAddGroup.mk' _ (fun c => g (i,c))
-  map_zero' := by funext i; simp
-  map_add' x y := by funext i; simp
+  map_zero' := by
+    funext i
+    change QuotientAddGroup.mk' (periodicFunctions (reduceRing p k).toAddMonoidHom) 0=0
+    rw [map_zero]
+  map_add' x y := by
+    funext i
+    let q := QuotientAddGroup.mk' (periodicFunctions (reduceRing p k).toAddMonoidHom)
+    change q ((fun c => x (i,c))+(fun c => y (i,c)))=q (fun c => x (i,c))+q (fun c => y (i,c))
+    rw [map_add]
 
 theorem signedDirectionQuotient_surjective (p k : ℕ) [Fact p.Prime] :
     Function.Surjective (signedDirectionQuotient p k) := by
@@ -35,8 +42,9 @@ theorem signedScalarQProjection_scalarPull (p k : ℕ) [Fact p.Prime]
       p^(k+1) • signedDirectionQuotient p k g := by
   classical
   funext i
-  change QuotientAddGroup.mk' _ (cyclicFiberPush (chartLinear i) (scalarPull p k g)) =
-    p^(k+1) • QuotientAddGroup.mk' _ (fun c => g (i,c))
+  let q := QuotientAddGroup.mk' (periodicFunctions (reduceRing p k).toAddMonoidHom)
+  change q (cyclicFiberPush (chartLinear i) (scalarPull p k g)) =
+    p^(k+1) • q (fun c => g (i,c))
   rw [cyclicFiberPush_eq_pushAlong,← map_nsmul,← sub_eq_zero,← map_sub]
   have hper : pushAlong (directionCoord i) (scalarPull p k g) -
       p^(k+1) • (fun c => g (i,c)) ∈
@@ -70,7 +78,7 @@ theorem signedScalarQ_directionSum_relIndex (p k : ℕ) [Fact p.Prime] :
   rw [← AddSubgroup.map_top,
     ← AddSubgroup.relIndex_comap _ (signedScalarQProjection p k) ⊤,
     AddSubgroup.comap_map_eq,signedScalarQProjection_ker p k]
-  rfl
+  exact AddSubgroup.relIndex_top_right _
 
 #print axioms signedScalarQ_saturation
 #print axioms signedScalarQ_directionSum_relIndex

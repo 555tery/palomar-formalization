@@ -4,6 +4,7 @@ public import BurnsideRankTwo.SignedProductBoundaryIndex
 public import BurnsideRankTwo.SignedProjectionBoundary
 public import BurnsideRankTwo.SignedOmegaIndex
 public import BurnsideRankTwo.PrimeSignedScalarIndex
+public import BurnsideRankTwo.PrimePeriodicGraph
 
 @[expose] public section
 
