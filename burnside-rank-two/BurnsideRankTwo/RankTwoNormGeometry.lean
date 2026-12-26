@@ -65,7 +65,8 @@ theorem slope_eq_zmultiples_pair {n : ℕ} [NeZero n] (c : ZMod n) :
   · intro v hv
     have he := (mem_slope c v).1 hv
     have hh := zmod_pair_scale_mem_zmultiples (1,c) v.1
-    simpa [he,mul_comm] using hh
+    have hpair : (v.1*1,v.1*c) = v := Prod.ext (mul_one _) (by rw [he,mul_comm])
+    exact hpair ▸ hh
   · rw [AddSubgroup.zmultiples_le,mem_slope]
     simp
 
@@ -75,7 +76,8 @@ theorem vertical_eq_zmultiples_pair {n : ℕ} [NeZero n] (c : ZMod n) :
   · intro v hv
     have he := (mem_vertical c v).1 hv
     have hh := zmod_pair_scale_mem_zmultiples (c,1) v.2
-    simpa [he,mul_comm] using hh
+    have hpair : (v.2*c,v.2*1) = v := Prod.ext (by rw [he,mul_comm]) (mul_one _)
+    exact hpair ▸ hh
   · rw [AddSubgroup.zmultiples_le,mem_vertical]
     simp
 
@@ -121,7 +123,13 @@ theorem inflated_cyclic_card_divides_exponent (p k : ℕ) (hp : p.Prime)
     (v : NormPlane p k) :
     Nat.card (AddSubgroup.zmultiples (inflateNormPlane p k hp v)) ∣ p^k := by
   rw [Nat.card_zmultiples,addOrderOf_dvd_iff_nsmul_eq_zero,← map_nsmul]
-  have hz : p^k • v = 0 := by apply Prod.ext <;> simp [nsmul_eq_mul]
+  have hzero : ((p^k : ℕ) : ZMod (p^k)) = 0 := ZMod.natCast_self _
+  have hz : p^k • v = 0 := by
+    apply Prod.ext
+    · change p^k • v.1 = 0
+      rw [nsmul_eq_mul,hzero,zero_mul]
+    · change p^k • v.2 = 0
+      rw [nsmul_eq_mul,hzero,zero_mul]
   rw [hz,map_zero]
 
 theorem cyclic_pair_primitive_or_inflated (p k : ℕ) (hp : p.Prime)

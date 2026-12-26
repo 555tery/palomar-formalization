@@ -50,8 +50,8 @@ theorem lineMultiplicity_inflate (p k : ℕ) (hp : p.Prime)
   change ((∑ c : ZMod (p^(k+2)), if (x,y) ∈ slopeLine (reduceRing p (k+1) c) then (1 : ℤ) else 0) +
     ∑ c : {a : ZMod (p^(k+2)) // ¬ IsUnit a},
       if (x,y) ∈ verticalLine (reduceNonunit p k hp c).val then (1 : ℤ) else 0) = _
-  rw [hs,hv]
-  ring
+  rw [hs,hv,mul_add]
+  congr 2
 
 theorem inflate_reduce (p k : ℕ) (hp : p.Prime) (x : ZMod (p^(k+1))) :
     reduceRing p (k+1) (inflate p (k+1) x) =

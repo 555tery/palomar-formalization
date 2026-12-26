@@ -41,7 +41,7 @@ theorem rank_two_full_norm_transfer (p k : ℕ) (hp : p.Prime)
       · have hm := weightedNormLattice_gen (p^k) (inflatedCyclicFamily p k hp)
           (AddSubgroup.zmultiples (inflateNormPlane p k hp (reducePlane p k w)))
           ⟨reducePlane p k w,rfl⟩ 0
-        simpa [translateArray] using hm
+        simpa only [translateArray_zero] using hm
       · exact primitive_le_inflated_lower_norms p k hp
           (selectedPrimitive_sum_mem directionLine (AddSubgroup.zmultiples w))
   · rintro K' ⟨y,rfl⟩

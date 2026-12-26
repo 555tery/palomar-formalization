@@ -7,7 +7,7 @@ public import BurnsideRankTwo.RankTwoNormCorrection
 
 namespace BurnsideRankTwo
 
-open scoped BigOperators
+open scoped BigOperators Classical
 
 local instance (p k : ℕ) [Fact p.Prime] : NeZero (p^k) := ⟨pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
 
@@ -29,8 +29,7 @@ theorem rank_two_trace_identity (p k : ℕ) [Fact p.Prime] :
   rw [he]
   change lineMultiplicity p k v = ((p^(k+1) : ℕ) : ℤ) *
     subgroupIndicator (⊥ : AddSubgroup (ZMod (p^(k+1)) × ZMod (p^(k+1)))) v + traceResidual p k v
-  simp only [traceResidual, subgroupIndicator, AddSubgroup.mem_bot]
-  split <;> ring
+  by_cases hv : v = 0 <;> simp [traceResidual, subgroupIndicator, AddSubgroup.mem_bot, hv] <;> ring
 
 theorem rank_two_weighted_correction_periodic (p k : ℕ) [Fact p.Prime]
     (K : AddSubgroup (ZMod (p^(k+1)) × ZMod (p^(k+1))))
