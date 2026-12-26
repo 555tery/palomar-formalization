@@ -175,17 +175,22 @@ theorem blocks_iff_cyclic_period (p k : ℕ) (hp : p.Prime)
     have hx : ((r+p^k*j : ℕ) : ZMod (p^(k+1))) = x := by
       rw [Nat.mod_add_div,ZMod.natCast_zmod_val]
     have hnext : x + ((p^k : ℕ) : ZMod (p^(k+1))) = ((r+p^k*(j+1) : ℕ) : ZMod (p^(k+1))) := by
-      rw [← hx, Nat.mul_succ, ← add_assoc, Nat.cast_add]
+      rw [← hx, Nat.mul_succ]
+      push_cast
+      ring
     rw [hnext]
     by_cases hj' : j+1 < p
     · rw [h r (j+1) hr hj', ← hx, h r j hr hj]
     · have he : j+1=p := by omega
       rw [he, ← pow_succ,Nat.cast_add,ZMod.natCast_self,add_zero,← hx,h r j hr hj]
-  · intro h r j _ _
-    induction j with
-    | zero => simp
-    | succ j ih =>
-      rw [Nat.mul_succ, ← add_assoc, Nat.cast_add,h,ih]
+  · intro h r j hr hj
+    have iterate : ∀ a : ℕ, f ((r+p^k*a : ℕ) : ZMod (p^(k+1))) = f (r : ZMod (p^(k+1))) := by
+      intro a
+      induction a with
+      | zero => simp
+      | succ a ih =>
+        rw [Nat.mul_succ, ← add_assoc, Nat.cast_add,h,ih]
+    exact iterate j
 
 theorem cyclic_poly_eval_iff_period {K : Type*} [Field K] [CharZero K]
     {ζ : K} (p k : ℕ) (hp : p.Prime) (hζ : IsPrimitiveRoot ζ (p^(k+1)))
