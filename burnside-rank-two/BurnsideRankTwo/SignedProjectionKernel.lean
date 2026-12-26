@@ -24,8 +24,13 @@ theorem chartLinear_eq_directionCoord {n : ℕ} [NeZero n] (i : Chart n) :
 theorem cyclicFiberPush_eq_pushAlong {n : ℕ} [NeZero n] (i : Chart n) :
     cyclicFiberPush (chartLinear i) = pushAlong (directionCoord i) := by
   classical
-  ext f a
-  simp [cyclicFiberPush,pushAlong,chartLinear_eq_directionCoord]
+  apply AddMonoidHom.ext
+  intro f
+  funext a
+  simp only [cyclicFiberPush,pushAlong,AddMonoidHom.coe_mk,ZeroHom.coe_mk,chartLinear_eq_directionCoord]
+  apply Finset.sum_congr rfl
+  intro b _
+  by_cases h : directionCoord i b=a <;> simp [h]
 
 noncomputable def signedScalarQProjection (p k : ℕ) [Fact p.Prime] :
     ((ZMod (p^(k+1)) × ZMod (p^(k+1))) → ℤ) →+

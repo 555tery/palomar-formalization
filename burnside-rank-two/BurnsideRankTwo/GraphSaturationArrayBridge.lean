@@ -9,6 +9,12 @@ namespace BurnsideRankTwo
 
 open OMA.S_mo_485088
 
+theorem intPointDelta_eq_finiteDelta {X : Type} (a : X) :
+    intPointDelta a = finiteDelta a := by
+  classical
+  funext x
+  by_cases h : x=a <;> simp [intPointDelta,finiteDelta,h]
+
 theorem signedChartQProjection_binaryEdgeArray (p k : ℕ) [NeZero (p^(k+1))]
     (e : Edges (Binary.A (p^(k+1))) 2) (i : Chart (p^(k+1))) :
     signedChartQProjection p k e i =
@@ -17,8 +23,12 @@ theorem signedChartQProjection_binaryEdgeArray (p k : ℕ) [NeZero (p^(k+1))]
   apply signedChartQProjection_via_fibers p k (binaryEdgeArray (p^(k+1))).toAddMonoidHom
   rintro ⟨a,j⟩
   fin_cases j
-  · simpa [finiteDelta,intPointDelta,binaryNegGrid] using binaryEdgeArray_basis_x (p^(k+1)) a
-  · simpa [finiteDelta,intPointDelta,binaryNegGrid] using binaryEdgeArray_basis_y (p^(k+1)) a
+  · change binaryEdgeArray (p^(k+1)) (FreeAbelianGroup.of (a,(0 : Fin 2))) = (finiteDelta (-Binary.xy a),0)
+    rw [binaryEdgeArray_basis_x,intPointDelta_eq_finiteDelta]
+    rfl
+  · change binaryEdgeArray (p^(k+1)) (FreeAbelianGroup.of (a,(1 : Fin 2))) = (0,finiteDelta (-Binary.xy a))
+    rw [binaryEdgeArray_basis_y,intPointDelta_eq_finiteDelta]
+    rfl
 
 #print axioms signedChartQProjection_binaryEdgeArray
 
