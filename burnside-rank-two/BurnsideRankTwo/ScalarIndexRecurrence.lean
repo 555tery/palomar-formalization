@@ -24,6 +24,37 @@ theorem scalar_index_factor (p k : ℕ) [Fact p.Prime] :
   rw [show (k+1)+1=k+2 by omega] at htop
   rw [htop, AddSubgroup.inf_relIndex_right, rank_two_scalar_periodic_relIndex]
 
+theorem scalar_index_zero (p : ℕ) : scalarIndex p 0 = 1 := by
+  classical
+  have hK : AddSubgroup.zmultiples (0 : NormPlane p 0) = ⊥ := by
+    apply le_antisymm _ bot_le
+    rw [AddSubgroup.zmultiples_le]
+    exact AddSubgroup.zero_mem _
+  have hcard : Nat.card (⊥ : AddSubgroup (NormPlane p 0)) = 1 := by simp
+  have hw : weightedNorm (p^0) (⊥ : AddSubgroup (NormPlane p 0)) = 1 := by
+    rw [pow_zero,weightedNorm,hcard,Nat.div_one,Nat.cast_one,one_smul]
+    funext x
+    have hx : x = 0 := Subsingleton.elim x 0
+    simp [subgroupIndicator,hx]
+  have hone : (1 : NormPlane p 0 → ℤ) ∈
+      weightedNormLattice (p^0) (cyclicNormFamily (NormPlane p 0)) := by
+    have hg := weightedNormLattice_gen (p^0) (cyclicNormFamily (NormPlane p 0))
+      ⊥ (show (⊥ : AddSubgroup (NormPlane p 0)) ∈ cyclicNormFamily (NormPlane p 0) from ⟨0,hK⟩) 0
+    simpa only [translateArray_zero,hw] using hg
+  have htop : weightedNormLattice (p^0) (cyclicNormFamily (NormPlane p 0)) = ⊤ := by
+    apply top_unique
+    intro f hf
+    have hmem := (weightedNormLattice (p^0) (cyclicNormFamily (NormPlane p 0))).zsmul_mem hone (f 0)
+    have he : f = (f 0) • (1 : NormPlane p 0 → ℤ) := by
+      funext x
+      have hx : x = 0 := Subsingleton.elim x 0
+      subst x
+      simp
+    rw [he]
+    exact hmem
+  unfold scalarIndex
+  rw [htop,AddSubgroup.index_top]
+
 theorem scalar_index_one (p : ℕ) [Fact p.Prime] :
   scalarIndex p 1 = p^(p*(p-1)/2) := by
   unfold scalarIndex
