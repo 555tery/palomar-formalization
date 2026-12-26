@@ -76,6 +76,8 @@ theorem powerLattice_le_inducedNormEdges (p l : ℕ)
     powerLattice (p*l) ≤ CoefficientNorm.normLattice (coarseShift p l) l := by
   rw [powerLattice,AddSubgroup.closure_le]
   rintro _ ⟨⟨a,w⟩,rfl⟩
+  change (trace (gridProjection (p*l)) (w^(p*l))).cost a ∈
+    CoefficientNorm.normLattice (coarseShift p l) l
   rw [pow_mul,power_trace_as_norm]
   apply AddSubgroup.subset_closure
   refine ⟨1,gridProjection l w,shiftEdges a ((trace (gridProjection (p*l)) (w^p)).cost 1),?_⟩

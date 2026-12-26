@@ -17,7 +17,10 @@ noncomputable def rootPartition (root : V) :
     invFun := fun x => match x with | Sum.inl y => (y.1,y.2.val) | Sum.inr q => (q,root)
     left_inv := by
       intro x
-      by_cases h : x.2=root <;> simp [h]
+      by_cases h : x.2=root
+      · simp [h]
+        exact Prod.ext rfl h.symm
+      · simp [h]
     right_inv := by
       intro x
       rcases x with x|x
