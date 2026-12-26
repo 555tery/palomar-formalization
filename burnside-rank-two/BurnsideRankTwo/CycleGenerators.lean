@@ -85,4 +85,41 @@ theorem norm_loop_row (p : Words d →* D) (s : D → Words d)
       ∑ j ∈ Finset.range n, (trace p (loop p s b i)).cost (t * g ^ j) := by
   simp only [translatedNorm, AddMonoidHom.sum_apply, shift_trace, mul_one]
 
+def allNormCycles (p : Words d →* D) (n : ℕ) : Set (Edges D d) :=
+  {e | ∃ t g : D, ∃ c : Edges D d, c ∈ (edgeBoundary p).ker ∧
+      e = translatedNorm t g n c}
+
+theorem norm_mem_cycleRelations (p : Words d →* D) (s : D → Words d)
+    (hs : ∀ a, p (s a) = a) (n : ℕ) (t g : D)
+    (e : Edges D d) (he : e ∈ (edgeBoundary p).ker) :
+    translatedNorm t g n e ∈ cycleRelations p s n := by
+  have h : loopSpan p s ≤ (cycleRelations p s n).comap (translatedNorm t g n) := by
+    rw [loopSpan, AddSubgroup.closure_le]
+    rintro _ ⟨⟨b, i⟩, rfl⟩
+    change translatedNorm t g n ((trace p (loop p s b i)).cost 1) ∈ cycleRelations p s n
+    rw [norm_loop_row]
+    exact AddSubgroup.subset_closure (Or.inr ⟨(t,g,b,i), rfl⟩)
+  rw [cycles_generated_by_loops p s hs] at he
+  exact h he
+
+theorem cycleRelations_eq_allNormCycles (p : Words d →* D) (s : D → Words d)
+    (hs : ∀ a, p (s a) = a) (n : ℕ) :
+    cycleRelations p s n =
+      AddSubgroup.closure
+        (Set.range (fun z : D × D => (trace p (s z.2 ^ n)).cost z.1) ∪
+          allNormCycles p n) := by
+  apply le_antisymm
+  · rw [cycleRelations, AddSubgroup.closure_le]
+    rintro _ (⟨⟨t, g⟩, rfl⟩ | ⟨⟨t, g, b, i⟩, rfl⟩)
+    · exact AddSubgroup.subset_closure (Or.inl ⟨(t,g), rfl⟩)
+    · apply AddSubgroup.subset_closure
+      right
+      refine ⟨t, g, (trace p (loop p s b i)).cost 1, ?_, ?_⟩
+      · exact loop_boundary p s hs 1 b i
+      · exact (norm_loop_row p s n t g b i).symm
+  · rw [AddSubgroup.closure_le]
+    rintro _ (⟨⟨t, g⟩, rfl⟩ | ⟨t, g, c, hc, rfl⟩)
+    · exact AddSubgroup.subset_closure (Or.inl ⟨(t,g), rfl⟩)
+    · exact norm_mem_cycleRelations p s hs n t g c hc
+
 end BurnsideRankTwo
