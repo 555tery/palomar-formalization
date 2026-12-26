@@ -77,9 +77,11 @@ theorem cast_inflatedCyclicFamily_eq_scaleEmbed (p k : ℕ) [Fact p.Prime] :
   ext K
   constructor
   · rintro ⟨x,rfl⟩
-    exact ⟨Multiplicative.ofAdd x, by rw [cast_inflateNormPlane_eq_scaleEmbed]⟩
+    exact ⟨Multiplicative.ofAdd x, (congrArg AddSubgroup.zmultiples
+      (cast_inflateNormPlane_eq_scaleEmbed p k x)).symm⟩
   · rintro ⟨g,rfl⟩
-    exact ⟨g.toAdd,by rw [cast_inflateNormPlane_eq_scaleEmbed]; rfl⟩
+    exact ⟨g.toAdd,congrArg AddSubgroup.zmultiples
+      (cast_inflateNormPlane_eq_scaleEmbed p k g.toAdd)⟩
 
 theorem grid_cycle_inflated_induced (p k : ℕ) [Fact p.Prime]
     (z : (edgeBoundary (gridProjection (p^(k+1)))).ker)
