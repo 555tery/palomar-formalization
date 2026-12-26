@@ -139,8 +139,13 @@ theorem embedded_generator_single_block (q : B →+ C) (j : A →+ B)
     rfl
   · rw [if_neg hd]
     apply weightedNorm_map_eq_zero_off_image n q j hJ
-    simp only [map_add,map_sub,hs,image_in_kernel q j hJ,add_zero,zero_sub,sub_eq_add_neg]
-    exact fun h => hd (sub_eq_zero.mp (by simpa [sub_eq_add_neg] using h))
+    intro h
+    apply hd
+    apply sub_eq_zero.mp
+    have he : q (s d + j a + (j b-s c)) = d-c := by
+      rw [map_add,map_add,map_sub,hs d,hs c,image_in_kernel q j hJ a,
+        image_in_kernel q j hJ b] <;> abel
+    exact he ▸ h
 
 theorem embedded_norm_lattice_blocks (q : B →+ C) (j : A →+ B)
     (hj : Function.Injective j) (hJ : j.range = q.ker)
