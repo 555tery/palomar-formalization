@@ -57,7 +57,7 @@ theorem xy_pow (n j : ℕ) (g : Binary.A n) : Binary.xy (g^j) = j • Binary.xy 
   | zero => simp
   | succ j ih => rw [pow_succ,Binary.xy_mul,ih,succ_nsmul]
 
-theorem translatedNorm_apply_sum {D : Type*} [Group D] {d : ℕ}
+theorem translatedNorm_apply_sum {D : Type} [Group D] {d : ℕ}
     (t g : D) (n : ℕ) (e : Edges D d) :
     translatedNorm t g n e = ∑ j ∈ Finset.range n, shiftEdges (t*g^j) e := by
   induction n with

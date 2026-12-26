@@ -20,10 +20,10 @@ def gridIntTotal : ((ZMod p × ZMod p) → ℤ) →+ ℤ where
 theorem gridIntTotal_pointDelta (a : ZMod p × ZMod p) :
     gridIntTotal p (intPointDelta a) = 1 := by
   classical
-  change (∑ v : ZMod p × ZMod p, if v=a then (1:ℤ) else 0)=1
+  change (∑ v : ZMod p × ZMod p, intPointDelta a v)=1
   rw [Finset.sum_eq_single a]
-  · simp
-  · intro b _ hb; simp [hb]
+  · simp [intPointDelta]
+  · intro b _ hb; simp [intPointDelta,hb]
   · simp
 
 
@@ -31,7 +31,7 @@ def gridIntShiftDiff (a : ZMod p × ZMod p) :
     ((ZMod p × ZMod p) → ℤ) →+ ((ZMod p × ZMod p) → ℤ) where
   toFun f v := f (v+a)-f v
   map_zero' := by funext v; simp
-  map_add' f g := by funext v; simp [Pi.add_apply]; ring
+  map_add' f g := by funext v; simp [Pi.add_apply]; abel
 
 def gridIntBoundary :
     (((ZMod p × ZMod p) → ℤ) × ((ZMod p × ZMod p) → ℤ)) →+
