@@ -31,7 +31,8 @@ PY
 
 tmp="$(mktemp -d)"
 fixture="BurnsideRankTwo/WrapperAuditChallenge.lean"
-trap 'rm -rf "$tmp"; if [ "$mode" = --wrapper-only ]; then rm -f "$fixture"; fi' EXIT
+created_fixture=0
+trap 'rm -rf "$tmp"; if [ "$created_fixture" = 1 ]; then rm -f "$fixture"; fi' EXIT
 prefix="$(lean --print-prefix)"
 for tool in leanexport leanchecker nanoda_bin con-ron; do
   test -x "$prefix/bin/$tool" || { echo "Missing tool: $tool" >&2; exit 1; }
@@ -40,6 +41,7 @@ done
 if [ "$mode" = --wrapper-only ]; then
   printf '%s\n' "LOCAL WRAPPER SELF-TEST ONLY: does not certify order_prime_power."
   test ! -e "$fixture"
+  created_fixture=1
   python3 - "$fixture" "$tmp/comparator.json" <<'PY'
 import json, pathlib, sys
 p = pathlib.Path
